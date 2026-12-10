@@ -35,7 +35,7 @@ hold: magnifier, jar, emptyjar, shovel, paper, book. kind: "dog" (look.color, wa
 Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. See the example project.
 
 ## Added sets and props
-(build-missing-assets adds a row here for every new file in blender/sets/ and blender/props/)
+(add a row here for every new file in blender/sets/ and blender/props/)
 
 | type | options | layout / where to stand |
 |---|---|---|
