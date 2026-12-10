@@ -30,9 +30,9 @@ def ch(id, like, at, **kw): C.append({"id": id, "like": like, "at": at, **kw}); 
 
 # ---- Main street (x -40..40): walkers (L1-L3), police stop (L2), dog (L6), home (L7-L12), night sign (L23-L25), party in streets (L32)
 hide_after_L3 = [span(L(1, 0), L(4, 0))]
-ch("w_granny", "granny", [-2, 5.2], z=SW, rot=90, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [-2, 5.2], "end": [5.2, 5.2], "step": 9, "amp": 22}])
+ch("w_granny", "granny", [-2, 5.6], z=SW, rot=90, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [-2, 5.6], "end": [5.2, 5.6], "step": 9, "amp": 22}])
 ch("w_dad", "dad", [0, 4.5], z=SW, rot=90, phase=1, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [0.5, 4.5], "end": [9.0, 4.5]}])
-ch("w_girl", "girl", [-3, 3.9], z=SW, rot=90, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [-3.5, 3.9], "end": [6.0, 3.9]}])
+ch("w_girl", "girl", [-3, 3.7], z=SW, rot=90, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [-3.5, 3.7], "end": [6.0, 3.7]}])
 ch("w_guy", "guy", [-6, 5.0], z=SW, rot=90, phase=1, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [-6, 5.0], "end": [3.5, 5.0]}])
 ch("w_far", "lady", [8, -4.5], z=SW, rot=-90, show=hide_after_L3, walk=[{"from": {"at": 0}, "to": L(3, 1), "start": [9, -4.5], "end": [-2, -4.5]}])
 ch("victim", "lady", [-13.3, 4.8], z=SW, rot=-90, face="grin", faces=[{"at": L(2, 0.6), "face": "flat"}])
@@ -40,16 +40,16 @@ ch("cop_grab", "cop2", [-15.1, 4.8], z=SW, rot=90, face="angry", hold="emptyjar"
 ch("dogowner", "dad", [-24.2, 5.1], z=SW, rot=10)
 C.append({"id": "dog_sad", "kind": "dog", "at": [-23.2, 4.5], "z": SW, "rot": -30, "look": {"color": "#d9a066"}})
 # home
-ch("me_home", "me", [9.0, 6.8], rot=25, show=[span(L(6, 0), L(14, 0))], faces=[{"at": L(10, 0.1), "face": "shock"}, {"at": L(12, 0.5), "face": "worried"}])
-ch("mia_home", "mia", [10.3, 6.8], rot=-25, show=[span(L(6, 0), L(14, 0))], faces=[{"at": L(9, 0.62), "face": "smile"}, {"at": L(12, 0.55), "face": "scared"}], hops=[{"from": L(9, 0.65), "to": L(10, 0.2)}])
+ch("me_home", "me", [8.75, 6.8], rot=25, show=[span(L(6, 0), L(14, 0))], faces=[{"at": L(10, 0.1), "face": "shock"}, {"at": L(12, 0.5), "face": "worried"}])
+ch("mia_home", "mia", [10.25, 6.8], rot=-25, show=[span(L(6, 0), L(14, 0))], faces=[{"at": L(9, 0.62), "face": "smile"}, {"at": L(12, 0.55), "face": "scared"}], hops=[{"from": L(9, 0.65), "to": L(10, 0.2)}])
 ch("cop_street", "cop", [12.4, 5.0], z=SW, rot=90, face="angry", show=[span(L(6, 0), L(11, 0))], turns=[{"at": L(10, 0.25), "rot": 238, "dur": 0.3}])
-ch("cop_mag", "cop", [11.95, 6.8], rot=-90, face="angry", hold="magnifier", show=[span(L(11, 0), L(13, 0))],
+ch("cop_mag", "cop", [12.3, 6.8], rot=-90, face="angry", hold="magnifier", show=[span(L(11, 0), L(13, 0))],
    faces=[{"at": L(12, 0.0), "face": "talk"}, {"at": L(12, 0.45), "face": "angry"}], armRaise=[{"at": L(11, 0.2), "angle": -76}],
    head=[{"at": L(11, 0.5), "x": 8, "dur": 0.3}])
 # party in the street (L32)
 day_end = [span(L(32, 0))]
 for i, (lk, x, y, f) in enumerate([("granny", 0.5, 4.6, "grin"), ("dad", 1.8, 5.2, "smile"), ("girl", 3.0, 4.4, "grin"), ("guy", 4.3, 5.1, "smile"),
-                                     ("lady", 5.5, 4.5, "grin"), ("worker", 6.8, 5.0, "smile"), ("comic", 8.0, 4.6, "grin")]):
+                                     ("lady", 5.5, 4.5, "grin"), ("worker", 7.3, 5.1, "smile"), ("comic", 8.7, 4.6, "grin")]):
     ch(f"crowd{i}", lk, [x, y], z=SW, rot=(-15 + i * 5), face=f, show=day_end,
        wave=[{"from": L(32, 0.05), "to": L(33, 0)}] if i % 2 == 0 else [], hops=[{"from": L(32, 0.1), "to": L(33, 0)}] if i % 2 else [])
 C.append({"id": "dog_happy", "kind": "dog", "at": [10.3, 4.4], "z": SW, "rot": -20, "look": {"color": "#d9a066"}, "show": day_end,
@@ -60,7 +60,7 @@ ch("me_night", "me", [-35.2, 5.9], rot=-35, face="sly", hold="shovel",
              {"at": L(25, 0.7), "fromAngle": -45, "angle": -5}])
 
 # ---- Party (L4)
-ch("kidA", "kidA", [70, 4.95]); ch("kidB", "kidB", [68.9, 4.95]); ch("kidC", "kidC", [71.1, 4.95])
+ch("kidA", "kidA", [69.95, 4.95]); ch("kidB", "kidB", [68.8, 4.95]); ch("kidC", "kidC", [71.1, 4.95])
 ch("partymom", "lady", [72.7, 4.3], rot=-25)
 # ---- Comedy club (L5)
 ch("comic", "comic", [110, 3.0], z=0.8, face="talk", faces=[{"at": L(5, 0.5), "face": "sad"}], armRaise=[{"at": L(5, 0.05), "arm": 0, "angle": -40}])
@@ -84,10 +84,13 @@ ch("mayor_home", "mayor", [350, 6.0], z=0.3, rot=0, face="mayor_smile", show=[sp
    faces=[{"at": L(34, 0.7), "face": "mayor_shock"}, {"at": L(35, 0.35), "face": "mayor_flat"}])
 ch("copA", "cop", [349.4, -1.5], rot=180, face="angry", hold="emptyjar", show=[span(L(34, 0))],
    walk=[{"from": L(34, 0.0), "to": L(34, 0.95), "start": [349.4, -1.5], "end": [349.5, 4.0]}], turns=[], armRaise=[{"at": L(35, 0.05), "angle": -78}])
-ch("copB", "cop2", [350.7, -2.0], rot=180, face="angry", show=[span(L(34, 0))], phase=1,
-   walk=[{"from": L(34, 0.0), "to": L(34, 0.95), "start": [350.7, -2.0], "end": [350.8, 3.7]}])
+ch("copB", "cop2", [351.1, -2.0], rot=180, face="angry", show=[span(L(34, 0))], phase=1,
+   walk=[{"from": L(34, 0.0), "to": L(34, 0.95), "start": [351.1, -2.0], "end": [351.3, 3.7]}])
 
 props = [
+ # me (Clawd), the family's little AI: a straight face at home, happy eyes and hops once smiling is legal
+ {"type": "clawd", "at": [9.5, 5.9], "scale": 0.5, "show": [span(L(6, 0), L(14, 0))]},
+ {"type": "clawd", "at": [4.4, 3.75, SW], "scale": 0.55, "eyes": "happy", "show": day_end, "hops": [{"from": L(32, 0.1), "to": L(33, 0)}]},
  {"type": "sign", "at": [6, 3.7], "text": "NO\nSMILING"},
  {"type": "sign", "at": [-37, 6.3], "text": "TOWN\nLIMITS", "style": "limit", "show": [span(L(1, 0), L(25, 0.75))]},
  {"type": "sign", "at": [352.3, 5.6], "text": "TOWN\nLIMITS", "style": "limit", "rot": -10, "show": [span(L(26, 0.3))]},

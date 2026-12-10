@@ -1,0 +1,7 @@
+# Python packages of the town-story kit (Python 3.12). Install: see README.md, "Install".
+numpy
+pillow
+edge-tts
+imageio-ffmpeg
+praat-parselmouth
+yt-dlp

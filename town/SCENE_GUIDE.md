@@ -31,7 +31,7 @@ Path(__file__).with_name("scene.json").write_text(json.dumps(scene, indent=1))
 | head | `[{"at": t, "x": nod, "z": turn, "dur": 0.25}]` |
 | armRaise | `[{"at": t, "arm": 0 or 1, "angle": -80, "fromAngle": 0}]` (-80 = arm straight forward) |
 | wave / hops | celebrate: `[{"from": t, "to": t}]` |
-| hold | magnifier, jar, emptyjar, shovel, paper, book (in the right hand; raise the arm to show it) |
+| hold | magnifier, jar, emptyjar, shovel, paper, book, sandwich, phone (in the right hand; raise the arm to show it) |
 | kind: "dog" | dog; `look.color`, `wag: [{"from","to"}]` |
 
 ## shots
@@ -41,8 +41,8 @@ numbers. `"whoosh": true` adds a whoosh (max 1-2 per Short).
 
 ## sound
 - `sounds`: `[{"line": "L9", "t": 0.62, "name": "sparkle"}]`. Names: sparkle, cartoon_pop, clink, thud, stamp, knock, dig,
-  step, tick, boing, pop, ding, crash, splash, squeak, creak, hammer, zap, buzz, riser (1 s, ends on the hit), boom, whoosh
-- `ambience`: `[{"from": t, "to": t, "type": "birds"|"crickets"|"crowd"|"wind", "db": -26}]`
+  step, tick, boing, pop, ding, crash, splash, squeak, creak, hammer, zap, buzz, slide, click, snap, mower, riser (1 s, ends on the hit), boom, whoosh
+- `ambience`: `[{"from": t, "to": t, "type": "birds"|"crickets"|"crowd"|"rain"|"wind", "db": -26}]`
 - `music`: leave it out for the default track; another one = the name of an mp3 in `assets/music/`; `musicDuck`: `[{"from": t, "to": t, "gain": 0.15}]`
 
 ## sets and props

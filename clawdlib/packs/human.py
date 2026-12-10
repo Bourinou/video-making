@@ -7,7 +7,7 @@ from mathutils import Vector, Euler
 from ..core import COLL, empty, PI
 
 _MPFB = "bl_ext.blender_org.mpfb.services."
-_DATA = os.path.join(os.environ.get("APPDATA", ""), "Blender Foundation/Blender/5.3/extensions/.user/blender_org/mpfb/data")
+_DATA = os.path.join(bpy.utils.user_resource("EXTENSIONS"), ".user/blender_org/mpfb/data")
 FACE_UNITS = ["mouthSmileLeft", "mouthSmileRight", "jawOpen", "mouthClose", "mouthFunnel", "mouthPucker", "mouthPressLeft", "mouthPressRight",
               "eyeBlinkLeft", "eyeBlinkRight", "eyeSquintLeft", "eyeSquintRight", "eyeWideLeft", "eyeWideRight", "browInnerUp",
               "browDownLeft", "browDownRight", "browOuterUpLeft", "browOuterUpRight", "cheekSquintLeft", "cheekSquintRight",
@@ -119,7 +119,7 @@ def ik(h, side, target, pole, chain=4, pole_angle=0.0):
 
 
 def look_at(h, target, bones=("neck02", "head"), influence=(0.35, 0.7)):
-    """Head/neck aim at a target empty (Damped Track on the bones' Z axis... calibrated in <reel>)."""
+    """Head/neck aim at a target empty (Damped Track on the bones' Z axis)."""
     cs = []
     for b, k in zip(bones, influence):
         c = h["rig"].pose.bones[b].constraints.new("DAMPED_TRACK"); c.target = target; c.track_axis = "TRACK_Z"; c.influence = k; cs.append(c)

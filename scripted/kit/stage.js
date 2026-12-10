@@ -1,14 +1,14 @@
 // The scripted-video stage: a warm classroom at golden hour. A big wall display carries the lesson (text, code with a REPL,
 // λ-terms with marks, boxes and arrows), small props on the desk act some ideas out, subtitles show what the voice says.
 // The video's schedule (videos/<name>/sched_<v>.js) says what appears when; this file only draws it.
-// RULE: everything is a pure function of t. URL: ?name=<video>&v=v1[&lj=0]
+// Clawd, the host, is on every frame (bottom-right corner). RULE: everything is a pure function of t. URL: ?name=<video>&v=v1[&lj=0][&wm=<watermark text>]
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { W, H, clamp, lerp, seg, smooth, easeOut, easeInOut, backOut, spring, halton, hash } from './lib.js';
 
-const Q = new URLSearchParams(location.search), VID = Q.get('v') || 'v1', NAME = Q.get('name');
+const Q = new URLSearchParams(location.search), VID = Q.get('v') || 'v1', NAME = Q.get('name'), WM = Q.get('wm') || '';
 const { total, P, PAGES, SHOTS, CHUNKS, STAGE = {} } = await import(`../videos/${NAME}/sched_${VID}.js`);   // STAGE: optional stage options (pcLines, blend)
 await Promise.all(['600 40px "Segoe UI"', '700 60px "Segoe UI"', '48px Consolas', '600 48px Consolas', '56px "Cambria Math"', '60px "Segoe Print"']
   .map((f) => document.fonts.load(f).catch(() => 0)));
@@ -200,6 +200,19 @@ function lambdaGeo() {
 const hero = new THREE.Group(); hero.position.set(-0.72, 0, 0.2); hero.rotation.y = 0.42; scene.add(hero);
 add(lambdaGeo(), new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.3, metalness: 0.05 }), 0, 0, 0, hero).scale.setScalar(0.24);
 
+// Clawd, the host: on every frame, whatever the shot. He has his own little scene and camera, drawn in the bottom-right corner over the
+// room (renderAt), beside the subtitles. Same character as clawdlib/clawd.py (block body, black eyes, 2 arm stubs, 4 legs, true orange
+// 215,119,87, matte). He breathes, blinks, looks around and hops on P.clawdHop.
+const HOST = { x: W - 176, y: 74, s: 156 };   // corner square, in pixels from the bottom-left
+const hostScene = new THREE.Scene(), hostCam = new THREE.PerspectiveCamera(17, 1, 0.1, 10); hostCam.position.set(0.3, 0.3, 1.3); hostCam.lookAt(0, 0.1, 0);
+hostScene.add(new THREE.HemisphereLight(0xfff1e0, 0x6a5040, 2.1)); { const l = new THREE.DirectionalLight(0xffe2c4, 2.6); l.position.set(-1, 1.6, 1.4); hostScene.add(l); }
+const clawd = new THREE.Group(); hostScene.add(clawd);
+const clawdBody = new THREE.Group(), clawdEyes = []; clawd.add(clawdBody);
+{ const U = 0.02, or = mat(0xd77757, 0.85), bk = mat(0x0a0a0c, 0.35);
+  add(rbox(12 * U, 8 * U, 8 * U, 0.006), or, 0, 6 * U, 0, clawdBody);
+  for (const sx of [-1, 1]) { add(rbox(2.2 * U, 2 * U, 2 * U, 0.004), or, sx * 7.1 * U, 5 * U, 0, clawdBody); clawdEyes.push(add(boxG(1.05 * U, 2.1 * U, 0.3 * U), bk, sx * 3.4 * U, 7.2 * U, 4.05 * U, clawdBody)); }
+  for (const lx of [-4.5, -2.5, 2.5, 4.5]) add(rbox(1.1 * U, 2.2 * U, 1.6 * U, 0.003), or, lx * U, 1.1 * U, 0, clawdBody); }
+
 // ---------- lesson props (centre of the desk) ----------
 const P0 = V(-0.2, 0, 0.14);
 const ballG = new THREE.SphereGeometry(1, 32, 20), ball = (color, r) => { const m = add(ballG, mat(color, 0.3), 0, 0, 0); m.scale.setScalar(r); m.userData.r = r; return m; };
@@ -259,6 +272,9 @@ function pose(t) {
   const mins = 16 * 60 + 40 + t / 60; minH.rotation.z = -(mins % 60) / 60 * Math.PI * 2; hourH.rotation.z = -(mins / 60 % 12) / 12 * Math.PI * 2;
   popScale(hero, t, PT('hero'), 1e9); const hk = seg(t, PT('heroHop'), PT('heroHop') + 0.6);
   hero.position.y = 0.07 * Math.sin(Math.PI * hk); hero.rotation.y = 0.42 + Math.PI * 2 * easeInOut(hk);
+  const ck = seg(t, PT('clawdHop'), PT('clawdHop') + 0.5), breath = 1 + 0.012 * Math.sin(t * 2.2);
+  clawd.rotation.y = 0.22 * Math.sin(t * 0.45); clawdBody.position.y = 0.045 * Math.sin(Math.PI * ck); clawdBody.scale.set(1 / Math.sqrt(breath), breath, 1 / Math.sqrt(breath));
+  for (const e of clawdEyes) e.scale.y = (t + 0.7) % 3.7 > 3.58 ? 0.12 : 1;
 
   const bk = popScale(fbox, t, PT('box'), PT('box', 1));
   inBalls.forEach((b, i) => {
@@ -502,7 +518,7 @@ function drawPanel(t) {
   if (pgState.changed()) panelTex.needsUpdate = true;
 }
 
-// ---------- overlay: subtitles (wrapped, two lines at most) ----------
+// ---------- overlay: subtitles (wrapped, two lines at most) and the optional watermark ----------
 const capCanvas = canvas2d(W, H), [cgx, capState] = tracked(capCanvas.getContext('2d'));
 const capTex = new THREE.CanvasTexture(capCanvas); capTex.colorSpace = THREE.SRGBColorSpace;
 const wrapCache = new Map();
@@ -518,6 +534,10 @@ function drawOverlay(t) {
     const ls = wrap(g, ch.show, 1560), lh = 46, y0 = 1030 - (ls.length - 1) * lh, w = Math.max(...ls.map((l) => g.measureText(l).width));
     g.fillStyle = 'rgba(10,10,12,0.62)'; g.beginPath(); g.roundRect(W / 2 - w / 2 - 24, y0 - 30, w + 48, (ls.length - 1) * lh + 60, 12); g.fill();
     g.fillStyle = '#fbf4e6'; ls.forEach((l, i) => g.fillText(l, W / 2, y0 + i * lh + 2));
+  }
+  if (WM) {   // discreet: thin condensed white at 45 %, 2.2 % of the frame height, bottom-left, off the display and beside the subtitles
+    g.globalAlpha = 0.45; g.font = '400 24px "Arial Narrow", "Roboto Condensed", "Segoe UI", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffffff'; g.fillText(WM, 28, 984, 124);
   }
   g.globalAlpha = 1; if (capState.changed()) capTex.needsUpdate = true;
 }
@@ -551,6 +571,9 @@ export function renderAt(t, n = 1) {
     pose(ts); shoot(ts, k, n); jitterLights(k, n);
     if (!LIGHT_JITTER) { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = k === 0; }
     renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    rt.viewport.set(HOST.x, HOST.y, HOST.s, HOST.s); rt.scissor.set(HOST.x, HOST.y, HOST.s, HOST.s); rt.scissorTest = true;   // Clawd, over the room
+    renderer.setRenderTarget(rt); renderer.autoClear = false; renderer.clearDepth(); renderer.render(hostScene, hostCam); renderer.autoClear = true;
+    rt.viewport.set(0, 0, W, H); rt.scissor.set(0, 0, W, H); rt.scissorTest = false;
     addPass.material.uniforms.tex.value = rt.texture; addPass.material.uniforms.w.value = 1 / n;
     renderer.setRenderTarget(accum); renderer.autoClear = false; addPass.render(renderer); renderer.autoClear = true;
   }

@@ -397,7 +397,7 @@ def needles(name="needles", col=(20, 40, 22), col2=(46, 70, 34)):
 
 def aerial(m, d0=120.0, d1=700.0, k=0.72, col=(176, 196, 214), strength=3.0):
     """aerial perspective in the shader (for what lies beyond the haze volume: forests, hills): fades the surface into an emissive haze
-    colour with the camera distance (0 at d0, k at d1). Matches the terrain of <reel>. The emission node is named 'Emission' and the
+    colour with the camera distance (0 at d0, k at d1). The emission node is named 'Emission' and the
     material marked m['aerial'] so a dusk can key its colour/strength. Call before paint() / solid_wrap()."""
     nt = m.node_tree; b = P_(m); out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
     cd = nt.nodes.new("ShaderNodeCameraData"); mr = nt.nodes.new("ShaderNodeMapRange")

@@ -7,9 +7,9 @@ description: Make a scripted, narrated video (a lesson, tutorial, explainer or c
 
 Read `scripted/README.md` first: it is the whole method (layout, script rules, schedule API, commands, lessons learned).
 
-- Ask the watermark question of `CLAUDE.md` before starting; here it also stays off the display, on every frame.
-- **Clawd is always present**, whatever the video: he is on screen as the teacher or host (or reacting next to the display) from start to end,
-  never a video without him.
+- Ask the watermark question of `CLAUDE.md` before starting; yes -> `WM=1` in front of the `build.sh` commands (bottom-left, off the display, on every frame).
+- **Clawd is always present**, whatever the video: the stage draws him as the host in the bottom-right corner of every frame
+  (`stage.js`; `P.clawdHop` makes him hop on a word). Never remove him.
 - **Language: English**, unless the user says otherwise (then set `lang`, `voice_id`, `edge_voice` and `pronounce` in `voice.json`).
 - Ask only what the request does not say: topic and sources, target length, how many videos, the voice (default: the template's
   ElevenLabs voice; pick another only from `creative_list_voices`). Then write a plan (sections, examples, length) and get a yes.

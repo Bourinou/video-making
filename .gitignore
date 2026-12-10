@@ -5,6 +5,7 @@ __pycache__/
 refs/
 node_modules/
 .env
+.claude/settings.local.json
 scripted/videos/*/sound/
 scripted/videos/*/check_*/
 scripted/videos/*/out/
@@ -14,6 +15,7 @@ assets/
 town/assets/polyhaven/
 !town/assets/sfx/*.wav
 town/.venv/
+town/bin/
 town/output/
 town/references/
 town/projects/*/audio/
@@ -23,6 +25,7 @@ town/projects/*/*.blend
 town/projects/*/*.blend1
 town/projects/*/shot_check.json
 town/projects/*/build_report.json
+town/projects/*/timeline.json
 town/projects/_*/
 
 # stray logs and Scala build folders

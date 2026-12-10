@@ -10,16 +10,17 @@ Video folders are personal and not in git; only `videos/_template` is.
 
 ## Layout
 - `kit/`: the engine, shared by every video (three.js in headless Chrome, rendered frame by frame).
-  - `stage.js`: the classroom (window, bookshelf, desk, lamp, retro PC, wall display), the desk props, the camera, the post.
+  - `stage.js`: me (Clawd, the host: drawn in the bottom-right corner of every frame, whatever the shot), the classroom (window, bookshelf, desk, lamp, retro PC, wall display), the desk props, the camera, the post.
   - `common.js`: what a schedule is written with (display items, pages, chapter cards, shots, sound effects).
   - `render.mjs`: stills and video. `mix.py`: soundtrack levelling (-14 LUFS).
   - `tools/voice.py`: narration (ElevenLabs, or free edge-tts with `--edge`) -> word timings. `tools/audio.py`: synthesised SFX + music.
     `tools/cues.mjs`: SFX cues from the schedule. `tools/build.sh`: check / mix / final. `tools/sheet.sh`: contact sheets.
-  - `node_modules/` (three, puppeteer): not in git; `npm install` in `kit/` if missing.
+  - `node_modules/` (three, puppeteer): not in git; `npm install` in `kit/` if missing. Python tools need `pip install numpy edge-tts`; ffmpeg on the PATH.
 - `videos/<name>/`: one video project = `script_<v>.json`, `voice.json`, `sched_<v>.js` (+ `code/` for the code shown, really run).
   Generated: `timeline_<v>.js/json` (kept in git: they are what the schedule was timed on), `sound/` (takes are paid: never delete them),
   `check_<v>/`, `out/`. `videos/_template/` is the starting point (English, a 40-second demo of every feature).
-- The `.env` at the project root (not in git): `ELEVENLABS_API_KEY=...` (or set the environment variable), `CHROME_PATH`. Never print the key.
+- The `.env` at the project root (not in git): `ELEVENLABS_API_KEY=...` (or set the environment variable), `CHROME_PATH`, `WATERMARK`.
+  Watermark (asked for every video, `CLAUDE.md`): yes -> `WM=1` in front of the `build.sh` commands (`--wm` for `render.mjs`); it is written bottom-left, off the display. Never print the key.
 
 ## How a video is made
 1. **Script** (`script_<v>.json`): `[{sec, chunks: [{id, say, show?}]}]`. A section = a chapter; a chunk = one subtitle = one or more
@@ -58,7 +59,7 @@ Canvas of the wall display: 2048 × 1152 px. Every `at` is seconds on the voice 
   - `Code(x, y, [[line, at, kind = 'code'|'in'|'out'|'err', marks, dim], ...], { size: 42, lh: 60, title: 'Scala 3 REPL' })` code block / REPL;
     `in` lines are typed fast enough to finish before the next output. `ex(input, output, at, outAt)` = one REPL exchange.
   - Only show outputs that were really printed (run the code: `scala-cli`, `python`, ...). Keep the code in `videos/<name>/code/`.
-- `P = { key: at | [at, end] }`: desk props (a missing key = hidden). The stage props so far : `hero` (the λ), `heroHop`, `lamp` (switches on),
+- `P = { key: at | [at, end] }`: desk props (a missing key = hidden). The stage props so far: `clawdHop` (I hop), `hero` (the λ), `heroHop`, `lamp` (switches on),
   `box`/`ballsIn`/`ballOut` (a function as a box), `add`/`one`/`oneIn`/`succ` (currying), `comp`/`compRun` (composition),
   `nil`/`cells`/`dart`/`share` (linked list, shared tail), `any`/`anyval`/`anyref`/`leaves`/`nothing` (type hierarchy). New props go into
   `stage.js` the same way (pure function of t) and get listed here.
@@ -75,7 +76,7 @@ Canvas of the wall display: 2048 × 1152 px. Every `at` is seconds on the voice 
 - ElevenLabs read a lone French "y" as English ("igg"): use `pronounce`.
 - The real voice ran ~25 % longer than the free one (126 words/min at speed 0.95): plan the script for ~130 words per minute.
 - Validate the schedule after each voice run (`node -e "import('./sched_v1.js')"` throws on a missing word) and look at the stills.
-- For a maths course a dark screen did not suit; the user asked for black writing on a whiteboard (`STAGE.board: 'white'`).
+- A dark screen does not suit every subject: `STAGE.board: 'white'` gives black writing on a whiteboard.
 - The blind-stripe shadows looked badly made with fixed lights (hard, aliased, and they stop at the unlit display): `STAGE.look: 'day'`.
 - With variance shadows (`look: 'day'`) every mesh that receives shadows also casts them, `castShadow: false` or not.
 - A label placed on a plot must stay clear of every line that will cross it later (a sliding line, a cut): check the page's last still.

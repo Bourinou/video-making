@@ -2,7 +2,19 @@
 Do NOT `import clawdlib` from here (that pulls bpy): use `import importlib.util` or run via tools/build.py."""
 import array, os, subprocess, wave
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-W, H = 1080, 1920; F = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 62); W_MAX = 920; LH = 72
+W, H = 1080, 1920; W_MAX = 920; LH = 72
+
+
+def _font(names, size):
+    """The first of these system fonts that exists (Pillow looks in the system font folders), else Pillow's own."""
+    for n in names:
+        try: return ImageFont.truetype(n, size)
+        except OSError: pass
+    return ImageFont.load_default(size)
+
+
+F = _font(("arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"), 62)
+F_THIN = _font(("ARIALN.TTF", "Arial Narrow.ttf", "DejaVuSansCondensed.ttf", "LiberationSansNarrow-Regular.ttf"), int(H * 0.022))
 
 
 def bloom(im, thr=205, k=0.9, r=16):
@@ -30,7 +42,7 @@ def subtitle(im, text, col, yr=0.5):
 
 
 def caption(im, text, yr=0.72, fill=(255, 255, 255), stroke=(70, 22, 40), size=58):
-    """Meme-style caption held on screen (white with a dark outline, readable on bright backdrops); '\n' splits lines."""
+    """Meme-style caption held on screen (white with a dark outline, readable on bright backdrops); '|' splits lines."""
     f = F.font_variant(size=size); d = ImageDraw.Draw(im); lines = text.split("|"); lh = int(size * 1.22)
     for i, l in enumerate(lines): d.text((W / 2, H * yr + (i - (len(lines) - 1) / 2) * lh), l, font=f, fill=fill, anchor="mm", stroke_width=6, stroke_fill=stroke)
     return im
@@ -42,6 +54,14 @@ def typed(im, text, x=0.1, yr=0.2, size=96, fill=(255, 255, 255), stroke=(40, 24
     d.text((W * x + 6, H * yr + 8), text, font=f, fill=(0, 0, 0, 150), anchor="lm", stroke_width=8, stroke_fill=(0, 0, 0, 150))
     lay = lay.filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(lay)
     d.text((W * x, H * yr), text, font=f, fill=fill + (255,), anchor="lm", stroke_width=7, stroke_fill=stroke + (255,))
+    return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+
+
+def watermark(im, text, dark=False):
+    """Discreet account mark: thin condensed text at 45 %, 2.2 % of the frame height, bottom-left of the safe zone, under the subtitles.
+    White by default; dark=True (dark grey, 37 %) on a white backdrop. `text` is the WATERMARK of the root .env, never typed in the code."""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text((int(W * 0.054), int(H * 0.885)), text, font=F_THIN, fill=(40, 40, 40, 94) if dark else (255, 255, 255, 115), anchor="lm")
     return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
@@ -67,8 +87,11 @@ def loop_audio(src_wav, dst_wav, seconds, xfade=0.03):
 
 def run(tl, frames, wk, out, audio, sub_y=0.74, bloom_thr=240, bloom_k=0.35):
     """Standard post for a trend: bloom, vignette, glowing subtitles (tl.LINES), white flashes (tl.FLASH), then mp4 with looped audio.
-    tl = the trend's timeline module (FPS, NFRAMES, LINES, optional FLASH, optional VIGNETTE strength: 0 for bright flat backdrops, optional CAPTION = (text, y ratio) held the whole reel). No fade, no signature: the reel must loop."""
+    tl = the trend's timeline module (FPS, NFRAMES, LINES, optional FLASH, optional VIGNETTE strength: 0 for bright flat backdrops, optional CAPTION = (text, y ratio) held the whole reel,
+    optional WATERMARK = True or "dark": the WATERMARK name of the root .env on every frame). No fade, no signature: the reel must loop."""
     tmp = os.path.join(wk, "post"); os.makedirs(tmp, exist_ok=True)
+    wm = getattr(tl, "WATERMARK", False); wm_text = os.environ.get("WATERMARK", "") if wm else ""
+    if wm and not wm_text: raise SystemExit("timeline.WATERMARK is set but WATERMARK is empty in the root .env")
     vig = vignette(getattr(tl, "VIGNETTE", 0.42)); white = Image.new("RGB", (W, H), (255, 255, 255))
     for f in range(1, tl.NFRAMES + 1):
         t = (f - 1) / tl.FPS
@@ -78,6 +101,7 @@ def run(tl, frames, wk, out, audio, sub_y=0.74, bloom_thr=240, bloom_k=0.35):
         if getattr(tl, "CAPTION", None): im = caption(im, *tl.CAPTION)
         for t0, t1, text in getattr(tl, "TYPED", []):
             if t0 <= t < t1: im = typed(im, text)
+        if wm_text: im = watermark(im, wm_text, wm == "dark")
         a = 0.0
         for ts, s in getattr(tl, "FLASH", []):
             if ts <= t < ts + 0.25: a = max(a, s * (1 - (t - ts) / 0.25) ** 1.4)

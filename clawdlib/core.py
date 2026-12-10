@@ -1,6 +1,6 @@
 """clawdlib.core: Blender scene bootstrap, materials/shaders, primitives, lights, cameras, animation curves.
 Importing this module RESETS the Blender scene (empty factory settings). Units: metres, Z up, U = 0.1 (one Clawd 'pixel')."""
-import bpy, bmesh, math, random
+import bpy, bmesh, math, os, random
 from mathutils import Vector
 U = 0.1; PI = math.pi
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -87,8 +87,9 @@ M = {"or": mat("orange", (215, 119, 87), 0.7, spec=0.25), "eye": mat("eye", (6, 
 WHITE = mat("white", (248, 246, 240), 0.5)
 RED = mat("red", (214, 36, 36), 0.45)
 BLACK = M["eye"]
-try: FONT = bpy.data.fonts.load("C:/Windows/Fonts/arialbd.ttf")
-except Exception: FONT = None
+FONT = None                              # a bold system font for 3D text (None = Blender's own font)
+for _p in (os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "arialbd.ttf"), "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+    if os.path.exists(_p): FONT = bpy.data.fonts.load(_p); break
 
 
 # ---------------- geometry helpers ----------------

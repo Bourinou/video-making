@@ -24,7 +24,7 @@ SKIP = ("how to", "tutorial", "compilation", "explained", "reaction", "#2", "ful
 def ytdlp(args, capture=True):
     exe = ytdlp_exe()
     if not exe:
-        sys.exit("yt-dlp is missing. Run: pip install -r requirements.txt")
+        sys.exit("yt-dlp is missing. Install the kit's requirements: pip install -r requirements.txt (see README.md, Install)")
     return subprocess.run([exe, "--no-warnings"] + args, capture_output=capture, text=True)
 
 

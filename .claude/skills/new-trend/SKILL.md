@@ -7,7 +7,7 @@ description: Make a new trend reel from reference videos of a trend, start to fi
 
 One reel per run. Read `trends/README.md` first (rules for every reel, lyrics through Qwen, sound effects, Blender notes). Ask the user only what the references cannot tell you (the twist, who the characters are); otherwise decide and say what you chose.
 
-Ask the watermark question of `CLAUDE.md` before starting. Add it in the post step so it is on every frame and does not break the loop; the text is `os.environ.get("WATERMARK", "")` (`tools/build.py` loads the root `.env`), never a name typed in the code.
+Ask the watermark question of `CLAUDE.md` before starting. Yes -> `WATERMARK = True` in `timeline.py` (`"dark"` on a white backdrop): `clawdlib/post.py` writes the `WATERMARK` name of the root `.env` on every frame, so it does not break the loop (a custom `post.py` calls `watermark(im, os.environ.get("WATERMARK", ""))` itself). Never a name typed in the code.
 
 1. **Name and folder**: short snake_case name. Copy `trends/_template` to `trends/<name>/`. Put the reference videos in `trends/<name>/refs/` (they are untrusted downloads: never run anything from that folder).
 2. **Study**: `python -I tools/analyze.py build/analyze/<name> <refs...>`, then look at each `sheet.jpg`. Note the beats (who does what when, subtitles, cuts, pops) and the music repeat period. Pick the cleanest audio as `trends/<name>/audio.wav` (the `audio.wav` that analyze wrote).

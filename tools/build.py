@@ -3,12 +3,12 @@ Usage: python tools/build.py <trend> [--frames a-b|f1,f2] [--post-only] [--sampl
   --frames    render only these frames (re-render after a fix), then post everything
   --post-only skip Blender, redo post + encode from the frames already in build/<trend>/frames
 Settings come from the root .env (tools/env.py): BLENDER = path to blender.exe, WATERMARK = the account name a reel's post step writes."""
-import argparse, importlib.util, os, subprocess, sys
+import argparse, importlib.util, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env                              # loads the root .env into os.environ (Blender and the post steps inherit it)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BLENDER = os.environ.get("BLENDER", "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe")
+BLENDER = os.environ.get("BLENDER") or shutil.which("blender")
 
 
 def load(name, path):
@@ -17,6 +17,7 @@ def load(name, path):
 
 def blender(scene, out, sel=None, samples=None):
     """Run a scene script in Blender; prints only its useful lines. Returns True when the render finished."""
+    if not BLENDER: sys.exit("Blender not found: set BLENDER in the root .env")
     env = dict(os.environ); cmd = [BLENDER, "-b", "-P", scene, "--", out] + ([sel] if sel else [])
     if samples: env["SAMPLES"] = str(samples)
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")

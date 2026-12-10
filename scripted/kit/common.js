@@ -68,7 +68,7 @@ export const cuts = (list, end) => list.map(([kind, a, v = 1, o = {}], i) => S(k
 export function sfxFrom(PAGES, P, extra = []) {
   const fx = [], add = (file, at, gain = -8, why = '', trim) => { if (at < 1e8) fx.push({ file: `sound/sfx/${file}.wav`, at: +at.toFixed(3), gain_db: gain, why, ...(trim ? { trim } : {}) }); };
   const p = (k, i = 0) => (P[k] === undefined ? 1e9 : Array.isArray(P[k]) ? P[k][i] : i ? 1e9 : P[k]);
-  add('switch', p('lamp'), -8, 'lamp on'); add('pop', p('hero'), -8, 'lambda lands'); add('hop', p('heroHop'), -10, 'lambda hops');
+  add('switch', p('lamp'), -8, 'lamp on'); add('pop', p('hero'), -8, 'lambda lands'); add('hop', p('heroHop'), -10, 'lambda hops'); add('hop', p('clawdHop'), -10, 'Clawd hops');
   for (const k of ['box', 'add', 'one', 'succ', 'comp', 'nil', 'dart', 'any', 'anyval', 'anyref', 'leaves', 'nothing']) add('pop', p(k), -10, k);
   for (let i = 0; i < 3; i++) add('pop', p('cells') + 0.14 * (3 - i), -12, 'list cell');
   for (let i = 0; i < 3; i++) add('roll', p('ballsIn') + i * 0.14, -13, 'ball rolls in');

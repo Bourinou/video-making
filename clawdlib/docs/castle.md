@@ -18,7 +18,7 @@ Import: `from clawdlib.packs.castle import ...`
 - Lawn: `grass_blades(name, m, X, Y, Z, seed, h, w, bend)` = a dense lawn in ONE mesh (a bent pointed blade per point, ~5 triangles;
   400k blades are fine) + `blade_mat()` (root-to-tip gradient, dry blades, light through the blades, a sky-bent normal so blades seen
   from either side read as grass; `hide=True` = only in the rendered world). Turn its shadows off. Keep it (and every plant) off the
-  characters' paths, or stems go through capes and feet: `<reel>` filters points by distance to path segments.
+  characters' paths, or stems go through capes and feet: filter the points by distance to the path segments.
 - Forest: `conifer_kits(needle_m, bark_m, n, h, tiers, seed, shadow)` = conifer variants as instance collections, placed by thousands
   with `scatter` (far ones: fewer tiers, `shadow=False`).
   Anything beyond the haze volume box gets no fog: call `aerial(m)` on its materials (needles, bark) before `paint()` (shader haze
@@ -34,7 +34,7 @@ Import: `from clawdlib.packs.castle import ...`
   cracks + clouds), `stone_orange()` true-orange stone material (dark cracks, noise variation, bump); `stone_orange_photo(aid, tile, k)`
   the same from a Poly Haven rock photo (use a natural rock such as `worn_rock_natural_01`, tile 0.3, k 1.6: the default
   `rock_wall_08` is a brick wall and reads as bricks) (`colorize`: exact true orange on average, photo roughness and bump). Reads as an orange rock golem.
-  Close-up look (<reel> v5): `stone_clawd(..., intensity=10, metric="DISTANCE", smooth=1, cuts=128, sharp=0, eye_out=0.3, round_=0.05,
+  Close-up look: `stone_clawd(..., intensity=10, metric="DISTANCE", smooth=1, cuts=128, sharp=0, eye_out=0.3, round_=0.05,
   limb_cell=0.09)` + `stone_orange_photo(..., blend=0.6)`: rounded boulders with clean cracks (the Chebychev default turns thin cracks into
   staircases and torn flaps on the box edges, and blend 0.25 shows box-projection seams on slopes). Each part carries a `crack` attribute
   the photo material darkens. Gate rule: dressed blocks must never share a face plane with the wall/recess behind them (z-fighting flicker).

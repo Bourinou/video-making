@@ -54,10 +54,12 @@ def ensure_server():
 
     if up():
         return
+    if not QWEN_DIR:
+        sys.exit("Ollama is not running and QWEN_DIR is empty: start Ollama, or set QWEN_DIR in the root .env")
     env = dict(os.environ,
                OLLAMA_MODELS=os.path.join(QWEN_DIR, "ollama-models"),
                OLLAMA_FLASH_ATTENTION="1", OLLAMA_KV_CACHE_TYPE="q8_0")
-    subprocess.Popen([os.path.join(QWEN_DIR, "Ollama", "ollama.exe"), "serve"],
+    subprocess.Popen([os.path.join(QWEN_DIR, "Ollama", "ollama.exe" if os.name == "nt" else "ollama"), "serve"],
                      env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     for _ in range(30):

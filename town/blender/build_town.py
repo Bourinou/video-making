@@ -338,20 +338,6 @@ def siding_mat(color, board=0.22):
     return m
 
 
-def skin_mat(color):
-    """Skin: soft sheen and a little light passing through, so it reads as vinyl toy skin instead of flat paint."""
-    key = ("skin", color)
-    if key not in _mats:
-        m = mat(color, 0.42); b = m.node_tree.nodes["Principled BSDF"]; m.name = f"skin_{color}"
-        for k, v in (("Subsurface Weight", 0.25), ("Subsurface Radius", (0.12, 0.05, 0.03)), ("Subsurface Scale", 0.08), ("Coat Weight", 0.15), ("Coat Roughness", 0.3)):
-            try:
-                b.inputs[k].default_value = v
-            except Exception:
-                pass
-        _mats[key] = m
-    return _mats[key]
-
-
 def glass_mat():
     key = ("glass",)
     if key not in _mats:
@@ -855,6 +841,9 @@ def townhall(ox, oy):
     box("flagpole", (0.1, 0.1, 6), (ox + 8.5, oy - 2, 3), mat("#c9c9c9", 0.25), 0)
     box("flag", (1.6, 0.04, 1.0), (ox + 9.35, oy - 2, 5.4), tex_mat("plain", "#c1121f", 2.5, 0.02, fabric="cotton_jersey"), 0.01)
     bush(ox - 6, oy - 1.6); bush(ox + 6, oy - 1.6); tree(ox - 9, oy + 1, 1.1); tree(ox + 10.5, oy + 2, 1.0)
+
+
+JAR_FACES = ["smile", "grin", "laugh", "smile", "grin", "laugh"]   # the smiles kept in jars (assets/faces)
 
 
 def jar(loc, parent=None, face="smile", scale=1.0):

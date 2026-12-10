@@ -5,7 +5,6 @@ it, the tool restarts itself inside .venv, so `python tools/<tool>.py ...` alway
 """
 import json
 import os
-import platform
 import shutil
 import subprocess
 import sys
@@ -16,21 +15,12 @@ CONFIG = KIT / "config"
 ASSETS = KIT / "assets"
 BIN = KIT / "bin"
 SR = 44100
+NO_BLENDER = "Blender not found. Install Blender 5.3 (blender.org) or set BLENDER in the root .env."
 WIN = os.name == "nt"
 
 
-def load_env():
-    """Personal settings: the .env at the project root (KEY=value, not in git; .env.example lists the keys). The shell wins."""
-    p = KIT.parent / ".env"
-    if not p.exists(): return
-    for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines():
-        ln = ln.strip()
-        if ln and not ln.startswith("#") and "=" in ln:
-            k, v = ln.split("=", 1); v = v.strip().strip('"').strip("'")
-            if v: os.environ.setdefault(k.strip(), v)
-
-
-load_env()
+sys.path.append(str(KIT.parent / "tools"))
+import env  # noqa: E402,F401  (the root .env -> os.environ: BLENDER, WATERMARK, HASHTAGS, ELEVENLABS_API_KEY)
 
 
 def venv_python():
@@ -46,8 +36,7 @@ def ensure_venv():
         os.execv(str(vp), [str(vp)] + sys.argv)
 
 
-if True:
-    ensure_venv()
+ensure_venv()
 
 
 def ffmpeg_exe():
@@ -86,8 +75,6 @@ def world():
     return load_json(CONFIG / "world.json", {}) or {}
 
 
-
-
 def project_dir(arg):
     p = Path(arg)
     if not p.is_absolute() and not p.exists():
@@ -98,11 +85,10 @@ def project_dir(arg):
 
 
 def find_blender():
-    """Blender executable: BLENDER env var, PATH, or the usual install folders."""
-    w = world()
-    for c in [os.environ.get("BLENDER")]:
-        if c and Path(c).exists():
-            return str(c)
+    """Blender executable: BLENDER of the root .env, PATH, or the usual install folders."""
+    c = os.environ.get("BLENDER")
+    if c and Path(c).exists():
+        return str(c)
     exe = shutil.which("blender")
     if exe:
         return exe
@@ -127,7 +113,7 @@ def blender_run(args, quiet=True):
     """Run Blender in the background. Fails loudly with the useful part of the log."""
     exe = find_blender()
     if not exe:
-        sys.exit("Blender not found. Install Blender 4.2 or newer (blender.org), or set BLENDER in the root .env.")
+        sys.exit(NO_BLENDER)
     p = subprocess.run([exe, "--background", "--factory-startup"] + [str(a) for a in args], cwd=KIT,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0 or "OK:" not in p.stdout:
@@ -136,4 +122,3 @@ def blender_run(args, quiet=True):
     if not quiet:
         print("\n".join(l for l in p.stdout.splitlines() if l.startswith(("OK:", "WARN", "CHECK"))))
     return p.stdout
-

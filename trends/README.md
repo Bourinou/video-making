@@ -8,10 +8,10 @@ One reel at a time: no plans, no tracker, no orchestrator.
 - `clawdlib/`: the reusable kit. Base modules in `clawdlib/*.py` (rig, core, props, sets, gait, render, post), themed packs in `clawdlib/packs/*.py`. **Read `clawdlib/CATALOG.md` (short index) before modelling anything, then only the sheets you need in `clawdlib/docs/`.** Whatever a reel adds that could serve again goes into `clawdlib`, its sheet and the index in the same session.
 - `tools/`: `analyze.py` (study references), `build.py` (render + post + encode), `check.py` (verification), `polyhaven.py` (CC0 Poly Haven textures/models/HDRIs into `assets/`, not in git; run with `python -I`), `qwen_text.py` (local Qwen fills text placeholders, e.g. lyrics).
 - `to_publish/clawdy_<name>.mp4`: where `build.py` writes the reel, and where it waits until the user says it is posted (then it moves to `published/`).
-- `build/<name>/`: frames and temp files (not in git). Always safe to delete: nothing a reel needs to be rebuilt may live there. Sources that are not ours (stock footage, downloads) are cut to what the reel uses and kept in `trends/<name>/` (e.g. `trends/<reel>/fx/`).
+- `build/<name>/`: frames and temp files (not in git). Always safe to delete: nothing a reel needs to be rebuilt may live there. Sources that are not ours (stock footage, downloads) are cut to what the reel uses and kept in `trends/<name>/` (e.g. `trends/<name>/fx/`).
 
 ## Settings
-The root `.env` (see `.env.example`): `BLENDER`, `WATERMARK`, `HASHTAGS`, `QWEN_DIR`, `QWEN_MODEL`. `tools/build.py` loads it, so Blender and every `post.py` see the values in `os.environ`. A watermark writes `os.environ.get("WATERMARK", "")`, never a name typed in the code.
+The root `.env` (see `.env.example`): `BLENDER`, `WATERMARK`, `HASHTAGS`, `QWEN_DIR`, `QWEN_MODEL`. `tools/build.py` loads it, so Blender and every `post.py` see the values in `os.environ`. A watermark is `WATERMARK = True` in `timeline.py` (`"dark"` on a white backdrop): `clawdlib/post.py` writes the `WATERMARK` name; never a name typed in the code.
 
 ## Rules for every reel
 - Portrait 1080×1920, 30 fps. Keep faces and text out of the top 12 % and bottom 20 % (Instagram UI); subtitles sit at 74 % height.

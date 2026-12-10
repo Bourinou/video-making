@@ -2,15 +2,14 @@
 #   bash kit/tools/build.sh <name> <v> check    one still per page (n=8) + contact sheets -> videos/<name>/check_<v>/sheet_*.png
 #   bash kit/tools/build.sh <name> <v> mix      sound: effects + music + voice -> videos/<name>/sound/mix_<v>.wav (-14 LUFS)
 #   bash kit/tools/build.sh <name> <v> final    mix, then 6 parallel render chunks (PARTS=n to change; n=32, fixed lights, x264 medium crf 16), joined -> videos/<name>/out/<name>_<v>.mp4
+# Watermark (asked for every video): WM=1 in front writes the WATERMARK name of the root .env on every frame: WM=1 bash kit/tools/build.sh ...
 # The voice comes first, on its own (it may bill credits): cd videos/<name> && python ../../kit/tools/voice.py <v> [--edge]
 set -eo pipefail
 NAME=$1; V=$2; WHAT=$3; KIT=$(cd "$(dirname "$0")/.." && pwd); DIR="$KIT/../videos/$NAME"
-[ -n "$CHROME_PATH" ] || [ ! -f "$KIT/../../.env" ] || export CHROME_PATH="$(grep -m1 '^CHROME_PATH=' "$KIT/../../.env" | cut -d= -f2- | tr -d '\r')"   # root .env
-[ -n "$CHROME_PATH" ] || [ ! -f "C:/Program Files/Google/Chrome/Application/chrome.exe" ] || export CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"
 cd "$DIR"; mkdir -p sound out
 SCHED() { node --input-type=module -e "import {pathToFileURL} from 'node:url'; const m = await import(pathToFileURL('sched_$V.js').href); $1"; }
 T=$(SCHED "console.log(m.total)")
-R() { node "$KIT/render.mjs" --name="$NAME" --v="$V" "$@"; }
+R() { node "$KIT/render.mjs" --name="$NAME" --v="$V" ${WM:+--wm} "$@"; }   # render.mjs reads the root .env (CHROME_PATH, WATERMARK)
 mix() {
   [ -f sound/sfx/pop.wav ] || python "$KIT/tools/audio.py" sfx
   node "$KIT/tools/cues.mjs" $V

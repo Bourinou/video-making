@@ -2,13 +2,13 @@
 
 Narrated 9:16 story Shorts in the "In this town" style: blocky Roblox-like people, a sped-up deep narrator, word-by-word captions,
 one background track, and **me (Clawdy) in the story**. Everything is built from code with Blender (Eevee). The method is the
-`town-story` skill; this file is the reference. `projects/example_rain/` and `projects/example_smile_law/` are the examples in git (older ones: I am not in them yet); your own projects are personal and not in git, and a finished one is the best to copy from.
+`town-story` skill; this file is the reference. `projects/example_rain/` and `projects/example_smile_law/` are the examples in git; your own projects are personal and not in git, and a finished one is the best to copy from.
 
 ## Layout
 - `tools/`: `voice.py` (narration), `voice_import.py` (a ready MP3), `check_script.py`, `run.py` (build / check / stills / estimate / preview /
   final / assemble), `shotkit.py` (camera helpers), `audio.py` + `sfx_extra.py` (synthesized effects, ambience, mix),
-  `viral.py` (study reference Shorts), `faces.py`, `cloth.py`, `lookdev.py`,
-  `setcheck.py`, `compare.py`, `polyhaven.py` (CC0 photo textures). Tools restart themselves inside `town/.venv`.
+  `music.py` (the synthesized fallback track), `match_chant.py` (tune a narrator chant take to a model sound), `viral.py` (study reference Shorts), `faces.py`, `cloth.py`, `lookdev.py`,
+  `setcheck.py`, `compare.py`. CC0 photo textures: `python -I ../tools/polyhaven.py tex <id> --dest assets/polyhaven`. Tools restart themselves inside `town/.venv`.
 - `blender/`: `build_town.py` (the builder: sets, props, characters, cameras, look), `sets/`, `props/` (one file per added set or prop;
   `props/clawd.py` is me), `check_shots.py`, `check_overlap.py`, `render_frames.py`, `render_still.py`.
 - `config/`: `world.json` (voice, music, captions, render and cinematic settings), `looks.json` (character presets), `sets_catalog.md`
@@ -18,6 +18,11 @@ one background track, and **me (Clawdy) in the story**. Everything is built from
 - `SCENE_GUIDE.md`: every field of `scene.json`.
 
 Run everything from `town/`: `py -3.12 tools/<tool>.py <slug> ...` (`py -3.12` is the Windows launcher; `python3` elsewhere).
+
+## Install
+Once, from `town/`: `py -3.12 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt` (`.venv/bin/python` on Mac and
+Linux). Blender 5.3: its path is `BLENDER` in the root `.env`; without it the tools look on the PATH and in the usual install folders.
+ffmpeg comes with `imageio-ffmpeg`.
 
 ## Reusable sounds and music (use these first, add new ones here)
 | What | File | How to use |

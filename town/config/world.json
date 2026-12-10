@@ -26,7 +26,6 @@
  "samples": 16,
  "preview_samples": 4,
  "still_samples": 16,
- "watermark": "",
  "exposure": -0.3,
  "raytracing": false,
  "cinematic": {

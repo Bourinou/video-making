@@ -25,7 +25,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from audio import mix
-from common import KIT, ffmpeg_exe, find_blender, load_json, project_dir, run_ffmpeg, world
+from common import KIT, NO_BLENDER, ffmpeg_exe, find_blender, load_json, project_dir, run_ffmpeg, world
 
 FONT = KIT / "fonts" / "ArchivoBlack-Regular.ttf"
 CHEER = re.compile(r"\b(clever|genius|much better|lovely|nice)\b", re.I)
@@ -34,7 +34,7 @@ CHEER = re.compile(r"\b(clever|genius|much better|lovely|nice)\b", re.I)
 def blender(args):
     exe = find_blender()
     if not exe:
-        sys.exit("Blender not found. Install Blender 4.2+ (blender.org) or set BLENDER in the root .env.")
+        sys.exit(NO_BLENDER)
     cmd = [exe, "--background", "--factory-startup"] + [str(a) for a in args]
     p = subprocess.run(cmd, cwd=KIT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0 or ("OK:" not in p.stdout):
@@ -175,8 +175,7 @@ def estimate(proj):
 
 
 def description(proj, video):
-    sc = load_json(proj / "scene.json", {}); sp = load_json(proj / "script.json", {})
-    name = sc.get("music", world().get("music"))
+    sp = load_json(proj / "script.json", {})
     # format: one short funny line in the first person (I am Clawdy), blank line, the HASHTAGS of the root .env + 2 tags
     lines = [sp.get("description", sp.get("title", "")), "", sp.get("tags", (os.environ.get("HASHTAGS", "") + " #inthistown #roblox").strip()), ""]
     # Instagram: no credit lines in the description
@@ -192,7 +191,7 @@ def watermark(im, text):
     size = int(im.width * 0.039)
     if size not in _WM:
         try:
-            _WM[size] = ImageFont.truetype("C:/Windows/Fonts/ARIALN.TTF", size)
+            _WM[size] = ImageFont.truetype("ARIALN.TTF", size)   # Arial Narrow from the system fonts; else the kit font
         except Exception:
             _WM[size] = font(size)
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -260,7 +259,7 @@ def assemble(proj, final):
         music_under=float(world().get("musicUnderVoice", -11)), speech_duck=float(world().get("musicSpeechDuck", 0.8)),
         music_duck=[(time_of(d["from"], tl), time_of(d["to"], tl), d.get("gain", 0.5)) for d in sc.get("musicDuck", [])])
     caps = caption_chunks(tl); style = world().get("captions", {})
-    wm = (load_json(proj / "script.json", {}) or {}).get("watermark", world().get("watermark"))   # asked for every video; "" = none
+    wm = (load_json(proj / "script.json", {}) or {}).get("watermark")   # asked for every video; "" = none
     if wm is True: wm = os.environ.get("WATERMARK", "")   # true = the account name of the root .env
     out = KIT / "output"; out.mkdir(exist_ok=True)
     silent = audio_dir / "_video.mp4"

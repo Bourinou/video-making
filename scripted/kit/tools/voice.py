@@ -24,13 +24,9 @@ for s in script:
     for c in s['chunks']:
         if not re.search(r'[.!?…:]["»)]?\s*$', c['say']): sys.exit(f"chunk {c['id']} does not end a sentence: cut chunks only at sentence ends")
 
-def key():
-    if os.environ.get('ELEVENLABS_API_KEY'): return os.environ['ELEVENLABS_API_KEY'].strip()
-    env = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '.env')      # the project root
-    if os.path.exists(env):
-        for line in open(env, encoding='utf-8'):
-            if line.startswith('ELEVENLABS_API_KEY='): return line.split('=', 1)[1].strip()
-    return ''
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools'))
+import env   # the root .env -> os.environ (tools/env.py); the shell wins
+def key(): return os.environ.get('ELEVENLABS_API_KEY', '').strip()
 
 TOK = re.compile(r'\S+')
 def is_word(w): return any(x.isalnum() for x in w)

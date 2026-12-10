@@ -3,16 +3,23 @@
 // Run from anywhere; paths for --out/--audio are relative to the current folder (tools/build.sh runs it from the video's folder).
 //
 //   node kit/render.mjs --name=<video> --v=v1 --stills=0.5,2.5,4.5 [--n=8] [--out=stills]
+//   add --wm to either: writes the WATERMARK name of the root .env on every frame (asked for every video)
 //   node kit/render.mjs --name=<video> --v=v1 --video [--from=0 --to=6] [--fps=30] [--n=32] [--lj=0] [--crf=16] [--audio=sound/mix_v1.wav] [--out=out/v1.mp4]
 //
 // --n = sub-frames per frame (motion blur + lens blur + anti-aliasing): 8 = stills to check, 32 = final.
 // --lj=0 = fixed lights (no soft-shadow jitter, shadow maps drawn once per frame): ~10 % faster, looks the same on this stage.
-// Set CHROME_PATH to use your own Chrome instead of the one puppeteer downloaded.
+// Chrome: CHROME_PATH (environment or root .env), else an installed Chrome, else the one puppeteer downloaded.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // scripted/: serves kit/ and videos/
+const envFile = path.join(ROOT, '..', '.env');   // personal settings of the project root; a variable already set in the shell wins
+if (fs.existsSync(envFile)) for (const l of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Za-z_]\w*)\s*=\s*(.*?)\s*$/); if (m && m[2] && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2'); }
+const CHROME = process.env.CHROME_PATH || [`${process.env.PROGRAMFILES}/Google/Chrome/Application/chrome.exe`, `${process.env['PROGRAMFILES(X86)']}/Google/Chrome/Application/chrome.exe`,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
+const WM = args.wm ? (typeof args.wm === 'string' ? args.wm : process.env.WATERMARK || '') : '';
+if (args.wm && !WM) { console.log('--wm: WATERMARK is not set in the root .env'); process.exit(1); }
 if (!args.name) { console.log('missing --name=<video folder in videos/>'); process.exit(1); }
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.glb': 'model/gltf-binary', '.hdr': 'application/octet-stream' };
 const server = http.createServer((req, res) => {
@@ -29,14 +36,14 @@ if (args.video && !args.png) try { const { WebSocketServer } = await import('ws'
 const port = server.address().port;
 
 const angle = process.platform === 'darwin' ? ['--use-angle=metal'] : process.platform === 'win32' ? ['--use-angle=d3d11'] : [];
-const browser = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined,
+const browser = await puppeteer.launch({ headless: true, executablePath: CHROME || undefined,
   args: ['--hide-scrollbars', '--force-color-profile=srgb', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-gpu-vsync', '--run-all-compositor-stages-before-draw', ...angle] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
 page.on('console', (m) => { if (['error', 'warning', 'warn'].includes(m.type())) console.log('[page]', m.type(), m.text()); });
 page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 page.on('response', (r) => { if (r.status() >= 400) console.log('[missing]', r.url()); });
-await page.goto(`http://127.0.0.1:${port}/kit/index.html?render=1&name=${encodeURIComponent(args.name)}&v=${args.v || 'v1'}${args.lj ? `&lj=${args.lj}` : ''}`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${port}/kit/index.html?render=1&name=${encodeURIComponent(args.name)}&v=${args.v || 'v1'}${args.lj ? `&lj=${args.lj}` : ''}${WM ? `&wm=${encodeURIComponent(WM)}` : ''}`, { waitUntil: 'load' });
 await page.waitForFunction('window.__ready === true', { timeout: 120000 });
 
 const gpu = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2'); const x = gl && gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'unknown'; });

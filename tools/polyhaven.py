@@ -1,8 +1,9 @@
 """Download CC0 assets from Poly Haven (no credit needed) into assets/polyhaven/<id>/ (not in git). Data only: images, .blend, .hdr.
-Usage: python -I tools/polyhaven.py tex|model|hdri <id> [<id> ...] [--res 2k]
+Usage: python -I tools/polyhaven.py tex|model|hdri <id> [<id> ...] [--res 2k] [--dest <folder>]
   tex   -> <id>/<id>_{diff,nor_gl,rough,ao,disp}_<res>.jpg|png
   model -> <id>/<id>_<res>.blend + textures/ (load its data with bpy.data.libraries.load: never open it as the main file)
   hdri  -> <id>/<id>_<res>.hdr (default res 4k)
+--dest: another folder than assets/polyhaven (the town kit reads town/assets/polyhaven).
 Ask the user before downloading (name, source, size): `--dry` prints the sizes only."""
 import json, os, sys, urllib.request
 
@@ -32,6 +33,7 @@ if __name__ == "__main__":
     args = [x for x in sys.argv[1:] if not x.startswith("--")]; kind, ids = args[0], args[1:]
     res = sys.argv[sys.argv.index("--res") + 1] if "--res" in sys.argv else ("4k" if kind == "hdri" else "2k")
     if "--res" in sys.argv: ids = [i for i in ids if i != res]
+    if "--dest" in sys.argv: ROOT = os.path.abspath(sys.argv[sys.argv.index("--dest") + 1]); ids = [i for i in ids if os.path.abspath(i) != ROOT]
     tot = 0
     for a in ids:
         for url, rel, size in plan(kind, a, res):

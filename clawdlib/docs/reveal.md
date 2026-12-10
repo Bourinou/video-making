@@ -24,7 +24,7 @@ Import: `from clawdlib.packs.reveal import ...`
   the sun lamp, otherwise a second sun glare shows in the sky).
 - Lighting that works for a sunny photoreal castle: sun 9 W/m² (angle 0.01), HDRI `kloofendal_43d_clear_puresky` strength 0.95 with
   `cam_boost` 1.06 plus a contrasty post grade (less sky fill = deeper, more cinematic shadows; the sky the camera sees is unchanged), haze volume box density 0.0024. Objects whose shadow would hide a character behind them: `visible_shadow = False`.
-- Sunset (see `<reel>`): key the sun lamp down (elevation, azimuth, warmer colour, less energy) and fade the HDRI into a Sky Texture
+- Sunset: key the sun lamp down (elevation, azimuth, warmer colour, less energy) and fade the HDRI into a Sky Texture
   `SINGLE_SCATTERING` (scale ×0.3 to match the HDRI's brightness, `aerosol_density` 2.2) whose `sun_elevation`/`sun_rotation` follow the lamp
   (`sun_rotation = atan2(-dx, -dy)` for the direction (dx, dy, dz) towards the sun). **Eevee draws no sky sun disc** (`sun_disc` is Cycles
   only), and a disc built in the world shader from `Generated` coordinates did not show either: put a far emissive sphere (2000 m,

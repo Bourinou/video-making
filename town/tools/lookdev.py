@@ -1,4 +1,4 @@
-"""Character line-up test (used by setup, and after any change to faces, hair, clothes or looks.json).
+"""Character line-up test (run it after any change to faces, hair, clothes or looks.json).
 
   python tools/lookdev.py [look1 look2 ...]     -> output/setup_check.png (line-up) + output/lookdev_close.png
 """

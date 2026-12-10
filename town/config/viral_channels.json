@@ -1,5 +1,5 @@
 {
-  "_note": "Channels whose Shorts tabs viral.py reads (YouTube search hides most Shorts). Use the channel URL (most reliable) or @handle. Add new In This Town channels you find.",
+  "_note": "Channels whose Shorts tabs `tools/viral.py search` reads (YouTube search hides most Shorts). Use the channel URL (most reliable) or @handle. Add new In This Town channels you find.",
   "channels": [
     "https://www.youtube.com/channel/UC6QGWJuHd0Dv1tvC9ena3LQ/shorts",
     "https://www.youtube.com/channel/UCUayw3SkGYlGK_XosKVbtZg/shorts",

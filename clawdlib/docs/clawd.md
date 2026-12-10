@@ -7,7 +7,7 @@ Import: `from clawdlib import *`
   - `cap=True`: employee outfit — white cap, red brim and badge, worried eyebrows, two sweat drops.
 - `pose(ch, f, loc, rz, rx, eyes, look, up, mouth, arms, legs, sq, paw_z, drops)`: keys the whole rig at frame `f`. Call it every frame.
   - `eyes`: `open | wide | puppy | closed | happy | sad` (`EYE` dict). `look` −1..1 sideways, `up` in U.
-  - `mouth` 0..1 (use `talk(t, LINES)`), `arms=(left, right)` radians, `legs` swing, `sq` squash/stretch (1 = none).
+  - `mouth` 0..1 (use `talk(t, LINES)` from `core.py`), `arms=(left, right)` radians, `legs` swing, `sq` squash/stretch (1 = none).
   - `drops=(u, u)`: sweat drop progress 0..1 each, `None` = hidden. `AWAY`: park a character off-screen in shots where it must not appear.
   - `brow` (no cap only): `None` = hidden, > 0 angry (0.2–0.5), < 0 worried. `blush` 0..1 pink cheeks. `fold` 0..1 swings the arm stubs forward (arms folded). Eyes `squeeze` = `> <`, `smug` = closed `v v` (haughty / hmph).
   - Angry brows read as mean very fast: for a cute sulk use no brows, `puppy` eyes, blush and `smug`.
