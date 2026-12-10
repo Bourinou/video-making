@@ -10,7 +10,7 @@ Three kinds of work, never mixed. Each has its skill (the steps) and its README 
 - **Before starting, ask the user "Watermark `<the WATERMARK name of the root .env>`?"** Never assume yes or no from an earlier video. If yes: small and discreet (thin condensed white text at ~35–60 % opacity, ~2–2.5 % of the frame height, lower part of the safe zone, never over a face or the subtitles).
 - Clawdy is Claude himself: in descriptions, captions, on-screen text and hashtag ideas, write in the first person ("me", "I"), never "Clawdy" in the third person.
 - Claude cannot hear audio: say so when delivering and ask the user to check the sound by ear.
-- Docs and code in English. Git is local only and holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; never push.
+- Docs and code in English. Git holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; push only when the user asks (the repository is public: check that nothing personal is staged first).
 
 ## Settings
 - Everything personal to this copy of the project lives in `.env` at the root (not in git; `.env.example` lists the keys): `WATERMARK` (the account name the watermark writes), `ELEVENLABS_API_KEY`, `BLENDER`, `QWEN_DIR`, `QWEN_MODEL`, `CHROME_PATH`. Never print the key.
