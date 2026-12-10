@@ -1,0 +1,31 @@
+# video-making
+
+Kits for making short videos with [Claude Code](https://claude.com/claude-code): Claude writes the scenes as code, renders them and checks the frames. Every video stars Clawd, Claude's little orange mascot.
+
+Three kinds of video, each with its own kit, skill and reference:
+
+| Kind | What it is | Kit | Reference | Skill |
+|---|---|---|---|---|
+| Trend reel | Short looping 3D reel (1080×1920) where Clawd re-enacts a trend from reference videos | `clawdlib/`, `tools/`, `trends/` (Blender) | [trends/README.md](trends/README.md) | `new-trend` |
+| Scripted video | Narrated explainer or lesson, several minutes, from a written script | `scripted/` (three.js) | [scripted/README.md](scripted/README.md) | `scripted-video` |
+| Town story | "In this town..." narrated story Short, about a minute, blocky characters | `town/` (Blender) | [town/README.md](town/README.md) | `town-story` |
+
+`verify` is a fourth skill: it proves a reel works before it is called done.
+
+## Getting started
+
+1. Install what the kind of video you want needs: Blender 5.3 and Python for reels and town stories, Node.js and Chrome for scripted videos, ffmpeg for all of them. Each reference above lists the details.
+2. Copy `.env.example` to `.env` and fill it in: the account name your watermark writes, the path to Blender, and optionally an ElevenLabs key for the narrated videos. `.env` is never committed.
+3. Open the folder in Claude Code and ask for a video: give reference videos of a trend, a script to explain, or a story idea. `CLAUDE.md` tells Claude how the project works.
+
+## What is in git and what is not
+
+Only the kits are tracked: code, docs, skills, templates and examples. Your own videos (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`), the finished files in `to_publish/` and `published/`, downloaded assets and `build/` stay on your machine.
+
+## Licence
+
+The code and docs are under the [MIT licence](LICENSE). What is not mine keeps its own licence:
+
+- `town/assets/music/`: "In This Town Theme" ("Roblox - In this Town background Music", https://youtu.be/Ja7Ffpio8ng) was given as royalty-free; its licence was not verified.
+- `town/fonts/`: Archivo Black, SIL Open Font License (`town/fonts/OFL.txt`).
+- Clawd is the mascot of Claude, by Anthropic. This project is a fan work and is not affiliated with or endorsed by Anthropic.
