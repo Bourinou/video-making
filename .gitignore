@@ -1,0 +1,47 @@
+build/
+__pycache__/
+*.mp4
+*.wav
+refs/
+node_modules/
+.env
+scripted/videos/*/sound/
+scripted/videos/*/check_*/
+scripted/videos/*/out/
+assets/
+# town-story kit: keep the small reusable assets, skip what is big or rebuilt
+!town/assets/
+town/assets/polyhaven/
+!town/assets/sfx/*.wav
+town/.venv/
+town/output/
+town/references/
+town/projects/*/audio/
+town/projects/*/frames_*/
+town/projects/*/stills/
+town/projects/*/*.blend
+town/projects/*/*.blend1
+town/projects/*/shot_check.json
+town/projects/*/build_report.json
+town/projects/_*/
+
+# stray logs and Scala build folders
+*.log
+.scala-build/
+.bsp/
+
+# personal output: the folders stay in git (.gitkeep), what is inside never does
+published/*
+!published/.gitkeep
+to_publish/*
+!to_publish/.gitkeep
+
+# the user's own videos: only the kits, templates and examples are in git
+trends/*
+!trends/_template/
+!trends/README.md
+town/projects/*
+!town/projects/example_*/
+scripted/videos/*
+!scripted/videos/_template/
+clawdlib/docs/reels.md

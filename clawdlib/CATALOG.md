@@ -1,0 +1,31 @@
+# clawdlib catalog (index)
+
+Everything reusable, by module. In a scene: `from clawdlib import *` (inside Blender; importing resets the scene). Units: metres, Z up, `U = 0.1`. Colours are sRGB 0–255 tuples.
+
+**How to use it**: find the function below, then read only that module's sheet in `clawdlib/docs/<module>.md` (signatures, sizes, gotchas). Do not read every sheet.
+**When a reel adds something reusable**: put the code in the right module (a themed set of pieces = a new file in `clawdlib/packs/`), describe it in its sheet, and add its name to the line below, in the same session.
+
+## Base (`clawdlib/*.py`): `from clawdlib import *` gives clawd, core, props, sets and `render`; `gait` is imported explicitly, `post` is loaded by `tools/build.py`
+- [`clawd`](docs/clawd.md) — the character: `clawd`, `pose`
+- [`core`](docs/core.md) — shaders, primitives, lights, cameras, curves: `lin`, `mat`, `spot_mat`, `bump`, `P_`, `coat`, `metal`, `vary`, `tiles`, `link`, `empty`, `from_bm`, `box`, `sphere`, `cone`, `mesh`, `torus`, `cyl`, `fixn`, `dome`, `text`, `light`, `key`, `camera`, `ease`, `back`, `pop`, `talk`
+- [`props`](docs/props.md) — food, phones and small props: `burger`, `soda`, `noserve`, `menu_board`, `puff`, `anger`, `nokia`
+- [`sets`](docs/sets.md) — backdrops and rooms: `diner`, `flat_mat`, `dreamy`, `drift`, `wallpaper`, `backrooms`
+- [`gait`](docs/gait.md) — planted-feet walk for the Clawd rig: `plan_steps`, `gait`, `legs_apply`
+- [`render`](docs/render.md) — Eevee setup and frame rendering: `render.setup`, `render.render`, `render.run`
+- [`post`](docs/post.md) — bloom, vignette, captions, audio loop, encode (plain Python, not Blender): `bloom`, `subtitle`, `caption`, `typed`, `vignette`, `loop_audio`, `run`
+
+## Packs (`clawdlib/packs/*.py`): themed pieces born from one reel, import explicitly with `from clawdlib.packs.<name> import ...`
+- [`alien`](docs/alien.md) — alien Clawdys, smartphone playing a video, soft shadows: `alien_skin`, `alien_clawd`, `antennae`, `soft_shadow`, `screen_mat`, `smartphone`
+- [`castle`](docs/castle.md) — medieval castle gate kit: `apply_mods`, `cut`, `ycyl`, `subdiv_box`, `displace`, `stone_orange`, `stone_orange_photo`, `steel`, `cloth`, `banner_mat`, `banner`, `gate_wall`, `voussoirs`, `portcullis`, `tower`, `timber_house`, `holes`, `slate_roof`, `house_detail`, `wheel`, `cart`, `conifer`, `needles`, `aerial`, `stone_clawd`, `knight_gear`, `courses`, `masonry`, `height_map`, `sample`, `grid_axis`, `relief_grid`, `plant_kit`, `scatter`, `fbm`, `blade_mat`, `grass_blades`, `conifer_kits`
+- [`field`](docs/field.md) — night grass field, frog costume, dance helpers: `grass_mat`, `star_world`, `night_field`, `dancer_lights`, `frog_suit`, `legs_out`, `dance`
+- [`human`](docs/human.md) — realistic people from MPFB: `human`, `part`, `tint`, `place`, `bone`, `face`, `smile`, `ik`, `look_at`, `arms_rest`, `walk`, `legs_rest`, `flat`, `hair_strands`, `stubble`
+- [`office`](docs/office.md) — night office desk at desk-toy scale: `op_`, `wood`, `slab`, `tube`, `soft`, `rotary_phone`, `printer`, `chair_back`, `book`, `wire_glass`, `brick`, `desk_edge`, `night_office`, `buzz`
+- [`pord`](docs/pord.md) — peeking and suspicious faces: `curtain`, `squint`, `sus_brows`, `roll`, `link_lights`
+- [`reveal`](docs/reveal.md) — viewport-to-render wave + Poly Haven loaders: `reveal_group`, `reveal_key`, `solid_wrap`, `wrap_all`, `ph_tex`, `ph_model`, `ph_world`, `reveal_world`, `fly`, `fly_out`, `hdri_sun`
+- [`viewport`](docs/viewport.md) — Blender viewport look + the default cube that turns into Clawd: `seg`, `backdrop`, `grid_floor`, `cam_gizmo`, `light_gizmo`, `outline`, `morph_rig`, `shape`, `wink`, `stage_lights`
+- [`water`](docs/water.md) — drinks and duck-scale sets: `clear_mat`, `water_mat`, `planks`, `bricks`, `stars_mat`, `lathe`, `bottle`, `glass`, `chair`, `world`, `starry_stage`, `home`, `garden`
+- [`xmas`](docs/xmas.md) — Christmas props (also in `from clawdlib import *`): `santa_hat`, `fireplace`, `flicker`, `gift`, `xmas_tree`, `sparkle`, `stripes`, `wreath`, `candle`, `cookies`, `cozy_room`, `cozy_tick`
+- [`xmas_card`](docs/xmas_card.md) — Christmas greeting-card backdrops: `card_mat`, `snow_mat`, `snow_bank`, `wall`, `glitter_tree`, `twinkle`, `bauble`, `swing`, `ribbon_bow`, `plus_sign`, `snowfall`, `fall`, `red_card`, `gold_card`, `gold_bokeh`, `card_tick`, `set_world`
+
+## Reels made with it
+One paragraph per reel (length, sets, scale of Clawd, tricks) in `docs/reels.md`: your own log, personal and not in git (create it with your first reel). Read the entry of a reel close to the new one.

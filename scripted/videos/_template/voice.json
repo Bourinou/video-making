@@ -1,0 +1,10 @@
+{
+ "lang": "en",
+ "voice_id": "onwK4e9ZLuTAKqWW03F9",
+ "voice_name": "Daniel - Steady Broadcaster (premade, British, male)",
+ "model": "eleven_multilingual_v2",
+ "settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": true, "speed": 0.95},
+ "edge_voice": "en-GB-RyanNeural",
+ "edge_rate": "-4%",
+ "pronounce": {"λ": "lambda"}
+}

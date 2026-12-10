@@ -1,0 +1,3020 @@
+{
+ "fps": 30,
+ "looks": {
+  "me": {
+   "skin": "#f2c48d",
+   "hair": "messy",
+   "hairColor": "#4a2c1a",
+   "top": {
+    "pattern": "plain",
+    "color": "#eceae4"
+   },
+   "bottom": {
+    "pattern": "denim",
+    "color": "#4a6fa5"
+   },
+   "shoes": "#ffffff",
+   "extras": [
+    "pocket"
+   ]
+  },
+  "mia": {
+   "skin": "#f7d2b0",
+   "hair": "pigtails",
+   "hairColor": "#f2c230",
+   "freckles": true,
+   "dress": true,
+   "top": {
+    "pattern": "dots",
+    "color": "#ff9ec4"
+   },
+   "bottom": {
+    "skin": true
+   },
+   "shoes": "#e63946",
+   "scale": 0.78
+  },
+  "cop": {
+   "skin": "#e0a878",
+   "hair": "buzz",
+   "hairColor": "#2b1a10",
+   "hat": "police",
+   "top": {
+    "pattern": "plain",
+    "color": "#2541b2",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#1d2d6b"
+   },
+   "shoes": "#111111",
+   "extras": [
+    "badge"
+   ]
+  },
+  "cop2": {
+   "skin": "#8d5524",
+   "hair": "buzz",
+   "hairColor": "#111111",
+   "hat": "police",
+   "top": {
+    "pattern": "plain",
+    "color": "#2541b2",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#1d2d6b"
+   },
+   "shoes": "#111111",
+   "extras": [
+    "badge"
+   ]
+  },
+  "mayor": {
+   "skin": "#f2c48d",
+   "hair": "bald",
+   "hairColor": "#9a9a9a",
+   "hat": "tophat",
+   "top": {
+    "pattern": "plain",
+    "color": "#2b2b33",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#2b2b33"
+   },
+   "shoes": "#111111",
+   "extras": [
+    "lapels",
+    "tie"
+   ]
+  },
+  "granny": {
+   "skin": "#f0c8a0",
+   "hair": "bun",
+   "hairColor": "#f2f2f2",
+   "dress": true,
+   "top": {
+    "pattern": "floral",
+    "color": "#ffffff",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "skin": true
+   },
+   "shoes": "#6b3f2a"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "hair": "spiky",
+   "hairColor": "#5a3a22",
+   "top": {
+    "pattern": "plaid",
+    "color": "#ffffff",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#2f6b3a"
+   },
+   "extras": [
+    "suspenders"
+   ]
+  },
+  "girl": {
+   "skin": "#8d5524",
+   "hair": "ponytail",
+   "hairColor": "#ff7a1a",
+   "top": {
+    "pattern": "stripes",
+    "color": "#3a86ff"
+   },
+   "bottom": {
+    "pattern": "denim",
+    "color": "#3a3a4a"
+   }
+  },
+  "lady": {
+   "skin": "#f2c48d",
+   "hair": "long",
+   "hairColor": "#1b1b1b",
+   "top": {
+    "pattern": "plain",
+    "color": "#d62828"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#2b2d42"
+   },
+   "shoes": "#111111",
+   "freckles": true
+  },
+  "guy": {
+   "skin": "#e0ac69",
+   "hair": "messy",
+   "hairColor": "#c9a227",
+   "top": {
+    "pattern": "stripes",
+    "color": "#2a9d8f"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#3d405b"
+   }
+  },
+  "worker": {
+   "skin": "#d8b08c",
+   "hair": "buzz",
+   "hairColor": "#555555",
+   "top": {
+    "pattern": "plain",
+    "color": "#7d7d85",
+    "sleeves": "long"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#55555c"
+   },
+   "extras": [
+    "apron"
+   ]
+  },
+  "comic": {
+   "skin": "#f2c48d",
+   "hair": "spiky",
+   "hairColor": "#8338ec",
+   "top": {
+    "pattern": "dots",
+    "color": "#ffbe0b"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#22223b"
+   }
+  },
+  "kidA": {
+   "skin": "#f2c48d",
+   "hair": "messy",
+   "hairColor": "#6b4226",
+   "hat": "partyhat",
+   "hatColor": "#ffbe0b",
+   "top": {
+    "pattern": "stripes",
+    "color": "#ff006e"
+   },
+   "bottom": {
+    "pattern": "denim",
+    "color": "#3a3a4a"
+   },
+   "scale": 0.72
+  },
+  "kidB": {
+   "skin": "#e0ac69",
+   "hair": "bangs",
+   "hairColor": "#111111",
+   "hat": "partyhat",
+   "hatColor": "#06d6a0",
+   "top": {
+    "pattern": "dots",
+    "color": "#3a86ff"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#3a3a4a"
+   },
+   "scale": 0.7,
+   "freckles": true
+  },
+  "kidC": {
+   "skin": "#8d5524",
+   "hair": "buzz",
+   "hairColor": "#111111",
+   "hat": "partyhat",
+   "hatColor": "#8338ec",
+   "top": {
+    "pattern": "plain",
+    "color": "#fb5607"
+   },
+   "bottom": {
+    "pattern": "plain",
+    "color": "#3a3a4a"
+   },
+   "scale": 0.7
+  }
+ },
+ "sets": [
+  {
+   "type": "street",
+   "at": [
+    0,
+    0
+   ],
+   "length": 84,
+   "cars": false
+  },
+  {
+   "type": "party",
+   "at": [
+    70,
+    4
+   ],
+   "cake": 0.65
+  },
+  {
+   "type": "stage",
+   "at": [
+    110,
+    0
+   ]
+  },
+  {
+   "type": "factory",
+   "at": [
+    160,
+    10
+   ]
+  },
+  {
+   "type": "library",
+   "at": [
+    210,
+    0
+   ]
+  },
+  {
+   "type": "townhall",
+   "at": [
+    260,
+    10
+   ]
+  },
+  {
+   "type": "forest",
+   "at": [
+    260,
+    24
+   ]
+  },
+  {
+   "type": "jarroom",
+   "at": [
+    300,
+    0
+   ]
+  },
+  {
+   "type": "mayorhouse",
+   "at": [
+    350,
+    10
+   ]
+  }
+ ],
+ "props": [
+  {
+   "type": "sign",
+   "at": [
+    6,
+    3.7
+   ],
+   "text": "NO\nSMILING"
+  },
+  {
+   "type": "sign",
+   "at": [
+    -37,
+    6.3
+   ],
+   "text": "TOWN\nLIMITS",
+   "style": "limit",
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L25",
+      "t": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "type": "sign",
+   "at": [
+    352.3,
+    5.6
+   ],
+   "text": "TOWN\nLIMITS",
+   "style": "limit",
+   "rot": -10,
+   "show": [
+    {
+     "from": {
+      "line": "L26",
+      "t": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "type": "car",
+   "at": [
+    -30,
+    2.0
+   ],
+   "color": "#c0392b"
+  },
+  {
+   "type": "car",
+   "at": [
+    -13,
+    -2.2
+   ],
+   "color": "#2e86de",
+   "rot": 180
+  },
+  {
+   "type": "car",
+   "at": [
+    30,
+    2.0
+   ],
+   "color": "#f5f6fa"
+  },
+  {
+   "type": "car",
+   "at": [
+    26,
+    -2.2
+   ],
+   "color": "#27ae60",
+   "rot": 180
+  },
+  {
+   "type": "lamp",
+   "at": [
+    344,
+    3.0
+   ]
+  },
+  {
+   "type": "lamp",
+   "at": [
+    356,
+    3.0
+   ]
+  },
+  {
+   "type": "lamp",
+   "at": [
+    252,
+    4.0
+   ]
+  },
+  {
+   "type": "lamp",
+   "at": [
+    268,
+    4.0
+   ]
+  },
+  {
+   "type": "lamp",
+   "at": [
+    -33,
+    5.7
+   ]
+  },
+  {
+   "type": "book",
+   "at": [
+    210,
+    0.55,
+    0.92
+   ],
+   "pages": [
+    {
+     "left": "THE LAW\nof Smileville",
+     "right": "Rule 1:\nNo smiling.\nEver.",
+     "show": [
+      {
+       "from": {
+        "line": "L1",
+        "t": 0
+       },
+       "to": {
+        "line": "L16",
+        "t": 0
+       }
+      }
+     ]
+    },
+    {
+     "left": "PAGE 1\nNo smiling\ninside the\nTOWN LIMITS.",
+     "right": "",
+     "show": [
+      {
+       "from": {
+        "line": "L16",
+        "t": 0
+       },
+       "to": {
+        "line": "L17",
+        "t": 0
+       }
+      }
+     ]
+    },
+    {
+     "left": "PAGE 2\nEvery smile\ntaken belongs\nto the MAYOR.",
+     "right": "",
+     "show": [
+      {
+       "from": {
+        "line": "L17",
+        "t": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "flyface",
+   "face": "grin_fr",
+   "from": [
+    -13.55,
+    4.8,
+    2.03
+   ],
+   "to": [
+    -14.15,
+    4.8,
+    1.72
+   ],
+   "start": {
+    "line": "L2",
+    "t": 0.58
+   },
+   "end": {
+    "line": "L2",
+    "t": 0.8
+   },
+   "size": 0.42
+  },
+  {
+   "type": "flyface",
+   "face": "mayor_smile",
+   "from": [
+    350,
+    5.72,
+    2.17
+   ],
+   "to": [
+    349.5,
+    5.25,
+    1.62
+   ],
+   "start": {
+    "line": "L35",
+    "t": 0.32
+   },
+   "end": {
+    "line": "L35",
+    "t": 0.6
+   },
+   "size": 0.42
+  }
+ ],
+ "characters": [
+  {
+   "id": "w_granny",
+   "like": "granny",
+   "at": [
+    -2,
+    5.2
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L4",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "at": 0
+     },
+     "to": {
+      "line": "L3",
+      "t": 1
+     },
+     "start": [
+      -2,
+      5.2
+     ],
+     "end": [
+      5.2,
+      5.2
+     ],
+     "step": 9,
+     "amp": 22
+    }
+   ]
+  },
+  {
+   "id": "w_dad",
+   "like": "dad",
+   "at": [
+    0,
+    4.5
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "phase": 1,
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L4",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "at": 0
+     },
+     "to": {
+      "line": "L3",
+      "t": 1
+     },
+     "start": [
+      0.5,
+      4.5
+     ],
+     "end": [
+      9.0,
+      4.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_girl",
+   "like": "girl",
+   "at": [
+    -3,
+    3.9
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L4",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "at": 0
+     },
+     "to": {
+      "line": "L3",
+      "t": 1
+     },
+     "start": [
+      -3.5,
+      3.9
+     ],
+     "end": [
+      6.0,
+      3.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_guy",
+   "like": "guy",
+   "at": [
+    -6,
+    5.0
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "phase": 1,
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L4",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "at": 0
+     },
+     "to": {
+      "line": "L3",
+      "t": 1
+     },
+     "start": [
+      -6,
+      5.0
+     ],
+     "end": [
+      3.5,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_far",
+   "like": "lady",
+   "at": [
+    8,
+    -4.5
+   ],
+   "z": 0.16,
+   "rot": -90,
+   "show": [
+    {
+     "from": {
+      "line": "L1",
+      "t": 0
+     },
+     "to": {
+      "line": "L4",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "at": 0
+     },
+     "to": {
+      "line": "L3",
+      "t": 1
+     },
+     "start": [
+      9,
+      -4.5
+     ],
+     "end": [
+      -2,
+      -4.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "victim",
+   "like": "lady",
+   "at": [
+    -13.3,
+    4.8
+   ],
+   "z": 0.16,
+   "rot": -90,
+   "face": "grin",
+   "faces": [
+    {
+     "at": {
+      "line": "L2",
+      "t": 0.6
+     },
+     "face": "flat"
+    }
+   ]
+  },
+  {
+   "id": "cop_grab",
+   "like": "cop2",
+   "at": [
+    -15.1,
+    4.8
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "face": "angry",
+   "hold": "emptyjar",
+   "armRaise": [
+    {
+     "at": {
+      "line": "L2",
+      "t": 0.25
+     },
+     "angle": -78
+    }
+   ]
+  },
+  {
+   "id": "dogowner",
+   "like": "dad",
+   "at": [
+    -24.2,
+    5.1
+   ],
+   "z": 0.16,
+   "rot": 10
+  },
+  {
+   "id": "dog_sad",
+   "kind": "dog",
+   "at": [
+    -23.2,
+    4.5
+   ],
+   "z": 0.16,
+   "rot": -30,
+   "look": {
+    "color": "#d9a066"
+   }
+  },
+  {
+   "id": "me_home",
+   "like": "me",
+   "at": [
+    9.0,
+    6.8
+   ],
+   "rot": 25,
+   "show": [
+    {
+     "from": {
+      "line": "L6",
+      "t": 0
+     },
+     "to": {
+      "line": "L14",
+      "t": 0
+     }
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L10",
+      "t": 0.1
+     },
+     "face": "shock"
+    },
+    {
+     "at": {
+      "line": "L12",
+      "t": 0.5
+     },
+     "face": "worried"
+    }
+   ]
+  },
+  {
+   "id": "mia_home",
+   "like": "mia",
+   "at": [
+    10.3,
+    6.8
+   ],
+   "rot": -25,
+   "show": [
+    {
+     "from": {
+      "line": "L6",
+      "t": 0
+     },
+     "to": {
+      "line": "L14",
+      "t": 0
+     }
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L9",
+      "t": 0.62
+     },
+     "face": "smile"
+    },
+    {
+     "at": {
+      "line": "L12",
+      "t": 0.55
+     },
+     "face": "scared"
+    }
+   ],
+   "hops": [
+    {
+     "from": {
+      "line": "L9",
+      "t": 0.65
+     },
+     "to": {
+      "line": "L10",
+      "t": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cop_street",
+   "like": "cop",
+   "at": [
+    12.4,
+    5.0
+   ],
+   "z": 0.16,
+   "rot": 90,
+   "face": "angry",
+   "show": [
+    {
+     "from": {
+      "line": "L6",
+      "t": 0
+     },
+     "to": {
+      "line": "L11",
+      "t": 0
+     }
+    }
+   ],
+   "turns": [
+    {
+     "at": {
+      "line": "L10",
+      "t": 0.25
+     },
+     "rot": 238,
+     "dur": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cop_mag",
+   "like": "cop",
+   "at": [
+    11.95,
+    6.8
+   ],
+   "rot": -90,
+   "face": "angry",
+   "hold": "magnifier",
+   "show": [
+    {
+     "from": {
+      "line": "L11",
+      "t": 0
+     },
+     "to": {
+      "line": "L13",
+      "t": 0
+     }
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L12",
+      "t": 0.0
+     },
+     "face": "talk"
+    },
+    {
+     "at": {
+      "line": "L12",
+      "t": 0.45
+     },
+     "face": "angry"
+    }
+   ],
+   "armRaise": [
+    {
+     "at": {
+      "line": "L11",
+      "t": 0.2
+     },
+     "angle": -76
+    }
+   ],
+   "head": [
+    {
+     "at": {
+      "line": "L11",
+      "t": 0.5
+     },
+     "x": 8,
+     "dur": 0.3
+    }
+   ]
+  },
+  {
+   "id": "crowd0",
+   "like": "granny",
+   "at": [
+    0.5,
+    4.6
+   ],
+   "z": 0.16,
+   "rot": -15,
+   "face": "grin",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.05
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ],
+   "hops": []
+  },
+  {
+   "id": "crowd1",
+   "like": "dad",
+   "at": [
+    1.8,
+    5.2
+   ],
+   "z": 0.16,
+   "rot": -10,
+   "face": "smile",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [],
+   "hops": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.1
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "crowd2",
+   "like": "girl",
+   "at": [
+    3.0,
+    4.4
+   ],
+   "z": 0.16,
+   "rot": -5,
+   "face": "grin",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.05
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ],
+   "hops": []
+  },
+  {
+   "id": "crowd3",
+   "like": "guy",
+   "at": [
+    4.3,
+    5.1
+   ],
+   "z": 0.16,
+   "rot": 0,
+   "face": "smile",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [],
+   "hops": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.1
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "crowd4",
+   "like": "lady",
+   "at": [
+    5.5,
+    4.5
+   ],
+   "z": 0.16,
+   "rot": 5,
+   "face": "grin",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.05
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ],
+   "hops": []
+  },
+  {
+   "id": "crowd5",
+   "like": "worker",
+   "at": [
+    6.8,
+    5.0
+   ],
+   "z": 0.16,
+   "rot": 10,
+   "face": "smile",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [],
+   "hops": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.1
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "crowd6",
+   "like": "comic",
+   "at": [
+    8.0,
+    4.6
+   ],
+   "z": 0.16,
+   "rot": 15,
+   "face": "grin",
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wave": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.05
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ],
+   "hops": []
+  },
+  {
+   "id": "dog_happy",
+   "kind": "dog",
+   "at": [
+    10.3,
+    4.4
+   ],
+   "z": 0.16,
+   "rot": -20,
+   "look": {
+    "color": "#d9a066"
+   },
+   "show": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ],
+   "wag": [
+    {
+     "from": {
+      "line": "L32",
+      "t": 0.0
+     },
+     "to": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "me_night",
+   "like": "me",
+   "at": [
+    -35.2,
+    5.9
+   ],
+   "rot": -35,
+   "face": "sly",
+   "hold": "shovel",
+   "armRaise": [
+    {
+     "at": {
+      "line": "L25",
+      "t": 0.1
+     },
+     "angle": -40
+    },
+    {
+     "at": {
+      "line": "L25",
+      "t": 0.3
+     },
+     "fromAngle": -40,
+     "angle": -5
+    },
+    {
+     "at": {
+      "line": "L25",
+      "t": 0.5
+     },
+     "fromAngle": -5,
+     "angle": -45
+    },
+    {
+     "at": {
+      "line": "L25",
+      "t": 0.7
+     },
+     "fromAngle": -45,
+     "angle": -5
+    }
+   ]
+  },
+  {
+   "id": "kidA",
+   "like": "kidA",
+   "at": [
+    70,
+    4.95
+   ]
+  },
+  {
+   "id": "kidB",
+   "like": "kidB",
+   "at": [
+    68.9,
+    4.95
+   ]
+  },
+  {
+   "id": "kidC",
+   "like": "kidC",
+   "at": [
+    71.1,
+    4.95
+   ]
+  },
+  {
+   "id": "partymom",
+   "like": "lady",
+   "at": [
+    72.7,
+    4.3
+   ],
+   "rot": -25
+  },
+  {
+   "id": "comic",
+   "like": "comic",
+   "at": [
+    110,
+    3.0
+   ],
+   "z": 0.8,
+   "face": "talk",
+   "faces": [
+    {
+     "at": {
+      "line": "L5",
+      "t": 0.5
+     },
+     "face": "sad"
+    }
+   ],
+   "armRaise": [
+    {
+     "at": {
+      "line": "L5",
+      "t": 0.05
+     },
+     "arm": 0,
+     "angle": -40
+    }
+   ]
+  },
+  {
+   "id": "worker",
+   "like": "worker",
+   "at": [
+    160,
+    9.2
+   ],
+   "rot": 0,
+   "show": [
+    {
+     "from": {
+      "line": "L13",
+      "t": 0
+     },
+     "to": {
+      "line": "L14",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "line": "L13",
+      "t": 0.0
+     },
+     "to": {
+      "line": "L13",
+      "t": 1.0
+     },
+     "start": [
+      160,
+      9.2
+     ],
+     "end": [
+      160,
+      6.4
+     ],
+     "step": 10,
+     "amp": 18
+    }
+   ]
+  },
+  {
+   "id": "mia_dawn",
+   "like": "mia",
+   "at": [
+    159.3,
+    7.4
+   ],
+   "rot": 35,
+   "face": "grin",
+   "show": [
+    {
+     "from": {
+      "line": "L28",
+      "t": 0
+     }
+    }
+   ],
+   "hops": [
+    {
+     "from": {
+      "line": "L28",
+      "t": 0.5
+     },
+     "to": {
+      "line": "L28",
+      "t": 0.95
+     }
+    },
+    {
+     "from": {
+      "line": "L31",
+      "t": 0.6
+     },
+     "to": {
+      "line": "L32",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "cop_dawn",
+   "like": "cop",
+   "at": [
+    160.7,
+    7.6
+   ],
+   "rot": -60,
+   "face": "angry",
+   "show": [
+    {
+     "from": {
+      "line": "L28",
+      "t": 0
+     }
+    }
+   ],
+   "hold": "paper",
+   "armRaise": [
+    {
+     "at": {
+      "line": "L29",
+      "t": 0.0
+     },
+     "angle": -60
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L30",
+      "t": 0.0
+     },
+     "face": "talk"
+    },
+    {
+     "at": {
+      "line": "L31",
+      "t": 0.12
+     },
+     "face": "smile"
+    }
+   ],
+   "head": [
+    {
+     "at": {
+      "line": "L29",
+      "t": 0.5
+     },
+     "z": -40,
+     "dur": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_libwalk",
+   "like": "me",
+   "at": [
+    207,
+    -3.6
+   ],
+   "rot": -140,
+   "show": [
+    {
+     "from": {
+      "line": "L14",
+      "t": 0
+     },
+     "to": {
+      "line": "L15",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "line": "L14",
+      "t": 0.0
+     },
+     "to": {
+      "line": "L14",
+      "t": 1.0
+     },
+     "start": [
+      207,
+      -3.6
+     ],
+     "end": [
+      209.2,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "me_lib",
+   "like": "me",
+   "at": [
+    210,
+    1.6
+   ],
+   "rot": 0,
+   "show": [
+    {
+     "from": {
+      "line": "L15",
+      "t": 0
+     }
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L16",
+      "t": 0.0
+     },
+     "face": "sly"
+    },
+    {
+     "at": {
+      "line": "L18",
+      "t": 0.0
+     },
+     "face": "shock"
+    },
+    {
+     "at": {
+      "line": "L18",
+      "t": 0.5
+     },
+     "face": "worried"
+    }
+   ],
+   "head": [
+    {
+     "at": {
+      "line": "L15",
+      "t": 0.0
+     },
+     "x": -14,
+     "dur": 0.3
+    },
+    {
+     "at": {
+      "line": "L18",
+      "t": 0.0
+     },
+     "x": 0,
+     "dur": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_sneak",
+   "like": "me",
+   "at": [
+    253.5,
+    19.6
+   ],
+   "rot": 90,
+   "face": "sly",
+   "sneak": true,
+   "walk": [
+    {
+     "from": {
+      "line": "L19",
+      "t": 0.3
+     },
+     "to": {
+      "line": "L19",
+      "t": 1.0
+     },
+     "start": [
+      253.5,
+      19.6
+     ],
+     "end": [
+      257.0,
+      19.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "me_peek",
+   "like": "me",
+   "at": [
+    296.3,
+    -2.6
+   ],
+   "rot": 120,
+   "face": "shock"
+  },
+  {
+   "id": "mayor_jars",
+   "like": "mayor",
+   "at": [
+    301.2,
+    1.7
+   ],
+   "rot": -15,
+   "face": "mayor_smile",
+   "hold": "jar",
+   "armRaise": [
+    {
+     "at": {
+      "line": "L21",
+      "t": 0.0
+     },
+     "angle": -45
+    }
+   ]
+  },
+  {
+   "id": "me_porch",
+   "like": "me",
+   "at": [
+    349.0,
+    3.4
+   ],
+   "rot": 25,
+   "face": "sly",
+   "hold": "shovel",
+   "show": [
+    {
+     "from": {
+      "line": "L26",
+      "t": 0
+     },
+     "to": {
+      "line": "L28",
+      "t": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mayor_home",
+   "like": "mayor",
+   "at": [
+    350,
+    6.0
+   ],
+   "z": 0.3,
+   "rot": 0,
+   "face": "mayor_smile",
+   "show": [
+    {
+     "from": {
+      "line": "L33",
+      "t": 0
+     }
+    }
+   ],
+   "faces": [
+    {
+     "at": {
+      "line": "L34",
+      "t": 0.7
+     },
+     "face": "mayor_shock"
+    },
+    {
+     "at": {
+      "line": "L35",
+      "t": 0.35
+     },
+     "face": "mayor_flat"
+    }
+   ]
+  },
+  {
+   "id": "copA",
+   "like": "cop",
+   "at": [
+    349.4,
+    -1.5
+   ],
+   "rot": 180,
+   "face": "angry",
+   "hold": "emptyjar",
+   "show": [
+    {
+     "from": {
+      "line": "L34",
+      "t": 0
+     }
+    }
+   ],
+   "walk": [
+    {
+     "from": {
+      "line": "L34",
+      "t": 0.0
+     },
+     "to": {
+      "line": "L34",
+      "t": 0.95
+     },
+     "start": [
+      349.4,
+      -1.5
+     ],
+     "end": [
+      349.5,
+      4.0
+     ]
+    }
+   ],
+   "turns": [],
+   "armRaise": [
+    {
+     "at": {
+      "line": "L35",
+      "t": 0.05
+     },
+     "angle": -78
+    }
+   ]
+  },
+  {
+   "id": "copB",
+   "like": "cop2",
+   "at": [
+    350.7,
+    -2.0
+   ],
+   "rot": 180,
+   "face": "angry",
+   "show": [
+    {
+     "from": {
+      "line": "L34",
+      "t": 0
+     }
+    }
+   ],
+   "phase": 1,
+   "walk": [
+    {
+     "from": {
+      "line": "L34",
+      "t": 0.0
+     },
+     "to": {
+      "line": "L34",
+      "t": 0.95
+     },
+     "start": [
+      350.7,
+      -2.0
+     ],
+     "end": [
+      350.8,
+      3.7
+     ]
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "line": "L1",
+   "from": 0.0,
+   "cam": [
+    1.5,
+    -4.0,
+    2.6
+   ],
+   "look": [
+    3.5,
+    5,
+    1.6
+   ],
+   "lens": 22,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L1",
+   "from": 0.5,
+   "cam": [
+    6,
+    1.4,
+    2.4
+   ],
+   "look": [
+    6,
+    3.7,
+    2.5
+   ],
+   "lens": 36,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L2",
+   "from": 0.0,
+   "cam": [
+    -14.2,
+    1.0,
+    2.0
+   ],
+   "look": [
+    -14.2,
+    4.8,
+    1.8
+   ],
+   "lens": 32,
+   "push": 0.08,
+   "time": "day"
+  },
+  {
+   "line": "L2",
+   "from": 0.52,
+   "cam": [
+    -13.75,
+    3.1,
+    1.95
+   ],
+   "look": [
+    -13.95,
+    4.8,
+    1.85
+   ],
+   "lens": 48,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L2",
+   "from": 0.85,
+   "cam": [
+    -14.25,
+    3.55,
+    2.1
+   ],
+   "look": [
+    -13.3,
+    4.8,
+    2.03
+   ],
+   "lens": 46,
+   "push": 0.2,
+   "time": "day"
+  },
+  {
+   "line": "L3",
+   "from": 0.0,
+   "cam": [
+    14,
+    4.7,
+    1.95
+   ],
+   "look": [
+    6,
+    4.7,
+    1.6
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L4",
+   "from": 0.0,
+   "cam": [
+    70,
+    -0.6,
+    2.1
+   ],
+   "look": [
+    70,
+    4.6,
+    1.35
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L4",
+   "from": 0.5,
+   "cam": [
+    69.75,
+    2.4,
+    1.9
+   ],
+   "look": [
+    70,
+    4.95,
+    1.38
+   ],
+   "lens": 42,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L5",
+   "from": 0.0,
+   "cam": [
+    110,
+    -6.5,
+    2.6
+   ],
+   "look": [
+    110,
+    3,
+    1.9
+   ],
+   "lens": 24,
+   "push": 0.1,
+   "time": "indoor"
+  },
+  {
+   "line": "L5",
+   "from": 0.5,
+   "cam": [
+    110,
+    0.9,
+    2.75
+   ],
+   "look": [
+    110,
+    3.0,
+    2.65
+   ],
+   "lens": 40,
+   "push": 0.15,
+   "time": "indoor"
+  },
+  {
+   "line": "L6",
+   "from": 0.0,
+   "cam": [
+    -23.6,
+    1.0,
+    1.6
+   ],
+   "look": [
+    -23.6,
+    4.8,
+    1.0
+   ],
+   "lens": 30,
+   "push": 0.08,
+   "time": "day"
+  },
+  {
+   "line": "L6",
+   "from": 0.55,
+   "cam": [
+    -24.2,
+    2.75,
+    1.0
+   ],
+   "look": [
+    -23.47,
+    4.02,
+    0.98
+   ],
+   "lens": 35,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L7",
+   "from": 0.0,
+   "cam": [
+    9.75,
+    5.15,
+    1.95
+   ],
+   "look": [
+    9,
+    6.8,
+    1.87
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L7",
+   "from": 0.55,
+   "cam": [
+    9.65,
+    3.2,
+    1.7
+   ],
+   "look": [
+    9.5,
+    6.8,
+    1.3
+   ],
+   "lens": 30,
+   "push": 0.08,
+   "time": "day"
+  },
+  {
+   "line": "L8",
+   "from": 0.0,
+   "cam": [
+    9.6,
+    5.3,
+    1.5
+   ],
+   "look": [
+    10.3,
+    6.8,
+    1.46
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L8",
+   "from": 0.55,
+   "cam": [
+    9.65,
+    3.3,
+    1.6
+   ],
+   "look": [
+    9.65,
+    6.8,
+    1.3
+   ],
+   "lens": 30,
+   "push": 0.08,
+   "time": "day"
+  },
+  {
+   "line": "L9",
+   "from": 0.0,
+   "cam": [
+    9.65,
+    5.45,
+    1.5
+   ],
+   "look": [
+    10.3,
+    6.8,
+    1.46
+   ],
+   "lens": 46,
+   "push": 0.22,
+   "time": "day"
+  },
+  {
+   "line": "L10",
+   "from": 0.0,
+   "cam": [
+    10.4,
+    0.9,
+    2.3
+   ],
+   "look": [
+    10.8,
+    6.2,
+    1.5
+   ],
+   "lens": 26,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L10",
+   "from": 0.5,
+   "cam": [
+    9.75,
+    5.15,
+    1.95
+   ],
+   "look": [
+    9,
+    6.8,
+    1.87
+   ],
+   "lens": 48,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L11",
+   "from": 0.0,
+   "cam": [
+    11.1,
+    2.4,
+    1.75
+   ],
+   "look": [
+    11.1,
+    6.8,
+    1.5
+   ],
+   "lens": 24,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L12",
+   "from": 0.0,
+   "cam": [
+    10.6,
+    6.2,
+    1.98
+   ],
+   "look": [
+    11.95,
+    6.8,
+    1.95
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L12",
+   "from": 0.5,
+   "cam": [
+    9.6,
+    5.35,
+    1.5
+   ],
+   "look": [
+    10.3,
+    6.8,
+    1.46
+   ],
+   "lens": 44,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L13",
+   "from": 0.0,
+   "cam": [
+    157,
+    -2.5,
+    1.4
+   ],
+   "look": [
+    160,
+    8,
+    4.8
+   ],
+   "lens": 20,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L13",
+   "from": 0.55,
+   "cam": [
+    160.5,
+    3.4,
+    1.9
+   ],
+   "look": [
+    160,
+    7.0,
+    1.8
+   ],
+   "lens": 32,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L14",
+   "from": 0.0,
+   "cam": [
+    210,
+    -4.8,
+    2.4
+   ],
+   "look": [
+    209.5,
+    1.5,
+    1.3
+   ],
+   "lens": 24,
+   "push": 0.1,
+   "time": "indoor"
+  },
+  {
+   "line": "L15",
+   "from": 0.0,
+   "cam": [
+    210,
+    -2.0,
+    2.1
+   ],
+   "look": [
+    210,
+    1.4,
+    1.4
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "indoor"
+  },
+  {
+   "line": "L16",
+   "from": 0.0,
+   "cam": [
+    209.63,
+    0.1,
+    1.85
+   ],
+   "look": [
+    209.63,
+    0.55,
+    0.93
+   ],
+   "lens": 20,
+   "push": 0.04,
+   "time": "indoor"
+  },
+  {
+   "line": "L17",
+   "from": 0.0,
+   "cam": [
+    209.64,
+    0.1,
+    1.85
+   ],
+   "look": [
+    209.63,
+    0.55,
+    0.93
+   ],
+   "lens": 20,
+   "push": 0.06,
+   "time": "indoor"
+  },
+  {
+   "line": "L18",
+   "from": 0.0,
+   "cam": [
+    210,
+    0.0,
+    2.0
+   ],
+   "look": [
+    210,
+    1.6,
+    1.87
+   ],
+   "lens": 42,
+   "push": 0.15,
+   "time": "indoor"
+  },
+  {
+   "line": "L19",
+   "from": 0.0,
+   "cam": [
+    253,
+    -6,
+    3.0
+   ],
+   "look": [
+    260,
+    6,
+    4.0
+   ],
+   "lens": 24,
+   "push": 0.1,
+   "time": "night"
+  },
+  {
+   "line": "L19",
+   "from": 0.45,
+   "cam": [
+    261.0,
+    24.6,
+    1.9
+   ],
+   "look": [
+    255.8,
+    19.6,
+    1.4
+   ],
+   "lens": 30,
+   "push": 0.08,
+   "time": "night"
+  },
+  {
+   "line": "L20",
+   "from": 0.0,
+   "cam": [
+    300,
+    -3.6,
+    2.0
+   ],
+   "look": [
+    300,
+    3.5,
+    2.0
+   ],
+   "lens": 22,
+   "push": 0.12,
+   "time": "dim"
+  },
+  {
+   "line": "L20",
+   "from": 0.55,
+   "cam": [
+    299.2,
+    1.9,
+    1.55
+   ],
+   "look": [
+    299.6,
+    3.45,
+    1.6
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "dim"
+  },
+  {
+   "line": "L21",
+   "from": 0.0,
+   "cam": [
+    300.85,
+    -0.3,
+    2.1
+   ],
+   "look": [
+    301.2,
+    1.7,
+    1.95
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "dim"
+  },
+  {
+   "line": "L22",
+   "from": 0.0,
+   "cam": [
+    301.5,
+    -1.8,
+    1.9
+   ],
+   "look": [
+    301.0,
+    2.6,
+    1.7
+   ],
+   "lens": 26,
+   "push": 0.08,
+   "time": "dim"
+  },
+  {
+   "line": "L22",
+   "from": 0.5,
+   "cam": [
+    297.7,
+    -1.75,
+    1.95
+   ],
+   "look": [
+    296.3,
+    -2.6,
+    1.87
+   ],
+   "lens": 42,
+   "push": 0.15,
+   "time": "dim"
+  },
+  {
+   "line": "L23",
+   "from": 0.0,
+   "cam": [
+    -36.07,
+    4.67,
+    1.95
+   ],
+   "look": [
+    -35.2,
+    5.9,
+    1.87
+   ],
+   "lens": 42,
+   "push": 0.15,
+   "time": "night"
+  },
+  {
+   "line": "L24",
+   "from": 0.0,
+   "cam": [
+    -37,
+    1.4,
+    2.0
+   ],
+   "look": [
+    -37,
+    6.3,
+    2.0
+   ],
+   "lens": 28,
+   "push": 0.15,
+   "time": "night"
+  },
+  {
+   "line": "L24",
+   "from": 0.55,
+   "cam": [
+    -37,
+    4.3,
+    2.2
+   ],
+   "look": [
+    -37,
+    6.3,
+    2.2
+   ],
+   "lens": 36,
+   "push": 0.12,
+   "time": "night"
+  },
+  {
+   "line": "L25",
+   "from": 0.0,
+   "cam": [
+    -35.6,
+    1.8,
+    2.0
+   ],
+   "look": [
+    -36.0,
+    6.0,
+    1.4
+   ],
+   "lens": 26,
+   "push": 0.08,
+   "time": "night"
+  },
+  {
+   "line": "L26",
+   "from": 0.0,
+   "cam": [
+    350,
+    -3.2,
+    2.6
+   ],
+   "look": [
+    350.5,
+    5.5,
+    2.4
+   ],
+   "lens": 26,
+   "push": 0.1,
+   "time": "night"
+  },
+  {
+   "line": "L26",
+   "from": 0.6,
+   "cam": [
+    351.6,
+    2.3,
+    2.3
+   ],
+   "look": [
+    352.3,
+    5.6,
+    2.2
+   ],
+   "lens": 34,
+   "push": 0.12,
+   "time": "night"
+  },
+  {
+   "line": "L27",
+   "from": 0.0,
+   "cam": [
+    342,
+    -11,
+    9
+   ],
+   "look": [
+    350,
+    6,
+    3
+   ],
+   "lens": 24,
+   "push": 0.2,
+   "time": "night"
+  },
+  {
+   "line": "L28",
+   "from": 0.0,
+   "cam": [
+    160,
+    4.1,
+    1.8
+   ],
+   "look": [
+    160,
+    7.5,
+    1.4
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "dawn"
+  },
+  {
+   "line": "L28",
+   "from": 0.5,
+   "cam": [
+    160.05,
+    6.25,
+    1.45
+   ],
+   "look": [
+    159.3,
+    7.4,
+    1.46
+   ],
+   "lens": 40,
+   "push": 0.15,
+   "time": "dawn"
+  },
+  {
+   "line": "L29",
+   "from": 0.0,
+   "cam": [
+    159.45,
+    6.9,
+    1.95
+   ],
+   "look": [
+    160.7,
+    7.6,
+    1.9
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "dawn"
+  },
+  {
+   "line": "L29",
+   "from": 0.55,
+   "cam": [
+    352.3,
+    2.0,
+    2.3
+   ],
+   "look": [
+    352.3,
+    5.6,
+    2.2
+   ],
+   "lens": 30,
+   "push": 0.12,
+   "time": "dawn"
+  },
+  {
+   "line": "L30",
+   "from": 0.0,
+   "cam": [
+    159.45,
+    6.9,
+    1.95
+   ],
+   "look": [
+    160.7,
+    7.6,
+    1.95
+   ],
+   "lens": 46,
+   "push": 0.15,
+   "time": "dawn"
+  },
+  {
+   "line": "L31",
+   "from": 0.0,
+   "cam": [
+    159.45,
+    6.9,
+    1.95
+   ],
+   "look": [
+    160.7,
+    7.6,
+    1.95
+   ],
+   "lens": 46,
+   "push": 0.2,
+   "time": "dawn"
+  },
+  {
+   "line": "L31",
+   "from": 0.55,
+   "cam": [
+    160,
+    3.9,
+    1.8
+   ],
+   "look": [
+    160,
+    7.5,
+    1.4
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "dawn"
+  },
+  {
+   "line": "L32",
+   "from": 0.0,
+   "cam": [
+    4.3,
+    -0.6,
+    2.2
+   ],
+   "look": [
+    4.5,
+    4.8,
+    1.6
+   ],
+   "lens": 24,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L32",
+   "from": 0.7,
+   "cam": [
+    9.63,
+    2.56,
+    1.05
+   ],
+   "look": [
+    10.11,
+    3.88,
+    0.98
+   ],
+   "lens": 35,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L33",
+   "from": 0.0,
+   "cam": [
+    350,
+    0.4,
+    2.4
+   ],
+   "look": [
+    350.6,
+    5.8,
+    2.1
+   ],
+   "lens": 30,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L34",
+   "from": 0.0,
+   "cam": [
+    350,
+    -6.5,
+    2.3
+   ],
+   "look": [
+    350,
+    4.5,
+    2.0
+   ],
+   "lens": 28,
+   "push": 0.1,
+   "time": "day"
+  },
+  {
+   "line": "L34",
+   "from": 0.62,
+   "cam": [
+    350,
+    3.0,
+    2.35
+   ],
+   "look": [
+    350,
+    6.0,
+    2.25
+   ],
+   "lens": 40,
+   "push": 0.15,
+   "time": "day"
+  },
+  {
+   "line": "L35",
+   "from": 0.0,
+   "cam": [
+    348.0,
+    3.3,
+    2.95
+   ],
+   "look": [
+    349.7,
+    5.4,
+    1.8
+   ],
+   "lens": 26,
+   "push": 0.08,
+   "time": "day"
+  },
+  {
+   "line": "L35",
+   "from": 0.75,
+   "cam": [
+    350,
+    3.0,
+    2.35
+   ],
+   "look": [
+    350,
+    6.0,
+    2.25
+   ],
+   "lens": 40,
+   "push": 0.12,
+   "time": "day"
+  },
+  {
+   "line": "L36",
+   "from": 0.0,
+   "cam": [
+    350,
+    3.4,
+    2.3
+   ],
+   "look": [
+    350,
+    6.0,
+    2.25
+   ],
+   "lens": 46,
+   "push": 0.3,
+   "time": "day"
+  }
+ ],
+ "sounds": [
+  {
+   "line": "L2",
+   "t": 0.56,
+   "name": "cartoon_pop"
+  },
+  {
+   "line": "L2",
+   "t": 0.8,
+   "name": "clink"
+  },
+  {
+   "line": "L2",
+   "t": 0.93,
+   "name": "thud"
+  },
+  {
+   "line": "L9",
+   "t": 0.62,
+   "name": "sparkle"
+  },
+  {
+   "line": "L10",
+   "t": 0.25,
+   "name": "whoosh"
+  },
+  {
+   "line": "L12",
+   "t": 0.5,
+   "name": "stamp"
+  },
+  {
+   "line": "L13",
+   "t": 0.0,
+   "name": "thud"
+  },
+  {
+   "line": "L16",
+   "t": 0.0,
+   "name": "slide"
+  },
+  {
+   "line": "L17",
+   "t": 0.0,
+   "name": "slide"
+  },
+  {
+   "line": "L18",
+   "t": 0.0,
+   "name": "boing"
+  },
+  {
+   "line": "L19",
+   "t": 0.4,
+   "name": "riser"
+  },
+  {
+   "line": "L20",
+   "t": 0.02,
+   "name": "boom"
+  },
+  {
+   "line": "L20",
+   "t": 0.55,
+   "name": "clink"
+  },
+  {
+   "line": "L21",
+   "t": 0.1,
+   "name": "clink"
+  },
+  {
+   "line": "L25",
+   "t": 0.1,
+   "name": "dig"
+  },
+  {
+   "line": "L25",
+   "t": 0.35,
+   "name": "dig"
+  },
+  {
+   "line": "L25",
+   "t": 0.6,
+   "name": "dig"
+  },
+  {
+   "line": "L26",
+   "t": 0.55,
+   "name": "thud"
+  },
+  {
+   "line": "L28",
+   "t": 0.5,
+   "name": "sparkle"
+  },
+  {
+   "line": "L30",
+   "t": 0.45,
+   "name": "stamp"
+  },
+  {
+   "line": "L31",
+   "t": 0.12,
+   "name": "sparkle"
+  },
+  {
+   "line": "L32",
+   "t": 0.02,
+   "name": "sparkle"
+  },
+  {
+   "line": "L34",
+   "t": 0.65,
+   "name": "boing"
+  },
+  {
+   "line": "L35",
+   "t": 0.33,
+   "name": "cartoon_pop"
+  },
+  {
+   "line": "L35",
+   "t": 0.62,
+   "name": "clink"
+  },
+  {
+   "line": "L35",
+   "t": 0.92,
+   "name": "thud"
+  }
+ ],
+ "ambience": [
+  {
+   "from": {
+    "at": 0
+   },
+   "to": {
+    "line": "L5",
+    "t": 0
+   },
+   "type": "birds",
+   "db": -26
+  },
+  {
+   "from": {
+    "line": "L6",
+    "t": 0
+   },
+   "to": {
+    "line": "L13",
+    "t": 1
+   },
+   "type": "birds",
+   "db": -26
+  },
+  {
+   "from": {
+    "line": "L19",
+    "t": 0
+   },
+   "to": {
+    "line": "L28",
+    "t": 0
+   },
+   "type": "crickets",
+   "db": -30
+  },
+  {
+   "from": {
+    "line": "L28",
+    "t": 0
+   },
+   "to": {
+    "line": "L32",
+    "t": 0
+   },
+   "type": "birds",
+   "db": -28
+  },
+  {
+   "from": {
+    "line": "L32",
+    "t": 0
+   },
+   "to": {
+    "line": "L33",
+    "t": 0
+   },
+   "type": "crowd",
+   "db": -22
+  },
+  {
+   "from": {
+    "line": "L33",
+    "t": 0
+   },
+   "to": {
+    "line": "L36",
+    "t": 1
+   },
+   "type": "birds",
+   "db": -28
+  }
+ ],
+ "musicDuck": [
+  {
+   "from": {
+    "line": "L19",
+    "t": 0
+   },
+   "to": {
+    "line": "L27",
+    "t": 1
+   },
+   "gain": 0.7
+  },
+  {
+   "from": {
+    "line": "L20",
+    "t": 0
+   },
+   "to": {
+    "line": "L20",
+    "t": 0.35
+   },
+   "gain": 0.15
+  },
+  {
+   "from": {
+    "line": "L35",
+    "t": 0.85
+   },
+   "to": {
+    "line": "L36",
+    "t": 0.2
+   },
+   "gain": 0.25
+  }
+ ]
+}

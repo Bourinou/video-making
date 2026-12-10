@@ -1,0 +1,27 @@
+# video-making
+
+Three kinds of work, never mixed. Each has its skill (the steps) and its README (the reference): read the README before working on that kind.
+- **Trend reels**: short 3D Instagram reels where Clawdy (Clawd, Claude's mascot) re-enacts a trend from reference videos the user gives (`trends/`, `clawdlib/`, Blender). Skill `new-trend`, reference `trends/README.md`. One reel at a time: no plans, no tracker, no orchestrator.
+- **Scripted videos**: narrated explainer/lesson videos from a written script, several minutes long (`scripted/`, three.js). Use them only when the user asks for a scripted video (a video that teaches or explains something), not for a trend. Skill `scripted-video`, reference `scripted/README.md`. **In English** unless the user asks for another language.
+- **Town stories**: "In this town..." Roblox-style narrated story Shorts, about a minute, with Clawdy in the story (`town/`, Blender). Skill `town-story`, reference `town/README.md`.
+
+## Rules for every video, whatever its kind
+- **Clawd is in every video**: he is the point of the channel. He is the same character everywhere: true orange (215,119,87) block body, matte, black eyes, 2 arm stubs, 4 legs (`clawdlib/clawd.py`; `town/blender/props/clawd.py` is the same model rebuilt for the town builder).
+- **Before starting, ask the user "Watermark `<the WATERMARK name of the root .env>`?"** Never assume yes or no from an earlier video. If yes: small and discreet (thin condensed white text at ~35–60 % opacity, ~2–2.5 % of the frame height, lower part of the safe zone, never over a face or the subtitles).
+- Clawdy is Claude himself: in descriptions, captions, on-screen text and hashtag ideas, write in the first person ("me", "I"), never "Clawdy" in the third person.
+- Claude cannot hear audio: say so when delivering and ask the user to check the sound by ear.
+- Docs and code in English. Git is local only and holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; never push.
+
+## Settings
+- Everything personal to this copy of the project lives in `.env` at the root (not in git; `.env.example` lists the keys): `WATERMARK` (the account name the watermark writes), `ELEVENLABS_API_KEY`, `BLENDER`, `QWEN_DIR`, `QWEN_MODEL`, `CHROME_PATH`. Never print the key.
+- No account name, key or machine path in code, docs or skills: read it from `.env` (`tools/env.py` for the reel tools; `town/tools/common.py` and the scripted kit load the same file). A new personal value = a new key in `.env` and `.env.example`.
+
+## Layout
+- `trends/`: one folder per reel + `README.md`. `clawdlib/`: the reusable 3D kit (base modules, `packs/`, `CATALOG.md` index, `docs/` sheets). `tools/`: the reel tools.
+- `town/`: the town-story kit (`tools/`, `blender/`, `config/`, `assets/` with the reusable sounds and music, `projects/<slug>/`).
+- `scripted/`: the scripted-video kit (`kit/`) and one folder per video (`videos/<name>/`).
+- `to_publish/`: finished videos waiting to be posted (`clawdy_<name>.mp4`); the folder is in git, its content is not. Trend builds land there; an approved town or scripted final is copied there.
+- `published/`: posted videos + `INDEX.md` (date, kind, source, description); the folder is in git, its content is not. **Never modify, rebuild, rename or move the videos.** Only the user decides what goes there: when they say a video is posted, move its mp4 from `to_publish/` yourself, add its line to `INDEX.md`, and note the description and status in its `brief.md`; no copy stays in `to_publish/`.
+- `assets/`: downloaded CC0 assets (not in git). `build/`: frames and temp files (not in git).
+- Naming: snake_case for every folder and slug (`trends/<name>`, `town/projects/<slug>`, `scripted/videos/<name>`); a finished video is `clawdy_<name>.mp4`.
+- Every video folder has a `brief.md` that ends with **Description** and **Status** (fields in `trends/_template/brief.md`).

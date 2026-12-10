@@ -1,0 +1,14 @@
+[
+ {"sec": "intro", "chunks": [
+  {"id": "a1", "say": "Hi! In two minutes, let's see what a pure function is, with real code."},
+  {"id": "a2", "say": "Every result on screen was printed by the real compiler."}
+ ]},
+ {"sec": "pure", "chunks": [
+  {"id": "p1", "say": "A pure function always gives the same output for the same input, and it changes nothing around it."},
+  {"id": "p2", "say": "Here, double of 21 is 42, today, tomorrow, every time.", "show": "double(21) = 42, every time."},
+  {"id": "p3", "say": "A function that reads a global counter is not pure: its result depends on the outside."}
+ ]},
+ {"sec": "outro", "chunks": [
+  {"id": "o1", "say": "That's it: same input, same output, no side effects. See you next time!"}
+ ]}
+]

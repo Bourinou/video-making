@@ -1,0 +1,53 @@
+# Sets and props catalog
+
+Every location is built at its own `at: [x, y]`. Put sets 100+ m apart in x (0, 100, 200, ...) so they never show up in
+each other's shots. Coordinates below are relative to `at` (ox, oy). Ground z = 0.
+Characters face -Y at rot 0, so most cameras sit at a smaller y than the people they film.
+
+## Built-in sets (blender/build_town.py)
+| type | options | layout / where to stand |
+|---|---|---|
+| street | length (60), houses (true), cars (true) | road along X at y=oy (7 m wide). Sidewalks y=oy+-4.5 (z 0.16, 2 m wide). Houses every 9 m at y=oy+11 (front walls y=oy+8.5) starting x=ox-length/2+4.5; front yards y=oy+6..8 (z 0). Trees beside even houses at (x+4.4, oy+6.6): never stand within 2 m of them. Mailboxes (x-2.6, oy+5.9), lamp posts every 3rd house. Second row of trees at y=oy-7.5. |
+| house | style (0-6), porch, garage, fancy, rot | one house, front wall y=oy-2.5 (6 x 5 m) |
+| party | cake (x offset, 0.6) | backyard birthday. Table at (ox, oy) 3.2 x 1.3, top z 0.85. Kids (scale 0.7-0.75) stand behind it at y=oy+0.95. Balloons, banner, presents, fence y=oy+3.2, houses y=oy+9. |
+| stage | | comedy club / show hall, 14 x 14 m, open toward -Y. Stage top z 0.8 at y=oy+1.6..5.2 (performer at (ox, oy+3), z=0.8). Mic stand (ox+0.6, oy+2.6). Rows of chairs y=oy-0.5..-3.7. Audience camera (ox, oy-6.5, 2.6). |
+| factory | | grim factory ("FROWN FACTORY" sign: copy the set file and change the text for other names). Front wall y=oy-0.5, gate (ox, oy-0.55), spiked fence y=oy-1.3, street y=oy-9. Stand OUTSIDE at y=oy-2.5 or nearer the street. |
+| library | | interior 12 x 12 m. Shelves along back wall y=oy+4.6. Reading table at (ox, oy+0.5), top z 0.9; stand behind it at (ox, oy+1.6). Put a `book` prop at (ox, oy+0.55, 0.92). |
+| townhall | | civic building with columns. Front columns y=oy-1.0, steps y=oy-1.4..-2.2, door (ox, oy). Back wall y=oy+8: sneak behind at y=oy+9.5. Flag at (ox+8.5, oy-2). Street y=oy-10. |
+| jarroom | | secret back room. Back wall y=oy+4 with 4 shelves of smile jars (y=oy+3.5). Desk (ox+1.2, oy+0.6), top z 0.9; villain stands behind at y=oy+1.7. Doorway corner (ox-3.7, oy-2.6). Hanging bulb. Use time "dim". |
+| mayorhouse | | mansion with a columned porch: porch top z 0.3 at y=oy-4.8..-3.2; stand on it at (ox, oy-4), z 0.3. Path y=oy-8.5..-3.5, fence with gate y=oy-8.5, street y=oy-11. |
+| forest | | dark trees in y=oy+1.5..+7; open dirt clearing y=oy-2..+1. Good for night sneaking. |
+| tree | scale | a single tree at (x, y) |
+
+## Built-in props ("props" in scene.json)
+| type | fields |
+|---|---|
+| sign | at, text ("NO\nSMILING"), style "law" (red/white) or "limit" (green road sign), rot, show |
+| text | at [x,y,z], text, size, color |
+| book | at [x,y,z], pages: [{left, right, show}] (big open book; keep each text line short) |
+| jar | at [x,y,z], face, scale (glass jar with a face inside) |
+| car | at, color, rot |
+| lamp | at (lamp post, lights up at night) |
+| flyface | face, from [x,y,z], to [x,y,z], start, end, size (a face flying off a head, e.g. a smile pulled into a jar) |
+
+## Character extras
+hold: magnifier, jar, emptyjar, shovel, paper, book. kind: "dog" (look.color, wag spans).
+Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. See the example project.
+
+## Added sets and props
+(build-missing-assets adds a row here for every new file in blender/sets/ and blender/props/)
+
+| type | options | layout / where to stand |
+|---|---|---|
+| classroom (set) | | school room open toward -Y, 14 x 12 m. Chalkboard on back wall y=oy+5.6, teacher at (ox, oy+4.4); teacher's desk (ox+2.6, oy+3.6); 3 rows x 4 student desks at y=oy+1.4, -0.4, -2.2 (x=ox-3.6, -1.2, 1.2, 3.6); students stand behind desks at (x, y+0.55). Use time "indoor". |
+| umbrella (prop) | at, color, rot, tilt | open umbrella standing on its tip |
+| raincloud (prop) | at [x, y, z], width, show | dark cloud with looping rain drops (indoor or outdoor); appear it with "show" |
+| coderoom (set) | at | bedroom 10 x 8 m, tall walls. Standing desk at (ox+1.3, oy+1.2), top z 1.0, 1.5 m keyboard, monitor screen faces -X (text at [ox+1.535, oy+1.2, 1.48], rot -90). Stand at (ox+0.35, oy+1.2) rot 90 with `typing` spans. Kid desk with old monitor at (ox-3.0, oy+2.6), top z 0.6. Bed, shelf, posters. |
+| screentext (prop) | at [x,y,z], text, size, color, emit, rot, plate (backing colour), show | glowing text that casts no shadow (screens, floating labels) |
+| lawboard (prop) | at, title, text, small, smallSize | 2.5 x 2.8 m notice board with tiny print at z 1.28 |
+| mower (prop) | at, to, start, end, color, show | robot lawn mower that drives itself |
+| hold: phone, sandwich | | extra things a character can hold; `typing` spans make the arms hammer a keyboard |
+| script line "sample" | sample (path), words [[start,end]..], gain, gap | a ready-made sound instead of the voice, mixed in untouched (HUSS HUSS HUSS: assets/sfx/huss.wav) |
+| clawd (prop) | at [x,y(,z)], rot, scale, show, to + start + end (slide), hops [{from,to}], eyes open/happy/dizzy, eyesAt, fall {at}, rise {at}, hold "toothbrush" | me: orange block body, 2 arm stubs, 4 legs, black eyes; 1.2 m wide and 1 m tall at scale 1 |
+| sound "mower" | | two runaway lawn-mower engines, 1.25 s |
+| script.json extras | watermark, description, tags, voice {..} | per-video watermark text, description line and hashtags, voice overrides |

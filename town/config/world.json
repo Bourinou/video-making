@@ -1,0 +1,43 @@
+{
+ "_note": "Kit settings. Change the voice/music/captions here once and every video follows. The watermark is set per video in script.json (\"watermark\").",
+ "voice": {
+  "engine": "auto",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "fallback": "en-US-AndrewNeural",
+  "speed": 1.4,
+  "pitch": 5,
+  "elevenVoice": "pNInz6obpgDQGcFmaJgB",
+  "elevenModel": "eleven_multilingual_v2"
+ },
+ "music": "In This Town Theme",
+ "musicUnderVoice": -11,
+ "musicSpeechDuck": 0.8,
+ "captions": {
+  "size": 0.085,
+  "y": 0.66,
+  "color": "#FFFFFF",
+  "stroke": "#000000",
+  "strokeWidth": 0.14,
+  "shadow": true,
+  "uppercase": false,
+  "snapColor": "#FFD400"
+ },
+ "fps": 30,
+ "samples": 16,
+ "preview_samples": 4,
+ "still_samples": 16,
+ "watermark": "",
+ "exposure": -0.3,
+ "raytracing": false,
+ "cinematic": {
+  "view": "AgX",
+  "look": "AgX - Punchy",
+  "exposure": 1.0,
+  "samples": 32,
+  "fstop": 1.4,
+  "bloom": 0.35,
+  "vignette": 0.35,
+  "pushMul": 1.6,
+  "motionBlur": false
+ }
+}
