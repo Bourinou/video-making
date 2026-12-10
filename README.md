@@ -16,7 +16,7 @@ Three kinds of video, each with its own kit, skill and reference:
 
 1. Install what the kind of video you want needs: Blender 5.3 and Python for reels and town stories, Node.js and Chrome for scripted videos, ffmpeg for all of them. Python packages: Pillow for reels, `town/requirements.txt` for town stories, numpy and edge-tts for scripted videos. Each reference above lists the details.
 2. Copy `.env.example` to `.env` and fill it in: the account name your watermark writes, the hashtags your descriptions start with, the path to Blender, and optionally an ElevenLabs key for the narrated videos. `.env` is never committed.
-3. Open the folder in Claude Code and ask for a video: give reference videos of a trend, a script to explain, or a story idea. `CLAUDE.md` tells Claude how the project works.
+3. Open the folder in Claude Code and ask for a video: give reference videos of a trend, a script to explain, or a story idea. `AGENTS.md` tells the agent how the project works (any coding agent that reads `AGENTS.md`; `CLAUDE.md` only imports it for Claude Code). The skills are plain Markdown in `.claude/skills/<name>/SKILL.md`.
 
 ## What is in git and what is not
 

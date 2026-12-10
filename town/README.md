@@ -56,7 +56,7 @@ paid voice say the character count. Lines are cached per text: changing one line
 ## Look
 - People are classic Roblox: sharp blocks, smooth plastic clothes, a rounded-cylinder head resting on the shoulders, hand-drawn faces that
   change on the word that matters. Each character has its own hair style and colour. Patterns line up across torso, sleeves and legs.
-- Clawd looks the same as in every video (`CLAUDE.md`). Here he is a prop (`{"type": "clawd", ...}`: slide, hops, eyes open/happy/dizzy, fall/rise).
+- Clawd looks the same as in every video (`AGENTS.md`). Here he is a prop (`{"type": "clawd", ...}`: slide, hops, eyes open/happy/dizzy, fall/rise).
 - Sets are rich and lived-in; each sits 100+ m from the others. Surfaces use Poly Haven photo textures weakly under the kit colours.
 - Cinematic block in `world.json` (AgX Punchy, low warm sun, depth of field, bloom, vignette). Motion blur and screen ray tracing stay off.
 - Captions: white, thick black outline, 1-3 words at a time, lower-middle, never over a face.
@@ -86,7 +86,7 @@ paid voice say the character count. Lines are cached per text: changing one line
 5. Sound or caption change only: `run.py <slug> assemble` (no render). A few frames: `final --start a --end b`.
 
 ## Delivery
-- Watermark (asked before starting, see `CLAUDE.md`): yes -> `"watermark": true` in `script.json`; `assemble` writes the `WATERMARK` name of the root `.env` bottom-left under the captions (a text instead of `true` writes that text).
+- Watermark (asked before starting, see `AGENTS.md`): yes -> `"watermark": true` in `script.json`; `assemble` writes the `WATERMARK` name of the root `.env` bottom-left under the captions (a text instead of `true` writes that text).
 - Description: `script.json` `"description"` (one short funny line, first person) and `"tags"` (the `HASHTAGS` of the root `.env` + 2 for the
   video), nothing else. `output/<slug>_description.txt` holds it: give it as a ready-to-paste block.
 

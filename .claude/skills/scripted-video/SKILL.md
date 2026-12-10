@@ -7,7 +7,7 @@ description: Make a scripted, narrated video (a lesson, tutorial, explainer or c
 
 Read `scripted/README.md` first: it is the whole method (layout, script rules, schedule API, commands, lessons learned).
 
-- Ask the watermark question of `CLAUDE.md` before starting; yes -> `WM=1` in front of the `build.sh` commands (bottom-left, off the display, on every frame).
+- Ask the watermark question of `AGENTS.md` before starting; yes -> `WM=1` in front of the `build.sh` commands (bottom-left, off the display, on every frame).
 - **Clawd is always present**, whatever the video: the stage draws him as the host in the bottom-right corner of every frame
   (`stage.js`; `P.clawdHop` makes him hop on a word). Never remove him.
 - **Language: English**, unless the user says otherwise (then set `lang`, `voice_id`, `edge_voice` and `pronounce` in `voice.json`).

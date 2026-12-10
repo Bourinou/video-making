@@ -16,7 +16,7 @@ The root `.env` (see `.env.example`): `BLENDER`, `WATERMARK`, `HASHTAGS`, `QWEN_
 ## Rules for every reel
 - Portrait 1080×1920, 30 fps. Keep faces and text out of the top 12 % and bottom 20 % (Instagram UI); subtitles sit at 74 % height.
 - **Must loop perfectly**: length = a whole number of music bars, last frame flows into the first, no fade, no signature/pseudo, audio and video exactly the same length.
-- Clawd keeps his look (`CLAUDE.md`), also on icons and signs. Never change `render.setup` colour settings to "fix" a scene; fix the lights.
+- Clawd keeps his look (`AGENTS.md`), also on icons and signs. Never change `render.setup` colour settings to "fix" a scene; fix the lights.
 - Claude cannot hear audio. Timing comes from `tools/analyze.py` (picture changes + envelope); say so when delivering and ask the user to check the sync and the loop by ear.
 - Be faithful to the trend: copy the references' acting beat by beat (expressions, arm poses, manga marks, camera), and keep Clawd's face visible in the key poses. Study several versions of the trend, not just one.
 - Subtitles and on-screen text in the trend's language (usually English). Invent no dialogue the trend does not have.

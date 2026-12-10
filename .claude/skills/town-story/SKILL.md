@@ -8,7 +8,7 @@ description: Make an "In this town..." Roblox-style narrated story Short (9:16, 
 Read `town/README.md` first (method, rules, reusable sounds, lessons) and `town/config/sets_catalog.md`. Work from `town/`; copy patterns
 from a finished project in `town/projects/` (the user's own are not in git; `example_rain` and `example_smile_law` are). Ask only what the request does not say; otherwise decide and say what you chose.
 
-Ask the watermark question of `CLAUDE.md` before starting; yes -> `"watermark": true` in `script.json`.
+Ask the watermark question of `AGENTS.md` before starting; yes -> `"watermark": true` in `script.json`.
 
 1. **Idea**: the rule ("In this town, ...") and my role in it (Clawdy is always in the story). If the user has none, propose 5 with a favourite.
 2. **Script**: `projects/<slug>/script.json` (`title`, `lines` with `id` + `text`; a ready sound is a line with `"sample"`; the HUSS chant goes in when the story has effort: rule and line to copy in the README's "Story"). Reuse the sounds

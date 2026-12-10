@@ -20,7 +20,7 @@ Video folders are personal and not in git; only `videos/_template` is.
   Generated: `timeline_<v>.js/json` (kept in git: they are what the schedule was timed on), `sound/` (takes are paid: never delete them),
   `check_<v>/`, `out/`. `videos/_template/` is the starting point (English, a 40-second demo of every feature).
 - The `.env` at the project root (not in git): `ELEVENLABS_API_KEY=...` (or set the environment variable), `CHROME_PATH`, `WATERMARK`.
-  Watermark (asked for every video, `CLAUDE.md`): yes -> `WM=1` in front of the `build.sh` commands (`--wm` for `render.mjs`); it is written bottom-left, off the display. Never print the key.
+  Watermark (asked for every video, `AGENTS.md`): yes -> `WM=1` in front of the `build.sh` commands (`--wm` for `render.mjs`); it is written bottom-left, off the display. Never print the key.
 
 ## How a video is made
 1. **Script** (`script_<v>.json`): `[{sec, chunks: [{id, say, show?}]}]`. A section = a chapter; a chunk = one subtitle = one or more
