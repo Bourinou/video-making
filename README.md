@@ -26,6 +26,6 @@ Only the kits are tracked: code, docs, skills, templates and examples. Your own 
 
 The code and docs are under the [MIT licence](LICENSE). What is not mine keeps its own licence:
 
-- `town/assets/music/`: "In This Town Theme" ("Roblox - In this Town background Music", https://youtu.be/Ja7Ffpio8ng) was given as royalty-free; its licence was not verified.
+- `town/assets/music/`: empty in git. Music is not shipped with the kit: put your own mp3 there (one you have the right to use). Without it, town stories get the track the kit synthesizes.
 - `town/fonts/`: Archivo Black, SIL Open Font License (`town/fonts/OFL.txt`).
 - Clawd is the mascot of Claude, by Anthropic. This project is a fan work and is not affiliated with or endorsed by Anthropic.

@@ -28,7 +28,7 @@ ffmpeg comes with `imageio-ffmpeg`.
 | What | File | How to use |
 |---|---|---|
 | HUSS HUSS HUSS effort chant (one group of three hits, no music) | `assets/sfx/huss.wav` | a script line with `"sample"`: when to use it and the line to copy are in "Story" |
-| **The background music, always** | `assets/music/In This Town Theme.mp3` | default (`world.json` `"music"`): every town story uses it unless the user says otherwise |
+| **The background music, always** | `assets/music/<title>.mp3`, `<title>` = `world.json` `"music"` | default: every town story uses it unless the user says otherwise. The folder is not in git: each user puts their own mp3 there (one they have the right to use); if it is missing, `music.py` synthesizes the track |
 | Another track (only if the user asks) | put its mp3 in `assets/music/` and add a row here | `"music": "<title>"` in the scene |
 | Runaway lawn-mower engines | effect name `mower` | `{"line": "L15", "t": 0, "name": "mower"}` in `sounds` |
 | Synthesized effects | names in `tools/audio.py` `SFX_LEVEL` and `tools/sfx_extra.py` | `sounds` list |
