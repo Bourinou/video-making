@@ -5,7 +5,8 @@ __pycache__/
 refs/
 node_modules/
 .env
-.claude/settings.local.json
+# the agent's own folder: local settings and the installed copy of skills/
+.claude/
 scripted/videos/*/sound/
 scripted/videos/*/check_*/
 scripted/videos/*/out/
