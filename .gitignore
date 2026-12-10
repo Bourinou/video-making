@@ -20,15 +20,6 @@ town/.venv/
 town/bin/
 town/output/
 town/references/
-town/projects/*/audio/
-town/projects/*/frames_*/
-town/projects/*/stills/
-town/projects/*/*.blend
-town/projects/*/*.blend1
-town/projects/*/shot_check.json
-town/projects/*/build_report.json
-town/projects/*/timeline.json
-town/projects/_*/
 
 # stray logs and Scala build folders
 *.log
@@ -47,6 +38,15 @@ trends/*
 !trends/README.md
 town/projects/*
 !town/projects/example_*/
+# ...and what a build writes inside the tracked examples
+town/projects/example_*/audio/
+town/projects/example_*/frames_*/
+town/projects/example_*/stills/
+town/projects/example_*/*.blend
+town/projects/example_*/*.blend1
+town/projects/example_*/shot_check.json
+town/projects/example_*/build_report.json
+town/projects/example_*/timeline.json
 scripted/videos/*
 !scripted/videos/_template/
 clawdlib/docs/reels.md
