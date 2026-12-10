@@ -7,7 +7,7 @@ Three kinds of video, each with its own kit, skill and reference:
 | Kind | What it is | Kit | Reference | Skill |
 |---|---|---|---|---|
 | Trend reel | Short looping 3D reel (1080×1920) where Clawd re-enacts a trend from reference videos | `clawdlib/`, `tools/`, `trends/` (Blender) | [trends/README.md](trends/README.md) | `new-trend` |
-| Scripted video | Narrated explainer or lesson, several minutes, from a written script | `scripted/` (three.js) | [scripted/README.md](scripted/README.md) | `scripted-video` |
+| Scripted video | Narrated explainer or lesson, several minutes, from a written script: made for educational videos | `scripted/` (three.js) | [scripted/README.md](scripted/README.md) | `scripted-video` |
 | Town story | "In this town..." narrated story Short, about a minute, blocky characters | `town/` (Blender) | [town/README.md](town/README.md) | `town-story` |
 
 `verify` is a fourth skill: it proves a reel works before it is called done.

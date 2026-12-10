@@ -2,6 +2,7 @@
 
 Narrated explainer videos (lessons, tutorials, walkthroughs) from a written script: several minutes long, 16:9 1920×1080 at 30 fps,
 a voice-over from ElevenLabs, a 3D classroom whose big wall display carries the content, subtitles, sound effects and a music bed.
+The format is made for educational videos: a course chapter, a lesson, a concept explained step by step.
 **Not** for the short looping trend reels (those are `trends/` + `clawdlib`, Blender).
 
 **Language: English by default.** French (or another language) only when the user asks for it.

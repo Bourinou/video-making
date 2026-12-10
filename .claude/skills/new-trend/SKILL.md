@@ -1,6 +1,6 @@
 ---
 name: new-trend
-description: Make a new trend reel from reference videos of a trend, start to finish. Use when the user gives trend videos, says "new trend", "nouvelle trend", "fais cette trend", or types /new-trend.
+description: Make a new trend reel from reference videos of a trend, start to finish. Use when the user gives trend videos, says "new trend", "do this trend", or types /new-trend.
 ---
 
 # /new-trend

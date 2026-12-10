@@ -2,7 +2,7 @@
 
 Three kinds of work, never mixed. Each has its skill (the steps) and its README (the reference): read the README before working on that kind.
 - **Trend reels**: short 3D Instagram reels where Clawdy (Clawd, Claude's mascot) re-enacts a trend from reference videos the user gives (`trends/`, `clawdlib/`, Blender). Skill `new-trend`, reference `trends/README.md`. One reel at a time: no plans, no tracker, no orchestrator.
-- **Scripted videos**: narrated explainer/lesson videos from a written script, several minutes long (`scripted/`, three.js). Use them only when the user asks for a scripted video (a video that teaches or explains something), not for a trend. Skill `scripted-video`, reference `scripted/README.md`. **In English** unless the user asks for another language.
+- **Scripted videos**: narrated explainer/lesson videos from a written script, several minutes long, the right format for educational videos (`scripted/`, three.js). Use them only when the user asks for a scripted video (a video that teaches or explains something), not for a trend. Skill `scripted-video`, reference `scripted/README.md`. **In English** unless the user asks for another language.
 - **Town stories**: "In this town..." Roblox-style narrated story Shorts, about a minute, with Clawdy in the story (`town/`, Blender). Skill `town-story`, reference `town/README.md`.
 
 The skills are Markdown files any agent can read: `.claude/skills/<name>/SKILL.md` (`new-trend`, `scripted-video`, `town-story`, and `verify`, which proves a reel works before it is called done). An agent with no skill system opens the file and follows it. This file is the project's instructions for every agent; `CLAUDE.md` only imports it (`@AGENTS.md`).

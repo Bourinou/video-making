@@ -1,6 +1,6 @@
 ---
 name: scripted-video
-description: Make a scripted, narrated video (a lesson, tutorial, explainer or course video from a written script, several minutes long, with a voice-over) with the kit in scripted/. Use when the user asks for a "vidéo scriptée", a video that teaches or explains something, a video of a course, or types /scripted-video. Not for short trend reels (that is new-trend).
+description: Make a scripted, narrated video, ideal for educational videos (a lesson, tutorial, explainer or course video from a written script, several minutes long, with a voice-over) with the kit in scripted/. Use when the user asks for a scripted video, an educational video, a video that teaches or explains something, a video of a course, or types /scripted-video. Not for short trend reels (that is new-trend).
 ---
 
 # /scripted-video
