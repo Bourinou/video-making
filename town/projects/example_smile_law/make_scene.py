@@ -212,7 +212,8 @@ ambience = [
 ]
 
 scene = {"fps": 30, "looks": looks, "sets": sets, "props": props, "characters": C, "shots": shots, "sounds": sounds,
-         "ambience": ambience,         "musicDuck": [{"from": L(19, 0), "to": L(27, 1), "gain": 0.7}, {"from": L(20, 0), "to": L(20, 0.35), "gain": 0.15},
+         "ambience": ambience,
+         "musicDuck": [{"from": L(19, 0), "to": L(27, 1), "gain": 0.7}, {"from": L(20, 0), "to": L(20, 0.35), "gain": 0.15},
                        {"from": L(35, 0.85), "to": L(36, 0.2), "gain": 0.25}]}
 Path(__file__).with_name("scene.json").write_text(json.dumps(scene, indent=1))
 print(f"scene.json: {len(C)} characters, {len(shots)} shots, {len(sets)} sets")
