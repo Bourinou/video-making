@@ -5,7 +5,7 @@ description: Prove a reel or a clawdlib change works before saying it is done. U
 
 # /verify
 
-Run for the trend you worked on (and for `<reel>` after any `clawdlib` change, as the regression check):
+Run for the trend you worked on (after a `clawdlib` change, also run it for one finished reel of yours that uses the changed module, as the regression check):
 
 ```
 python tools/check.py <trend>

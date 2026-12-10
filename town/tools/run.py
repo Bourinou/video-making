@@ -177,8 +177,8 @@ def estimate(proj):
 def description(proj, video):
     sc = load_json(proj / "scene.json", {}); sp = load_json(proj / "script.json", {})
     name = sc.get("music", world().get("music"))
-    # channel format: one short funny line in the first person (I am Clawdy), blank line, 5 lowercase tags
-    lines = [sp.get("description", sp.get("title", "")), "", sp.get("tags", "#claude #claudeai #claudecode #inthistown #roblox"), ""]
+    # format: one short funny line in the first person (I am Clawdy), blank line, the HASHTAGS of the root .env + 2 tags
+    lines = [sp.get("description", sp.get("title", "")), "", sp.get("tags", (os.environ.get("HASHTAGS", "") + " #inthistown #roblox").strip()), ""]
     # Instagram: no credit lines in the description
     p = video.with_name(video.stem + "_description.txt"); p.write_text("\n".join(lines), encoding="utf-8")
     print(f"Description -> {p}")

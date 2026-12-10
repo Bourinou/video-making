@@ -7,7 +7,7 @@ Import: `from clawdlib.packs.reveal import ...`
   ahead of the front). Key it per frame with `reveal_key(f, R, E)` (R = 1e5 = all real, R < 0 = all solid).
 - `solid_wrap(m, col, alpha, hide)` / `wrap_all(objs, col)`: puts in front of a material's output the Blender solid-viewport look (emission
   colour × studio shading `_studio`, no shadows) mixed with the real material by `Fac`, plus the grid and edge emissions (cut-out alpha is
-  kept; `hide=True`: transparent outside the wave, for plants that sprout with it). Give each object its own copy per solid colour (see `paint` in `trends/<reel>/scene.py`) to get the pastel "random colours".
+  kept; `hide=True`: transparent outside the wave, for plants that sprout with it). Give each object its own copy per solid colour to get the pastel "random colours".
 - `reveal_world(w, solid_col, cam_pos, center, R_of_angle)`: the sky opens from the flat viewport grey to the HDRI as an angular
   wipe around the camera→centre direction (key the `DC` dot-product vector per frame when the camera moves).
 - `fly(o, f0, f1, final_loc, final_rot, off, spin, fend)`: the object falls in from `off` with an ease-out tumble (scale 0 before `f0`).

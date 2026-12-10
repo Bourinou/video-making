@@ -2,6 +2,8 @@
 
 Import: `from clawdlib.packs.human import ...`
 
+**Not a proven route**: these MPFB people still look uncanny and cheap in Eevee after a full quality pass (textured eyes, strand hair, stubble, face targets), and the one reel made with them was abandoned. For human characters, prefer stylized ones (Clawd-like figures, simple toon people) or ask the user first.
+
 - Needs Blender's MPFB extension (`blender --online-mode -c extension install -s -e blender_org.mpfb`) and, loaded once with
   `bpy.ops.mpfb.load_pack(filepath=zip)`, the CC0 `makehuman_system_assets_cc0.zip` (skins, hair, clothes, eyes) and `faceunits01.zip` (ARKit
   face shapes) from static.makehumancommunity.org/assets/assetpacks.
@@ -12,7 +14,7 @@ Import: `from clawdlib.packs.human import ...`
   MPFB's procedural eyes are broken in Blender 5.3 (black blobs), human() always uses the textured ones. `targets={"chin-prominent-incr": 0.3, ...}`
   = MPFB face/body targets (files in `mpfb/data/targets/*`). Skins: `young_/middleage_/old_` + `caucasian/african/asian` + `_male/_female`,
   `young_caucasian_male2`. Handsome adult men: proportions 1.0, muscle 0.65, weight 0.4, + cheek-bones-incr 0.5, chin-prominent 0.3,
-  chin-width 0.2, cheek-volume-decr 0.3 (`FACE` in trends/<reel>/scene.py).
+  chin-width 0.2, cheek-volume-decr 0.3.
 - `hair_strands(h, col, style, length, count, lift, messy, clump, under)`: real hair, ~80k Eevee curve strands grown on the scalp the MPFB hair
   mesh covers and combed along the skin (`back` slicked, `down` from the crown with a fringe, `side` combed), clumped around guide strands;
   the MPFB hair mesh stays as a hair-coloured underlayer shrunk by `under` (0.012 hides `short02`'s fringe card under the forehead). Call right

@@ -8,7 +8,7 @@ Import: `from clawdlib.packs.alien import ...`
   still work), two antennae with glowing bulbs. `antennae(ch, f, sway, nod)` keys them after `pose()`. Read best without a mouth (`mouth=0`).
   - Dark-room look that works (as a 640×480 phone video): bros `s=0.62` at (−0.54, 0.05) and `s=0.8` at (0.52, 0), rz ±0.16; dark teal wall/floor,
     world 0.25, green key 260 W + two green rims 420 W behind (they paint a tractor-beam glow on the wall), camera (0.02, −2.75, 0.62) → (0.02, 0, 0.44), lens 37,
-    16 samples. See `trends/<reel>/screen.py`.
+    16 samples.
 - `smartphone(name, smat, w, h, d, body, bezel, rc)` → `{"root", "screen", "bar", "w", "h"}`: modern phone standing on its bottom edge (origin bottom
   centre), screen to −Y: rounded satin-graphite slab, rounded screen with UVs 0..1, dynamic island, side buttons, camera bump; `bar` = progress-bar
   fill (scale x 0..1). A real phone next to a 13 cm toy Clawd = 0.66 × 1.32 m (`s=1` Clawd is 1 m tall).

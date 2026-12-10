@@ -7,8 +7,7 @@ description: Make a scripted, narrated video (a lesson, tutorial, explainer or c
 
 Read `scripted/README.md` first: it is the whole method (layout, script rules, schedule API, commands, lessons learned).
 
-- **Always ask before starting**: "Watermark `<the WATERMARK name of the root .env>`?" (never assume from an earlier video). If yes: small, discreet, thin white text at
-  ~35–60 % opacity in the lower part of the frame, never over the display, a face or the subtitles, on every frame.
+- Ask the watermark question of `CLAUDE.md` before starting; here it also stays off the display, on every frame.
 - **Clawd is always present**, whatever the video: he is on screen as the teacher or host (or reacting next to the display) from start to end,
   never a video without him.
 - **Language: English**, unless the user says otherwise (then set `lang`, `voice_id`, `edge_voice` and `pronounce` in `voice.json`).

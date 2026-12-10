@@ -58,7 +58,7 @@ Canvas of the wall display: 2048 × 1152 px. Every `at` is seconds on the voice 
   - `Code(x, y, [[line, at, kind = 'code'|'in'|'out'|'err', marks, dim], ...], { size: 42, lh: 60, title: 'Scala 3 REPL' })` code block / REPL;
     `in` lines are typed fast enough to finish before the next output. `ex(input, output, at, outAt)` = one REPL exchange.
   - Only show outputs that were really printed (run the code: `scala-cli`, `python`, ...). Keep the code in `videos/<name>/code/`.
-- `P = { key: at | [at, end] }`: desk props (a missing key = hidden). Stage props: `hero` (the λ), `heroHop`, `lamp` (switches on),
+- `P = { key: at | [at, end] }`: desk props (a missing key = hidden). The stage props so far : `hero` (the λ), `heroHop`, `lamp` (switches on),
   `box`/`ballsIn`/`ballOut` (a function as a box), `add`/`one`/`oneIn`/`succ` (currying), `comp`/`compRun` (composition),
   `nil`/`cells`/`dart`/`share` (linked list, shared tail), `any`/`anyval`/`anyref`/`leaves`/`nothing` (type hierarchy). New props go into
   `stage.js` the same way (pure function of t) and get listed here.
@@ -75,7 +75,7 @@ Canvas of the wall display: 2048 × 1152 px. Every `at` is seconds on the voice 
 - ElevenLabs read a lone French "y" as English ("igg"): use `pronounce`.
 - The real voice ran ~25 % longer than the free one (126 words/min at speed 0.95): plan the script for ~130 words per minute.
 - Validate the schedule after each voice run (`node -e "import('./sched_v1.js')"` throws on a missing word) and look at the stills.
-- A dark screen does not suit every subject; the user asked for black writing on a whiteboard (`STAGE.board: 'white'`).
+- For a maths course a dark screen did not suit; the user asked for black writing on a whiteboard (`STAGE.board: 'white'`).
 - The blind-stripe shadows looked badly made with fixed lights (hard, aliased, and they stop at the unlit display): `STAGE.look: 'day'`.
 - With variance shadows (`look: 'day'`) every mesh that receives shadows also casts them, `castShadow: false` or not.
 - A label placed on a plot must stay clear of every line that will cross it later (a sliding line, a cut): check the page's last still.

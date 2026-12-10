@@ -17,12 +17,12 @@ one background track, and **me (Clawdy) in the story**. Everything is built from
 - `projects/<slug>/` (slug in snake_case, like every folder of the project): `brief.md` (status, description once posted), `script.json`, `make_scene.py` -> `scene.json`, `timeline.json`, `audio/`, `stills/`, frames. Videos land in `output/`; once the user approves the final, copy it to `to_publish/clawdy_<slug>.mp4` at the project root.
 - `SCENE_GUIDE.md`: every field of `scene.json`.
 
-Run everything from `town/`: `py -3.12 tools/<tool>.py <slug> ...`.
+Run everything from `town/`: `py -3.12 tools/<tool>.py <slug> ...` (`py -3.12` is the Windows launcher; `python3` elsewhere).
 
 ## Reusable sounds and music (use these first, add new ones here)
 | What | File | How to use |
 |---|---|---|
-| HUSS HUSS HUSS effort chant (one group of three hits, no music) | `assets/sfx/huss.wav` | script line `{"sample": "assets/sfx/huss.wav", "gain": 3, "text": "Huss, huss, huss!"}`; `"gap": 0.437` between two groups |
+| HUSS HUSS HUSS effort chant (one group of three hits, no music) | `assets/sfx/huss.wav` | a script line with `"sample"`: when to use it and the line to copy are in "Story" |
 | **The background music, always** | `assets/music/In This Town Theme.mp3` | default (`world.json` `"music"`): every town story uses it unless the user says otherwise |
 | Another track (only if the user asks) | put its mp3 in `assets/music/` and add a row here | `"music": "<title>"` in the scene |
 | Runaway lawn-mower engines | effect name `mower` | `{"line": "L15", "t": 0, "name": "mower"}` in `sounds` |
@@ -43,13 +43,15 @@ paid voice say the character count. Lines are cached per text: changing one line
   examples (one picture each), one big day where everything breaks, the hero's habit saves the town, the town copies him, a small ironic
   flip at the end that calls back to the start.
 - I (Clawdy) am always in the story with a real role (for example the town's AI doing everyone's chores, then crashing).
+- **HUSS HUSS HUSS** (`assets/sfx/huss.wav`), the effort chant: use it when the story has someone doing a thing by hand or with effort; none in a story without effort. It is its own script line, right after the line that names the effort ("I do everything by hand." then the chant), never inside a spoken line. Twice in a row the first time and at the big moment (the first of the two lines gets `"gap": 0.437`), once elsewhere; it comes back when the town copies the hero, and it can be the very last line. In a story built on effort that is about 5-7 chant lines out of 30-35.
+  Line to copy: `{"id": "L4", "sample": "assets/sfx/huss.wav", "gain": 3, "gap": 0.437, "text": "Huss, huss, huss!", "words": [[0.03, 0.148], [0.248, 0.35], [0.432, 0.534]]}` (`words` = start and end of each hit in the file, in seconds, so the captions pop on the hits; leave `gap` out on a single chant).
 - 30-50 lines, 3-14 words each, spoken US English, first person. Short punchy sentences, fragments are good. One line = one or two shots.
 - `py -3.12 tools/check_script.py <slug>` after writing.
 
 ## Look
 - People are classic Roblox: sharp blocks, smooth plastic clothes, a rounded-cylinder head resting on the shoulders, hand-drawn faces that
   change on the word that matters. Each character has its own hair style and colour. Patterns line up across torso, sleeves and legs.
-- Clawd: true orange, matte, black eyes, 2 arm stubs, 4 legs (`{"type": "clawd", ...}`: slide, hops, eyes open/happy/dizzy, fall/rise).
+- Clawd looks the same as in every video (`CLAUDE.md`). Here he is a prop (`{"type": "clawd", ...}`: slide, hops, eyes open/happy/dizzy, fall/rise).
 - Sets are rich and lived-in; each sits 100+ m from the others. Surfaces use Poly Haven photo textures weakly under the kit colours.
 - Cinematic block in `world.json` (AgX Punchy, low warm sun, depth of field, bloom, vignette). Motion blur and screen ray tracing stay off.
 - Captions: white, thick black outline, 1-3 words at a time, lower-middle, never over a face.
@@ -66,7 +68,7 @@ paid voice say the character count. Lines are cached per text: changing one line
 - The camera push is scaled by the shot's length, so short shots do not zoom suddenly.
 
 ## Sound
-- Voice 8-12 dB above the music. One track under the whole video, always `In This Town Theme` unless the user names another; dip it (`musicDuck`) before the turn, bring it back on the reveal.
+- Voice 8-12 dB above the music. One track under the whole video (the default one, see the table above); dip it (`musicDuck`) before the turn, bring it back on the reveal.
 - No whoosh on every cut. Story sounds instead (ding, stamp, thud, boom, mower...), and a sound must match what is on screen (an engine
   for mowers, not an error buzzer). Ambience under every scene: birds by day, crickets at night, crowd for crowds.
 - I cannot hear: say so when delivering and ask the user to check the mix by ear.
@@ -79,10 +81,9 @@ paid voice say the character count. Lines are cached per text: changing one line
 5. Sound or caption change only: `run.py <slug> assemble` (no render). A few frames: `final --start a --end b`.
 
 ## Delivery
-- Watermark: ask every time ("Watermark `<the WATERMARK name of the root .env>`?"). Yes -> `"watermark": true` in `script.json` (writes that name; a text instead of `true` writes that text)
-  (thin white text at 45 %, bottom-left under the captions, added by `assemble`).
-- Description: `script.json` `"description"` (one short funny line, first person) and `"tags"` (`#claude #claudeai #claudecode` + 2 for the
-  video), nothing else: no credits. `output/<slug>_description.txt` holds it: give it as a ready-to-paste block.
+- Watermark (asked before starting, see `CLAUDE.md`): yes -> `"watermark": true` in `script.json`; `assemble` writes the `WATERMARK` name of the root `.env` bottom-left under the captions (a text instead of `true` writes that text).
+- Description: `script.json` `"description"` (one short funny line, first person) and `"tags"` (the `HASHTAGS` of the root `.env` + 2 for the
+  video), nothing else. `output/<slug>_description.txt` holds it: give it as a ready-to-paste block.
 
 ## Lessons learned
 - Trees, signs and porch posts in front of a character block the shot: move the character, not the camera.
