@@ -32,6 +32,8 @@ published/*
 !published/.gitkeep
 to_publish/*
 !to_publish/.gitkeep
+not_to_publish/*
+!not_to_publish/.gitkeep
 
 # the user's own videos: only the kits, templates and examples are in git
 trends/*
