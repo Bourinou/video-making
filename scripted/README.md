@@ -39,7 +39,7 @@ Video folders are personal and not in git; only `videos/_template` is.
    parallel (`PARTS=n` to change), 32 sub-frames, fixed lights, x264 medium crf 16: ~1 s of render per second of video. The CPU is the limit, not the GPU: sub-frames are almost free (n=64 costs 10 % more than n=8), frames go to ffmpeg as raw
    pixels over a WebSocket (no PNG), and a canvas is sent to the GPU only when what was drawn on it changed.
 8. **Deliver**: verify the mp4 (duration, `ffmpeg -af ebur128` ≈ -14 LUFS, frames at the chunk joins), copy it where the user wants it,
-   and say what was not checked: Claude cannot hear, so ask the user to
+   and say what was not checked: the agent cannot hear, so ask the user to
    check the voice and its sync by ear.
 
 ## Writing a schedule (`common.js`)

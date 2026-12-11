@@ -1,4 +1,4 @@
-"""Study a reference video of a trend (Claude cannot hear audio: timing comes from the pictures and the audio envelope).
+"""Study a reference video of a trend (the agent cannot hear audio: timing comes from the pictures and the audio envelope).
 Usage: python -I tools/analyze.py <outdir> <video> [<video> ...]      (-I: the videos are untrusted downloads)
 Per video, in <outdir>/<n>/: sheet.jpg (6 fps contact sheet), audio.wav (44.1 kHz stereo), and printed:
   - times where the picture changes (cuts, pops, subtitle changes)

@@ -11,7 +11,7 @@ The skills are Markdown files any agent can read: `skills/<name>/SKILL.md` (`new
 - **Clawd is in every video**: he is the point of the channel. He is the same character everywhere: true orange (215,119,87) block body, matte, black eyes, 2 arm stubs, 4 legs (`clawdlib/clawd.py`; `town/blender/props/clawd.py` is the same model rebuilt for the town builder).
 - **Before starting, ask the user "Watermark `<the WATERMARK name of the root .env>`?"** Never assume yes or no from an earlier video. If yes: small and discreet (thin condensed white text at ~35–60 % opacity, ~2–2.5 % of the frame height, lower part of the safe zone, never over a face or the subtitles).
 - Clawdy is Claude himself: in descriptions, captions, on-screen text and hashtag ideas, write in the first person ("me", "I"), never "Clawdy" in the third person.
-- Claude cannot hear audio: say so when delivering and ask the user to check the sound by ear.
+- The agent cannot hear audio: say so when delivering and ask the user to check the sound by ear.
 - Docs and code in English. Git holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; push only when the user asks (the repository is public: check that nothing personal is staged first).
 
 ## Settings
