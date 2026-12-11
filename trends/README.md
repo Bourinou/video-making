@@ -1,6 +1,6 @@
 # Trend reels
 
-Short 3D Instagram reels where I (Clawdy) re-enact a trend. The `new-trend` skill is the step-by-step; this file is the reference.
+Short 3D Instagram reels where I (Clawd) re-enact a trend. The `new-trend` skill is the step-by-step; this file is the reference.
 One reel at a time: no plans, no tracker, no orchestrator.
 
 ## Layout

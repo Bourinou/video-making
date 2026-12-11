@@ -1,16 +1,16 @@
 # video-making
 
 Three kinds of work, never mixed. Each has its skill (the steps) and its README (the reference): read the README before working on that kind.
-- **Trend reels**: short 3D Instagram reels where Clawdy (Clawd, Claude's mascot) re-enacts a trend from reference videos the user gives (`trends/`, `clawdlib/`, Blender). Skill `new-trend`, reference `trends/README.md`. One reel at a time: no plans, no tracker, no orchestrator.
+- **Trend reels**: short 3D Instagram reels where Clawd (Claude's mascot) re-enacts a trend from reference videos the user gives (`trends/`, `clawdlib/`, Blender). Skill `new-trend`, reference `trends/README.md`. One reel at a time: no plans, no tracker, no orchestrator.
 - **Scripted videos**: narrated explainer/lesson videos from a written script, several minutes long, the right format for educational videos (`scripted/`, three.js). Use them only when the user asks for a scripted video (a video that teaches or explains something), not for a trend. Skill `scripted-video`, reference `scripted/README.md`. **In English** unless the user asks for another language.
-- **Town stories**: "In this town..." Roblox-style narrated story Shorts, about a minute, with Clawdy in the story (`town/`, Blender). Skill `town-story`, reference `town/README.md`.
+- **Town stories**: "In this town..." Roblox-style narrated story Shorts, about a minute, with Clawd in the story (`town/`, Blender). Skill `town-story`, reference `town/README.md`.
 
 The skills are Markdown files any agent can read: `skills/<name>/SKILL.md` (`new-trend`, `scripted-video`, `town-story`, and `verify`, which proves a reel works before it is called done). An agent whose skill folder does not hold them (see the README, Getting started) opens the file and follows it. This file is the project's instructions for every agent; Codex and other agents read it directly; `CLAUDE.md` (Claude Code) and `GEMINI.md` (Gemini CLI) only import it (`@AGENTS.md`).
 
 ## Rules for every video, whatever its kind
 - **Clawd is in every video**: he is the point of the channel. He is the same character everywhere: true orange (215,119,87) block body, matte, black eyes, 2 arm stubs, 4 legs (`clawdlib/clawd.py`; `town/blender/props/clawd.py` is the same model rebuilt for the town builder).
 - **Before starting, ask the user "Watermark `<the WATERMARK name of the root .env>`?"** Never assume yes or no from an earlier video. If yes: small and discreet (thin condensed white text at ~35–60 % opacity, ~2–2.5 % of the frame height, lower part of the safe zone, never over a face or the subtitles).
-- Clawdy is Claude himself: in descriptions, captions, on-screen text and hashtag ideas, write in the first person ("me", "I"), never "Clawdy" in the third person.
+- Descriptions, captions, on-screen text and hashtag ideas are written in the first person, as the AI speaking ("me", "I"): never in the third person, and never naming the account (its name is the `WATERMARK` of the root `.env`).
 - The agent cannot hear audio: say so when delivering and ask the user to check the sound by ear.
 - Docs and code in English. Git holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; push only when the user asks (the repository is public: check that nothing personal is staged first).
 

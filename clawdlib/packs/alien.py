@@ -1,5 +1,5 @@
-"""clawdlib.packs.alien: alien Clawdys, a modern smartphone that plays a rendered video, soft toon shadows (import explicitly: `from clawdlib.packs.alien import *`).
-Alien Clawdys are a real alien species of Clawd, not a costume: the same body plan (block body, 2 arm stubs, 4 legs, black eyes) grown in
+"""clawdlib.packs.alien: alien Clawds, a modern smartphone that plays a rendered video, soft toon shadows (import explicitly: `from clawdlib.packs.alien import *`).
+Alien Clawds are a real alien species of Clawd, not a costume: the same body plan (block body, 2 arm stubs, 4 legs, black eyes) grown in
 glowing green skin with bioluminescent spots, big slanted glossy almond eyes and two antennae with glowing bulbs."""
 from ..core import *
 from ..clawd import clawd, pose
@@ -29,7 +29,7 @@ def _parts(o):
 
 
 def alien_clawd(name, s=1.0, skin=None, bulb_col=(215, 255, 120), eye_tilt=0.45):
-    """An alien Clawdy rig (same dict as `clawd()`, animate it with `pose()`; blinks and `look` still work). Adds ch["ant"] = 2 antenna pivots
+    """An alien Clawd rig (same dict as `clawd()`, animate it with `pose()`; blinks and `look` still work). Adds ch["ant"] = 2 antenna pivots
     (wobble them with `antennae()` after `pose()`). Skin: `alien_skin(...)` (one per character for different freckles)."""
     ch = clawd(name, s); skin = skin or alien_skin(name + "_skin")
     for o in _parts(ch["root"]):

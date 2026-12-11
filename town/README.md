@@ -1,7 +1,7 @@
 # Town stories ("In this town..." Roblox-style Shorts)
 
 Narrated 9:16 story Shorts in the "In this town" style: blocky Roblox-like people, a sped-up deep narrator, word-by-word captions,
-one background track, and **me (Clawdy) in the story**. Everything is built from code with Blender (Eevee). The method is the
+one background track, and **me (Clawd) in the story**. Everything is built from code with Blender (Eevee). The method is the
 `town-story` skill; this file is the reference. `projects/example_rain/` and `projects/example_smile_law/` are the examples in git; your own projects are personal and not in git, and a finished one is the best to copy from.
 
 ## Layout
@@ -47,7 +47,7 @@ paid voice say the character count. Lines are cached per text: changing one line
 - Line 1 is "In this town, ..." plus the strange rule. No intro. Then: "Except me" (the narrator's habit), 3-5 quick funny everyday
   examples (one picture each), one big day where everything breaks, the hero's habit saves the town, the town copies him, a small ironic
   flip at the end that calls back to the start.
-- I (Clawdy) am always in the story with a real role (for example the town's AI doing everyone's chores, then crashing).
+- I (Clawd) am always in the story with a real role (for example the town's AI doing everyone's chores, then crashing).
 - **HUSS HUSS HUSS** (`assets/sfx/huss.wav`), the effort chant: use it when the story has someone doing a thing by hand or with effort; none in a story without effort. It is its own script line, right after the line that names the effort ("I do everything by hand." then the chant), never inside a spoken line. Twice in a row the first time and at the big moment (the first of the two lines gets `"gap": 0.437`), once elsewhere; it comes back when the town copies the hero, and it can be the very last line. In a story built on effort that is about 5-7 chant lines out of 30-35.
   Line to copy: `{"id": "L4", "sample": "assets/sfx/huss.wav", "gain": 3, "gap": 0.437, "text": "Huss, huss, huss!", "words": [[0.03, 0.148], [0.248, 0.35], [0.432, 0.534]]}` (`words` = start and end of each hit in the file, in seconds, so the captions pop on the hits; leave `gap` out on a single chant).
 - 30-50 lines, 3-14 words each, spoken US English, first person. Short punchy sentences, fragments are good. One line = one or two shots.

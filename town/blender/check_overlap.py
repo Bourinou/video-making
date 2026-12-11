@@ -1,4 +1,4 @@
-"""Finds characters (and Clawdy) that pass through each other: compares the boxes of every body part of every visible pair,
+"""Finds characters (and Clawd) that pass through each other: compares the boxes of every body part of every visible pair,
 every 6 frames. Run by `run.py check`. A hit = move them apart."""
 import bpy, json, sys
 from mathutils import Vector

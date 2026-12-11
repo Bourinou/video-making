@@ -1,6 +1,6 @@
 ---
 name: town-story
-description: Make an "In this town..." Roblox-style narrated story Short (9:16, about 1 minute, blocky characters, sped-up narrator, captions, Clawdy in the story) with the kit in town/. Use when the user asks for an "in this town" video, a town story, a Roblox-style story reel, or types /town-story. Not for trend reels (new-trend) or lessons (scripted-video).
+description: Make an "In this town..." Roblox-style narrated story Short (9:16, about 1 minute, blocky characters, sped-up narrator, captions, Clawd in the story) with the kit in town/. Use when the user asks for an "in this town" video, a town story, a Roblox-style story reel, or types /town-story. Not for trend reels (new-trend) or lessons (scripted-video).
 ---
 
 # /town-story
@@ -10,7 +10,7 @@ from a finished project in `town/projects/` (the user's own are not in git; `exa
 
 Ask the watermark question of `AGENTS.md` before starting; yes -> `"watermark": true` in `script.json`.
 
-1. **Idea**: the rule ("In this town, ...") and my role in it (Clawdy is always in the story). If the user has none, propose 5 with a favourite.
+1. **Idea**: the rule ("In this town, ...") and my role in it (Clawd is always in the story). If the user has none, propose 5 with a favourite.
 2. **Script**: `projects/<slug>/script.json` (`title`, `lines` with `id` + `text`; a ready sound is a line with `"sample"`; the HUSS chant goes in when the story has effort: rule and line to copy in the README's "Story"). Reuse the sounds
    and music listed in the README before making new ones. `py -3.12 tools/check_script.py <slug>`. Show it numbered; wait for a yes.
 3. **Voice**: `py -3.12 tools/voice.py <slug>`. Engine `auto`: ElevenLabs if a key is found, else Microsoft Edge TTS with the Python

@@ -8,7 +8,7 @@ Ask the user before downloading (name, source, size): `--dry` prints the sizes o
 import json, os, sys, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "polyhaven")
-UA = {"User-Agent": "clawdy-asset-fetch"}
+UA = {"User-Agent": "video-making-asset-fetch"}
 MAPS = {"Diffuse": "diff", "nor_gl": "nor_gl", "Rough": "rough", "AO": "ao", "Displacement": "disp"}
 
 

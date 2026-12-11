@@ -1,8 +1,8 @@
-# clawdlib/packs/alien.py — alien Clawdys, smartphone playing a video, soft shadows
+# clawdlib/packs/alien.py — alien Clawds, smartphone playing a video, soft shadows
 
 Import: `from clawdlib.packs.alien import ...`
 
-- `alien_clawd(name, s, skin, bulb_col, eye_tilt)` → the `clawd()` rig dict + `ch["ant"]`: an alien Clawdy, a real alien species of Clawd (not a
+- `alien_clawd(name, s, skin, bulb_col, eye_tilt)` → the `clawd()` rig dict + `ch["ant"]`: an alien Clawd, a real alien species of Clawd (not a
   costume): same body plan in `alien_skin` (green, subsurface, faint glow, round glowing Voronoi freckles; `w` = freckle layout, give each alien its
   own), Clawd's eye bars replaced by big slanted glossy black almond eyes with highlights (children of the eye pivots: `pose` blinks and `look`
   still work), two antennae with glowing bulbs. `antennae(ch, f, sway, nod)` keys them after `pose()`. Read best without a mouth (`mouth=0`).

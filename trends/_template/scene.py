@@ -8,7 +8,7 @@ from timeline import FPS, END, LINES, SHOTS, NFRAMES, frame
 
 def animate():
     diner()                                              # set: see clawdlib/CATALOG.md
-    C = clawd("clawdy", 0.55, paws=True)                 # tiny customer gripping the counter edge
+    C = clawd("clawd", 0.55, paws=True)                 # tiny customer gripping the counter edge
     for f in range(1, NFRAMES + 1):
         t = (f - 1) / FPS
         z = 0.58 + 0.006 * math.sin(2 * PI * t / END * 3)                       # every motion must come back to its start at t = END
