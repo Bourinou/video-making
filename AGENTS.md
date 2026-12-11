@@ -15,7 +15,7 @@ The skills are Markdown files any agent can read: `skills/<name>/SKILL.md` (`new
 - Docs and code in English. Git holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; push only when the user asks (the repository is public: check that nothing personal is staged first).
 
 ## Protected files
-Only edit these when the user explicitly asks you to, never on your own initiative (not to fix a typo, tidy up or record what you learned): this file, `CLAUDE.md`, `GEMINI.md`, `skills/`, every `_template/` folder, the READMEs, and the videos in `published/` and `not_to_publish/` (which are never modified at all). If you think one of them should change, say so and let the user decide.
+Only edit these when the user explicitly asks you to, never on your own initiative (not to fix a typo, tidy up or record what you learned): this file, `CLAUDE.md`, `GEMINI.md`, `skills/`, every `_template/` folder, the READMEs, and the videos already in `published/` and `not_to_publish/` (never modified, rebuilt, renamed or moved). The only things that change there are the ones you are told to do: move a video in and add its line to `published/INDEX.md` when the user says it is posted (or not for posting). If you think one of them should change, say so and let the user decide.
 
 ## Settings
 - Everything personal to this copy of the project lives in `.env` at the root (not in git; `.env.example` lists the keys): `WATERMARK` (the account name the watermark writes), `HASHTAGS` (the hashtags every description starts with), `ELEVENLABS_API_KEY`, `BLENDER`. Never print the key.
