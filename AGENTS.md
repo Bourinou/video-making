@@ -19,7 +19,7 @@ Only edit these when the user explicitly asks you to, never on your own initiati
 
 ## Settings
 - Everything personal to this copy of the project lives in `.env` at the root (not in git; `.env.example` lists the keys): `WATERMARK` (the account name the watermark writes), `HASHTAGS` (the hashtags every description starts with), `ELEVENLABS_API_KEY`, `INSTAGRAM_API_KEY`, `BLENDER`. Never print the keys.
-- `INSTAGRAM_API_KEY` is the Meta Graph API access token of the account (a professional account; the long-lived token expires after about 60 days). Send it only to Meta's Graph API, never print or log it, never put it in a file other than `.env`. If a call answers that the token is expired or lacks a permission, stop and tell the user: they renew it themself. What it is for:
+- `INSTAGRAM_API_KEY` is the Meta Graph API access token of the account (a Unified Login token, host `graph.facebook.com`). Use it through `tools/instagram.py` (`account`, `list`, `stats`, `publish`), which sends it only to Meta and never prints it; never put it in a file other than `.env`. If a call answers that the token is expired or lacks a permission, stop and tell the user: they renew it themself. What it is for:
   - **Publish** a finished video of `to_publish/` as a reel: only when the user asks to post that video, with the description they approved, never on your own initiative. Once it is posted, do the "posted" steps of Layout (`published/`, `INDEX.md`, `brief.md`).
   - **Read the stats** of the posted reels (views, likes, comments) when the user asks how a video did.
   - It does **not** fetch another account's reel from its link: the reference videos of a trend still come from the user.
