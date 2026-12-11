@@ -121,7 +121,9 @@ def main():
             print(f"{m['id']}  {m.get('timestamp', '')[:10]}  {m.get('media_product_type', ''):5}  "
                   f"likes {m.get('like_count', '?'):>5}  comments {m.get('comments_count', '?'):>4}  {m.get('permalink', '')}  {cap}")
     elif a.cmd == "stats":
-        for k, v in stats(a.media).items(): print(f"{k}: {v}")
+        for k, v in stats(a.media).items():
+            if k == "ig_reels_avg_watch_time" and isinstance(v, (int, float)): v = f"{v / 1000:.1f} s"  # Meta gives ms
+            print(f"{k}: {v}")
     elif a.cmd == "publish":
         publish(a.video, open(a.caption_file, encoding="utf-8").read().strip())
 
