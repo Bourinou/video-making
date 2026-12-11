@@ -9,7 +9,7 @@ NAME=$1; V=$2; WHAT=$3; KIT=$(cd "$(dirname "$0")/.." && pwd); DIR="$KIT/../vide
 cd "$DIR"; mkdir -p sound out
 SCHED() { node --input-type=module -e "import {pathToFileURL} from 'node:url'; const m = await import(pathToFileURL('sched_$V.js').href); $1"; }
 T=$(SCHED "console.log(m.total)")
-R() { node "$KIT/render.mjs" --name="$NAME" --v="$V" ${WM:+--wm} "$@"; }   # render.mjs reads the root .env (CHROME_PATH, WATERMARK)
+R() { node "$KIT/render.mjs" --name="$NAME" --v="$V" ${WM:+--wm} "$@"; }   # render.mjs reads the root .env (WATERMARK)
 mix() {
   [ -f sound/sfx/pop.wav ] || python "$KIT/tools/audio.py" sfx
   node "$KIT/tools/cues.mjs" $V

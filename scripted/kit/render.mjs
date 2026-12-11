@@ -8,7 +8,7 @@
 //
 // --n = sub-frames per frame (motion blur + lens blur + anti-aliasing): 8 = stills to check, 32 = final.
 // --lj=0 = fixed lights (no soft-shadow jitter, shadow maps drawn once per frame): ~10 % faster, looks the same on this stage.
-// Chrome: CHROME_PATH (environment or root .env), else an installed Chrome, else the one puppeteer downloaded.
+// Chrome: an installed Chrome, else the one puppeteer downloaded.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
 
@@ -16,7 +16,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');   // scripted/: serves kit/ and videos/
 const envFile = path.join(ROOT, '..', '.env');   // personal settings of the project root; a variable already set in the shell wins
 if (fs.existsSync(envFile)) for (const l of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Za-z_]\w*)\s*=\s*(.*?)\s*$/); if (m && m[2] && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2'); }
-const CHROME = process.env.CHROME_PATH || [`${process.env.PROGRAMFILES}/Google/Chrome/Application/chrome.exe`, `${process.env['PROGRAMFILES(X86)']}/Google/Chrome/Application/chrome.exe`,
+const CHROME = [`${process.env.PROGRAMFILES}/Google/Chrome/Application/chrome.exe`, `${process.env['PROGRAMFILES(X86)']}/Google/Chrome/Application/chrome.exe`,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
 const WM = args.wm ? (typeof args.wm === 'string' ? args.wm : process.env.WATERMARK || '') : '';
 if (args.wm && !WM) { console.log('--wm: WATERMARK is not set in the root .env'); process.exit(1); }
