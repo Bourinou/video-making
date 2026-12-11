@@ -16,7 +16,11 @@ Three kinds of video, each with its own kit, skill and reference:
 
 1. Install what the kind of video you want needs: Blender 5.3 and Python for reels and town stories, Node.js and Chrome for scripted videos, ffmpeg for all of them. Python packages: Pillow for reels, `town/requirements.txt` for town stories, numpy and edge-tts for scripted videos. Each reference above lists the details.
 2. Copy `.env.example` to `.env` and fill it in: the account name your watermark writes, the hashtags your descriptions start with, the path to Blender, and optionally an ElevenLabs key for the narrated videos. `.env` is never committed.
-3. Give the skills to your agent: copy (or link) the folders of `skills/` into its skills folder, for example `.claude/skills/` for Claude Code (`.claude/` is ignored by git). An agent with no skills folder needs nothing: `AGENTS.md` tells it where they are.
+3. Install the skills in your agent's skills folder, by linking each folder of `skills/` (a link follows the updates of this repository; a copy works too). For Claude Code the folder is `~/.claude/skills/`; for another agent, see its documentation. From the root of this repository:
+   - Windows (PowerShell): `Get-ChildItem skills -Directory | ForEach-Object { New-Item -ItemType Junction -Path "$HOME\.claude\skills\$($_.Name)" -Target $_.FullName }`
+   - macOS / Linux: `mkdir -p ~/.claude/skills && for d in skills/*/; do ln -s "$PWD/${d%/}" ~/.claude/skills/; done`
+
+   The skills use paths relative to this repository: run them with your agent opened in this folder. An agent with no skills folder needs nothing: `AGENTS.md` tells it where they are.
 4. Open the folder in your AI coding agent and ask for a video: give reference videos of a trend, a script to explain, or a story idea. `AGENTS.md` holds the project's instructions (Codex reads it directly; `CLAUDE.md` and `GEMINI.md` only import it for Claude Code and Gemini CLI). The skills are plain Markdown in `skills/<name>/SKILL.md`.
 
 ## What is in git and what is not
