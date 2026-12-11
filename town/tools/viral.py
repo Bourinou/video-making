@@ -6,7 +6,7 @@
   python tools/viral.py closeups                  -> references/sheets/_faces.jpg (bigger crops of the frames)
 
 Videos stay on your computer as study material (never re-upload them or put them in your video).
-Claude looks at the sheets, writes references/STYLE.md, and updates the kit's faces/hair/clothes/sets from it.
+The agent looks at the sheets, writes references/STYLE.md, and updates the kit's faces/hair/clothes/sets from it.
 """
 import argparse
 import json
