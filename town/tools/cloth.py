@@ -1,6 +1,6 @@
 """Draw tileable clothing and building textures (PNG) used by blender/build_town.py.
 
-  python tools/cloth.py        -> assets/cloth/<pattern>.png
+  python tools/cloth.py        -> assets/town/cloth/<pattern>.png
 
 Patterns are drawn in grey-scale-friendly colours and tinted in Blender, except the printed ones (floral, plaid)
 which carry their own colours and get the outfit colour mixed in. Fabric wrinkles and little marks are added in
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from common import KIT
 
-OUT = KIT / "assets" / "cloth"
+OUT = KIT.parent / "assets" / "town" / "cloth"
 S = 512
 
 

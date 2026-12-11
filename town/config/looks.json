@@ -1,5 +1,5 @@
 {
-  "_note": "Character presets. Use them in scene.json as {\"like\": \"hero\"} and override any field with \"look\". hair: messy, spiky, buzz, bangs, pigtails, ponytail, long, bun, bald, none. top.pattern: plain, stripes, dots, plaid, floral (+ new ones in assets/cloth). extras: pocket, tie, lapels, suspenders, badge, apron. hat: police, tophat, partyhat.",
+  "_note": "Character presets. Use them in scene.json as {\"like\": \"hero\"} and override any field with \"look\". hair: messy, spiky, buzz, bangs, pigtails, ponytail, long, bun, bald, none. top.pattern: plain, stripes, dots, plaid, floral (+ new ones in assets/town/cloth). extras: pocket, tie, lapels, suspenders, badge, apron. hat: police, tophat, partyhat.",
   "hero":     {"skin": "#f2c48d", "hair": "messy", "hairColor": "#4a2c1a", "top": {"pattern": "plain", "color": "#eceae4"}, "bottom": {"pattern": "denim", "color": "#4a6fa5"}, "shoes": "#ffffff", "extras": ["pocket"]},
   "sister":   {"skin": "#f7d2b0", "hair": "pigtails", "hairColor": "#f2c230", "freckles": true, "dress": true, "top": {"pattern": "dots", "color": "#ff9ec4"}, "bottom": {"skin": true}, "shoes": "#e63946", "scale": 0.78},
   "brother":  {"skin": "#f2c48d", "hair": "spiky", "hairColor": "#ff7a1a", "top": {"pattern": "stripes", "color": "#2a9d8f"}, "bottom": {"pattern": "plain", "color": "#3a3a4a"}, "scale": 0.8},

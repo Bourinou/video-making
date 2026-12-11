@@ -130,7 +130,7 @@ def main():
     for i, line in enumerate(script["lines"]):
         lid = line.get("id") or f"L{i + 1}"
         if line.get("sample"):                                    # a ready-made sound instead of the voice (e.g. the HUSS HUSS HUSS effect):
-            raw = subprocess.run([ffmpeg_exe(), "-v", "error", "-i", str(common.KIT / line["sample"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+            raw = subprocess.run([ffmpeg_exe(), "-v", "error", "-i", str(common.ROOT / line["sample"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
                                  capture_output=True, check=True).stdout    # it is already at final speed and pitch, so it skips the voice treatment
             sp_ = float(cfg["speed"]); dur = len(raw) / 2 / SR * sp_; gap = float(line.get("gap", cfg["gap"]))
             ww = line.get("words") or [[0, len(raw) / 2 / SR]]; names = line["text"].split()

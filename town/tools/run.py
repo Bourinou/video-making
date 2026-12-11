@@ -234,13 +234,13 @@ def stills(proj, frames):
 
 
 def music_style(sc, proj):
-    """scene.json "music": "<title>" (a file in assets/music) -> that track; otherwise the synthesized style."""
+    """scene.json "music": "<title>" (a file in assets/town/music) -> that track; otherwise the synthesized style."""
     name = sc.get("music", world().get("music"))
     if name:
-        p = KIT / "assets" / "music" / (name if name.endswith(".mp3") else name + ".mp3")
+        p = KIT.parent / "assets" / "town" / "music" / (name if name.endswith(".mp3") else name + ".mp3")
         if p.exists():
             return f"file:{p}@{sc.get('musicStart', 0)}"
-        print(f"  music '{name}' not found in assets/music, using the synthesized style")
+        print(f"  music '{name}' not found in assets/town/music, using the synthesized style")
     return sc.get("musicStyle", world().get("musicStyle", "quirky") + f":{sum(map(ord, proj.name)) % 97}")
 
 

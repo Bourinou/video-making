@@ -27,13 +27,14 @@ from mathutils import Matrix, Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 PROJ = Path(argv[0]).resolve()
 KIT = Path(__file__).resolve().parent.parent
+ASSETS = KIT.parent / "assets"                    # the project-wide assets folder (assets/town = ours, assets/polyhaven = CC0 downloads)
 WORLD = json.loads((KIT / "config" / "world.json").read_text())
 SCENE = json.loads((PROJ / "scene.json").read_text())
 TL = json.loads((PROJ / "timeline.json").read_text())
 FPS = int(SCENE.get("fps", WORLD.get("fps", 30)))
 LINES = {l["id"]: l for l in TL["lines"]}
-FACE_DIR = KIT / "assets" / "faces"
-CLOTH_DIR = KIT / "assets" / "cloth"
+FACE_DIR = ASSETS / "town" / "faces"
+CLOTH_DIR = ASSETS / "town" / "cloth"
 FONT = KIT / "fonts" / "ArchivoBlack-Regular.ttf"
 warnings = []
 RNG = random.Random(5)
@@ -187,7 +188,7 @@ def mat(color, rough=0.75, emit=0.0, alpha=1.0):
     return m
 
 
-PH_DIR = KIT / "assets" / "polyhaven"
+PH_DIR = ASSETS / "polyhaven"
 _ph_mean = {}
 
 
@@ -240,7 +241,7 @@ TINTED = {"plain", "stripes", "dots", "denim", "siding", "shingles", "bricks"}
 
 
 def tex_mat(pattern, color="#ffffff", scale=2.0, wrinkle=0.18, rough=0.85, fabric=None, offset=(0, 0, 0)):
-    """Box-projected pattern (assets/cloth) tinted with `color`, plus noise wrinkles/marks for fabric realism."""
+    """Box-projected pattern (assets/town/cloth) tinted with `color`, plus noise wrinkles/marks for fabric realism."""
     key = ("tex", pattern, color, scale, wrinkle, fabric, tuple(round(o, 4) for o in offset))
     if key in _mats:
         return _mats[key]
@@ -843,7 +844,7 @@ def townhall(ox, oy):
     bush(ox - 6, oy - 1.6); bush(ox + 6, oy - 1.6); tree(ox - 9, oy + 1, 1.1); tree(ox + 10.5, oy + 2, 1.0)
 
 
-JAR_FACES = ["smile", "grin", "laugh", "smile", "grin", "laugh"]   # the smiles kept in jars (assets/faces)
+JAR_FACES = ["smile", "grin", "laugh", "smile", "grin", "laugh"]   # the smiles kept in jars (assets/town/faces)
 
 
 def jar(loc, parent=None, face="smile", scale=1.0):

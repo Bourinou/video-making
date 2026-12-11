@@ -12,7 +12,8 @@ from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
 CONFIG = KIT / "config"
-ASSETS = KIT / "assets"
+ROOT = KIT.parent
+ASSETS = ROOT / "assets"                 # project-wide; ours live in assets/town
 BIN = KIT / "bin"
 SR = 44100
 NO_BLENDER = "Blender not found. Install Blender 5.3 (blender.org) or set BLENDER in the root .env."

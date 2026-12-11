@@ -43,7 +43,7 @@ numbers. `"whoosh": true` adds a whoosh (max 1-2 per Short).
 - `sounds`: `[{"line": "L9", "t": 0.62, "name": "sparkle"}]`. Names: sparkle, cartoon_pop, clink, thud, stamp, knock, dig,
   step, tick, boing, pop, ding, crash, splash, squeak, creak, hammer, zap, buzz, slide, click, snap, mower, riser (1 s, ends on the hit), boom, whoosh
 - `ambience`: `[{"from": t, "to": t, "type": "birds"|"crickets"|"crowd"|"rain"|"wind", "db": -26}]`
-- `music`: leave it out for the default track; another one = the name of an mp3 in `assets/music/`; `musicDuck`: `[{"from": t, "to": t, "gain": 0.15}]`
+- `music`: leave it out for the default track; another one = the name of an mp3 in `assets/town/music/`; `musicDuck`: `[{"from": t, "to": t, "gain": 0.15}]`
 
 ## sets and props
 See config/sets_catalog.md (built-in + added). Anything missing: build it as step 4 of the `town-story` skill says.

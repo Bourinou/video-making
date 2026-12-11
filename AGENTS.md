@@ -20,11 +20,11 @@ The skills are Markdown files any agent can read: `skills/<name>/SKILL.md` (`new
 
 ## Layout
 - `trends/`: one folder per reel + `README.md`. `clawdlib/`: the reusable 3D kit (base modules, `packs/`, `CATALOG.md` index, `docs/` sheets). `tools/`: the reel tools.
-- `town/`: the town-story kit (`tools/`, `blender/`, `config/`, `assets/` with the reusable sounds and music, `projects/<slug>/`).
+- `town/`: the town-story kit (`tools/`, `blender/`, `config/`, `projects/<slug>/`).
 - `scripted/`: the scripted-video kit (`kit/`) and one folder per video (`videos/<name>/`).
 - `to_publish/`: finished videos waiting to be posted (`clawdy_<name>.mp4`); the folder is in git, its content is not. Trend builds land there; an approved town or scripted final is copied there.
 - `published/`: posted videos + `INDEX.md` (date, name, kind, description); the folder is in git, its content is not. **Never modify, rebuild, rename or move the videos.** Only the user decides what goes there: when they say a video is posted, move its mp4 from `to_publish/` yourself, add its line to `INDEX.md`, and note the description and status in its `brief.md`; no copy stays in `to_publish/`.
-- `assets/`: downloaded CC0 assets (not in git). `build/`: frames and temp files (not in git).
+- `assets/`: `polyhaven/` (downloaded CC0 assets, not in git) and `town/` (the town kit's faces, cloth patterns, sounds and music; in git except the music). `build/`: frames and temp files (not in git).
 - Naming: snake_case for every folder and slug (`trends/<name>`, `town/projects/<slug>`, `scripted/videos/<name>`); a finished video is `clawdy_<name>.mp4`.
 - `not_to_publish/`: finished videos the user made for themself and will never post (a course, a joke): `clawdy_<name>.mp4`, the folder is in git, its content is not. When the user says a video will not be posted, move its mp4 there (from `to_publish/`, `published/` or `out/`; no copy stays), note it in its `brief.md` Status, and never offer it as "to post".
 - Every video folder has a `brief.md` that ends with **Description** and **Status** (fields in `trends/_template/brief.md`).

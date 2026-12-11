@@ -10,13 +10,12 @@ node_modules/
 scripted/videos/*/sound/
 scripted/videos/*/check_*/
 scripted/videos/*/out/
-assets/
-# town-story kit: keep the small reusable assets, skip what is big or rebuilt
-!town/assets/
-town/assets/polyhaven/
-town/assets/music/*
-!town/assets/music/.gitkeep
-!town/assets/sfx/*.wav
+# assets: CC0 downloads (assets/polyhaven) stay out; the town kit's own small assets (assets/town) are kept, except music
+assets/*
+!assets/town/
+assets/town/music/*
+!assets/town/music/.gitkeep
+!assets/town/sfx/*.wav
 town/.venv/
 town/bin/
 town/output/

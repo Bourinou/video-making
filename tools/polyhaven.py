@@ -3,7 +3,7 @@ Usage: python -I tools/polyhaven.py tex|model|hdri <id> [<id> ...] [--res 2k] [-
   tex   -> <id>/<id>_{diff,nor_gl,rough,ao,disp}_<res>.jpg|png
   model -> <id>/<id>_<res>.blend + textures/ (load its data with bpy.data.libraries.load: never open it as the main file)
   hdri  -> <id>/<id>_<res>.hdr (default res 4k)
---dest: another folder than assets/polyhaven (the town kit reads town/assets/polyhaven).
+--dest: another folder than assets/polyhaven (every kit, town included, reads assets/polyhaven).
 Ask the user before downloading (name, source, size): `--dry` prints the sizes only."""
 import json, os, sys, urllib.request
 

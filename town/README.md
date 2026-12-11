@@ -13,7 +13,7 @@ one background track, and **me (Clawd) in the story**. Everything is built from 
   `props/clawd.py` is me), `check_shots.py`, `check_overlap.py`, `render_frames.py`, `render_still.py`.
 - `config/`: `world.json` (voice, music, captions, render and cinematic settings), `looks.json` (character presets), `sets_catalog.md`
   (every set, prop, held object and script option: read it before building anything new).
-- `assets/`: `faces/`, `cloth/`, `sfx/`, `music/`, `polyhaven/` (textures, not in git).
+- Assets live in the project-wide `../assets/`: `town/` (`faces/`, `cloth/`, `sfx/`, `music/`, ours) and `polyhaven/` (CC0 textures, not in git).
 - `projects/<slug>/` (slug in snake_case, like every folder of the project): `brief.md` (status, description once posted), `script.json`, `make_scene.py` -> `scene.json`, `timeline.json`, `audio/`, `stills/`, frames. Videos land in `output/`; once the user approves the final, copy it to `to_publish/clawdy_<slug>.mp4` at the project root.
 - `SCENE_GUIDE.md`: every field of `scene.json`.
 
@@ -27,13 +27,13 @@ ffmpeg comes with `imageio-ffmpeg`.
 ## Reusable sounds and music (use these first, add new ones here)
 | What | File | How to use |
 |---|---|---|
-| HUSS HUSS HUSS effort chant (one group of three hits, no music) | `assets/sfx/huss.wav` | a script line with `"sample"`: when to use it and the line to copy are in "Story" |
-| **The background music, always** | `assets/music/<title>.mp3`, `<title>` = `world.json` `"music"` | default: every town story uses it unless the user says otherwise. The folder is not in git: each user puts their own mp3 there (one they have the right to use); if it is missing, `music.py` synthesizes the track |
-| Another track (only if the user asks) | put its mp3 in `assets/music/` and add a row here | `"music": "<title>"` in the scene |
+| HUSS HUSS HUSS effort chant (one group of three hits, no music) | `assets/town/sfx/huss.wav` | a script line with `"sample"`: when to use it and the line to copy are in "Story" |
+| **The background music, always** | `assets/town/music/<title>.mp3`, `<title>` = `world.json` `"music"` | default: every town story uses it unless the user says otherwise. The folder is not in git: each user puts their own mp3 there (one they have the right to use); if it is missing, `music.py` synthesizes the track |
+| Another track (only if the user asks) | put its mp3 in `assets/town/music/` and add a row here | `"music": "<title>"` in the scene |
 | Runaway lawn-mower engines | effect name `mower` | `{"line": "L15", "t": 0, "name": "mower"}` in `sounds` |
 | Synthesized effects | names in `tools/audio.py` `SFX_LEVEL` and `tools/sfx_extra.py` | `sounds` list |
 
-A sound or a track the user gives (a link or a file) is used as given: save it in `assets/sfx` or `assets/music` and add a row here.
+A sound or a track the user gives (a link or a file) is used as given: save it in `assets/town/sfx` or `assets/town/music` and add a row here.
 A script line with `"sample"` is mixed in untouched (no voice treatment). Never imitate a known sound with the narrator voice.
 The videos go on Instagram: **no credit lines** in descriptions, for music or sounds.
 
@@ -48,8 +48,8 @@ paid voice say the character count. Lines are cached per text: changing one line
   examples (one picture each), one big day where everything breaks, the hero's habit saves the town, the town copies him, a small ironic
   flip at the end that calls back to the start.
 - I (Clawd) am always in the story with a real role (for example the town's AI doing everyone's chores, then crashing).
-- **HUSS HUSS HUSS** (`assets/sfx/huss.wav`), the effort chant: use it when the story has someone doing a thing by hand or with effort; none in a story without effort. It is its own script line, right after the line that names the effort ("I do everything by hand." then the chant), never inside a spoken line. Twice in a row the first time and at the big moment (the first of the two lines gets `"gap": 0.437`), once elsewhere; it comes back when the town copies the hero, and it can be the very last line. In a story built on effort that is about 5-7 chant lines out of 30-35.
-  Line to copy: `{"id": "L4", "sample": "assets/sfx/huss.wav", "gain": 3, "gap": 0.437, "text": "Huss, huss, huss!", "words": [[0.03, 0.148], [0.248, 0.35], [0.432, 0.534]]}` (`words` = start and end of each hit in the file, in seconds, so the captions pop on the hits; leave `gap` out on a single chant).
+- **HUSS HUSS HUSS** (`assets/town/sfx/huss.wav`), the effort chant: use it when the story has someone doing a thing by hand or with effort; none in a story without effort. It is its own script line, right after the line that names the effort ("I do everything by hand." then the chant), never inside a spoken line. Twice in a row the first time and at the big moment (the first of the two lines gets `"gap": 0.437`), once elsewhere; it comes back when the town copies the hero, and it can be the very last line. In a story built on effort that is about 5-7 chant lines out of 30-35.
+  Line to copy: `{"id": "L4", "sample": "assets/town/sfx/huss.wav", "gain": 3, "gap": 0.437, "text": "Huss, huss, huss!", "words": [[0.03, 0.148], [0.248, 0.35], [0.432, 0.534]]}` (`words` = start and end of each hit in the file, in seconds, so the captions pop on the hits; leave `gap` out on a single chant).
 - 30-50 lines, 3-14 words each, spoken US English, first person. Short punchy sentences, fragments are good. One line = one or two shots.
 - `py -3.12 tools/check_script.py <slug>` after writing.
 

@@ -1,6 +1,6 @@
 """Draw the face decals (transparent PNGs) used on the blocky heads.
 
-  python tools/faces.py        -> assets/faces/<name>.png and <name>_fr.png (same face with freckles + blush)
+  python tools/faces.py        -> assets/town/faces/<name>.png and <name>_fr.png (same face with freckles + blush)
 
 Our own hand-drawn cartoon faces in the Roblox-story style (outlined open mouths with tongues, O-O eyes, squints,
 freckles). Not copied from Roblox's face catalog. Add a face by adding a function to FACES.
@@ -18,7 +18,7 @@ INK = (22, 20, 24, 255)
 WHITE = (255, 255, 255, 255)
 TONGUE = (238, 120, 125, 255)
 MOUTH = (90, 20, 30, 255)
-OUT = KIT / "assets" / "faces"
+OUT = KIT.parent / "assets" / "town" / "faces"
 C = S // 2
 
 

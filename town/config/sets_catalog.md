@@ -47,7 +47,7 @@ Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. S
 | lawboard (prop) | at, title, text, small, smallSize | 2.5 x 2.8 m notice board with tiny print at z 1.28 |
 | mower (prop) | at, to, start, end, color, show | robot lawn mower that drives itself |
 | hold: phone, sandwich | | extra things a character can hold; `typing` spans make the arms hammer a keyboard |
-| script line "sample" | sample (path), words [[start,end]..], gain, gap | a ready-made sound instead of the voice, mixed in untouched (HUSS HUSS HUSS: assets/sfx/huss.wav) |
+| script line "sample" | sample (path), words [[start,end]..], gain, gap | a ready-made sound instead of the voice, mixed in untouched (HUSS HUSS HUSS: assets/town/sfx/huss.wav) |
 | clawd (prop) | at [x,y(,z)], rot, scale, show, to + start + end (slide), hops [{from,to}], eyes open/happy/dizzy, eyesAt, fall {at}, rise {at}, hold "toothbrush" | me: orange block body, 2 arm stubs, 4 legs, black eyes; 1.2 m wide and 1 m tall at scale 1 |
 | sound "mower" | | two runaway lawn-mower engines, 1.25 s |
 | script.json extras | watermark, description, tags, voice {..} | per-video watermark text, description line and hashtags, voice overrides |
