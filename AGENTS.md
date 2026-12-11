@@ -14,6 +14,9 @@ The skills are Markdown files any agent can read: `skills/<name>/SKILL.md` (`new
 - The agent cannot hear audio: say so when delivering and ask the user to check the sound by ear.
 - Docs and code in English. Git holds the kits only (code, docs, skills, templates, examples): the videos themselves (`trends/<name>/`, `town/projects/<slug>/`, `scripted/videos/<name>/`) and what is in `published/` and `to_publish/` are personal and stay out of git. Commit after each kit change; push only when the user asks (the repository is public: check that nothing personal is staged first).
 
+## Protected files
+Only edit these when the user explicitly asks you to, never on your own initiative (not to fix a typo, tidy up or record what you learned): this file, `CLAUDE.md`, `GEMINI.md`, `skills/`, every `_template/` folder, the READMEs, and the videos in `published/` and `not_to_publish/` (which are never modified at all). If you think one of them should change, say so and let the user decide.
+
 ## Settings
 - Everything personal to this copy of the project lives in `.env` at the root (not in git; `.env.example` lists the keys): `WATERMARK` (the account name the watermark writes), `HASHTAGS` (the hashtags every description starts with), `ELEVENLABS_API_KEY`, `BLENDER`. Never print the key.
 - No account name, key or machine path in code, docs or skills: read it from `.env` (`tools/env.py` for the reel tools; `town/tools/common.py` and the scripted kit load the same file). A new personal value = a new key in `.env` and `.env.example`.
