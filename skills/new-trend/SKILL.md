@@ -5,7 +5,7 @@ description: Make a new trend reel from reference videos of a trend, start to fi
 
 # /new-trend
 
-One reel per run. Read `trends/README.md` first (rules for every reel, lyrics through Qwen, sound effects, Blender notes). Ask the user only what the references cannot tell you (the twist, who the characters are); otherwise decide and say what you chose.
+One reel per run. Read `trends/README.md` first (rules for every reel, text the agent cannot write, sound effects, Blender notes). Ask the user only what the references cannot tell you (the twist, who the characters are); otherwise decide and say what you chose.
 
 Ask the watermark question of `AGENTS.md` before starting. Yes -> `WATERMARK = True` in `timeline.py` (`"dark"` on a white backdrop): `clawdlib/post.py` writes the `WATERMARK` name of the root `.env` on every frame, so it does not break the loop (a custom `post.py` calls `watermark(im, os.environ.get("WATERMARK", ""))` itself). Never a name typed in the code.
 
