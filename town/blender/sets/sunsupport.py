@@ -84,7 +84,7 @@ def build(spec):
     prim("cyl", "bottle", (ox - 4.4, oy + 3.6, 1.3), mat("#8fd3ff", 0.05, 0.0, 0.45), radius=0.17, depth=0.5, vertices=24)
     box("cabletray", (11.5, 0.3, 0.06), (ox, oy + 4.7, 6.2), "#3a3e47", 0.01)
     # ---- lights: soft cool key over the desk, warm-ish fill, the wall screen's glow; alarm reds
-    key = _light("supportkey", "AREA", (ox, oy - 0.6, 4.6), 650, "#e6efff", 5.0, rot=(0.35, 0, 0))
+    key = _light("supportkey", "AREA", (ox, oy - 0.6, 4.6), 380, "#fff1e0", 5.0, rot=(0.35, 0, 0))
     fill = _light("supportfill", "AREA", (ox, oy + 3.8, 3.0), 120, "#5a8cff", 4.0, rot=(-1.6, 0, 0))
     reds = [_light("alarm", "POINT", (ox + sx * 3.5, oy + 3.6, 4.2), 0, "#ff2a2a", 0.4) for sx in (-1, 1)]
     for L in reds:

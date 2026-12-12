@@ -24,6 +24,7 @@ SCLERA = (250, 248, 244, 255)
 TONGUE = (236, 112, 120, 255)
 MOUTH = (92, 22, 34, 255)
 OUT = KIT.parent / "assets" / "town" / "faces"
+ZOOM = 1.25                   # features drawn for 1024 are scaled up around the centre
 
 VARIANTS = {   # iris, lashes, lip colour, moustache, old, freckles, brow colour
     "hd":  dict(iris=(92, 64, 40), lash=False, lip=None, stache=None, old=False, fr=False, brow=INK),
@@ -241,7 +242,10 @@ def main():
         row = []
         for en, fn in FACES.items():
             f = Face(v); fn(f)
-            p = OUT / f"{vn}_{en}.png"; f.im.resize((1024, 1024), Image.LANCZOS).save(p); row.append(p)
+            z = int(S * ZOOM); big = f.im.resize((z, z), Image.LANCZOS)          # bigger features: readable on a small head
+            x0 = y0 = (z - S) // 2
+            im = big.crop((x0, y0, x0 + S, y0 + S))
+            p = OUT / f"{vn}_{en}.png"; im.resize((1024, 1024), Image.LANCZOS).save(p); row.append(p)
         rows.append(row)
     sheet = Image.new("RGBA", (200 * len(FACES), 200 * len(rows)), (246, 205, 150, 255))
     for j, row in enumerate(rows):
