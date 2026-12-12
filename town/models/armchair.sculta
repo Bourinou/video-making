@@ -1,0 +1,5 @@
+base = box(1.0, 0.9, 0.42, at=(0,0,0.29)) | bevel(all, 0.06, segs=3) | mat("chair_fabric", color=(0.45,0.22,0.15), roughness=0.85)
+cushion = box(0.72, 0.78, 0.14, at=(0,-0.04,0.56)) | bevel(all, 0.05, segs=3) | mat("chair_fabric")
+back = box(1.0, 0.24, 0.66, at=(0,0.36,0.78)) | bevel(all, 0.08, segs=3) | mat("chair_fabric")
+arms = box(0.16, 0.86, 0.28, at=(0.44,0,0.63)) | bevel(all, 0.06, segs=3) | add(box(0.16, 0.86, 0.28, at=(-0.44,0,0.63)) | bevel(all, 0.06, segs=3)) | mat("chair_fabric")
+feet = cyl(0.03, 0.08, at=(0.4,0.35,0.04)) | add(cyl(0.03, 0.08, at=(-0.4,0.35,0.04))) | add(cyl(0.03, 0.08, at=(0.4,-0.35,0.04))) | add(cyl(0.03, 0.08, at=(-0.4,-0.35,0.04))) | mat("dark_wood", color=(0.25,0.15,0.08), roughness=0.6)

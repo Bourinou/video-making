@@ -1,0 +1,2 @@
+stick = box(0.012, 0.012, 0.3, at=(0,0,0.15)) | mat("match_wood", color=(0.9,0.78,0.55), roughness=0.8)
+head = sphere(0.016) | scale(1,1,1.4) | move(0,0,0.305) | mat("match_head", color=(0.75,0.08,0.06), roughness=0.6)

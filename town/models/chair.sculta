@@ -1,0 +1,8 @@
+def leg(i) = box(0.32, 0.05, 0.04, at=(0.16*cos(i*72*pi/180), 0.16*sin(i*72*pi/180), 0.09), rot=(0,0,i*72))
+star = leg(0) | add(leg(1)) | add(leg(2)) | add(leg(3)) | add(leg(4)) | mat("plastic_black", color=(0.06,0.06,0.07), roughness=0.4)
+def wh(i) = sphere(0.035, at=(0.3*cos(i*72*pi/180), 0.3*sin(i*72*pi/180), 0.035))
+wheels = wh(0) | add(wh(1)) | add(wh(2)) | add(wh(3)) | add(wh(4)) | mat("plastic_black")
+gas = cyl(0.025, 0.32, at=(0,0,0.26)) | mat("alu", color=(0.6,0.62,0.65), metallic=1, roughness=0.35)
+seat = box(0.52, 0.5, 0.1, at=(0,0,0.47)) | bevel(all, 0.04, segs=3) | mat("fabric_seat", color=(0.15,0.2,0.32), roughness=0.85)
+back = box(0.48, 0.09, 0.62, at=(0,0.25,0.85)) | bevel(all, 0.04, segs=3) | mat("fabric_seat")
+arms = box(0.05, 0.3, 0.03, at=(0.28,0.0,0.66)) | add(box(0.05, 0.3, 0.03, at=(-0.28,0.0,0.66))) | add(box(0.03, 0.03, 0.16, at=(0.28,0.02,0.57))) | add(box(0.03, 0.03, 0.16, at=(-0.28,0.02,0.57))) | mat("plastic_black")

@@ -1,0 +1,5 @@
+frame = box(0.06, 1.9, 0.05, at=(0.32,0,0.35)) | add(box(0.06, 1.9, 0.05, at=(-0.32,0,0.35))) | add(box(0.05, 0.05, 0.33, at=(0.32,0.85,0.17))) | add(box(0.05, 0.05, 0.33, at=(-0.32,0.85,0.17))) | add(box(0.05, 0.05, 0.33, at=(0.32,-0.85,0.17))) | add(box(0.05, 0.05, 0.33, at=(-0.32,-0.85,0.17))) | mat("alu", color=(0.85,0.86,0.88), metallic=1, roughness=0.3)
+def sl(i) = box(0.6, 0.12, 0.025, at=(0, -0.85+i*0.15, 0.39))
+seat = sl(0) | add(sl(1)) | add(sl(2)) | add(sl(3)) | add(sl(4)) | add(sl(5)) | add(sl(6)) | add(sl(7)) | mat("lounger_a", color=(0.95,0.95,0.95), roughness=0.6)
+def bk(i) = box(0.6, 0.025, 0.12, at=(0, 0.95+i*0.05, 0.47+i*0.14), rot=(-20,0,0))
+back = bk(0) | add(bk(1)) | add(bk(2)) | add(bk(3)) | mat("lounger_b", color=(0.1,0.55,0.75), roughness=0.6)

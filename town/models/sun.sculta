@@ -1,0 +1,3 @@
+core = sphere(1.0) | mat("sunglow", color=(1,0.8,0.25), emissive=(1,0.7,0.2))
+def r(i) = cone(0.3, 0.0, 0.9, at=(1.4*cos(i*pi/6), 0, 1.4*sin(i*pi/6)), rot=(0, 90 - i*30, 0))
+rays = r(0) | add(r(1)) | add(r(2)) | add(r(3)) | add(r(4)) | add(r(5)) | add(r(6)) | add(r(7)) | add(r(8)) | add(r(9)) | add(r(10)) | add(r(11)) | mat("sunray", color=(1,0.62,0.15), emissive=(1,0.55,0.1))
