@@ -14,7 +14,8 @@ One set type, spec "part" picks the piece:
       Main Street (cobbles) along X at y -1.5 (3.2 m wide), Cross Lane along Y at x 0 (2.6 m wide), from the front edge to the
       windmill at (0, 8.5). Cottages (Sculta gb_cottage, 4.4 x 4 m): back row doors -Y at y 5 (x -13, -7, 7, 13), front row doors
       +Y at y -6 (x -13, -7.5, 7.5, 13). Lookout plaza at the front edge x -13..13, y -11.7..-8.4 (no fence: sit on the edge at
-      y -11.5, legs over the face). Benches at (-3, -9.2) and (3.2, -9.2) facing -Y (seat 0.45 m). Welcome sign at (-2.9, -4.3). Lamps on Main Street (x -10, -4, 4, 10, y 0.6). Flowerbeds (+-3.6, -6.2). Trees (+-3.3, 5.4), (+-10, 9.6), (+-16, 9.6).
+      y -11.5, legs over the face). Benches at (-3, -9.2) and (3.2, -9.2) facing -Y (seat 0.45 m), lookout benches at both
+      ends of Main Street (+-15.9, -1.5) facing out. Stone paths from every door to the kerb. Cross Lane: plaza to windmill. Welcome sign at (-2.9, -4.3). Lamps on Main Street (x -10, -4, 4, 10, y 0.6). Flowerbeds (+-3.6, -6.2). Trees (+-3.3, 5.4), (+-10, 9.6), (+-16, 9.6).
       Fences all round except the plaza. Open standing spots: Main Street (any x, y -2.5..-0.5), Cross Lane, the plaza.
     Face (front, y = -0.4 S): eyes centred (+-0.34 S, -0.405 S, 0.72 S), 0.105 S wide x 0.21 S tall. Brows: top at z 0.925 S,
       x +-0.34 S, 0.28 S long, standing area y -0.47 S..-0.39 S (tourists stand at z + 0.925 S, y -0.44 S).
@@ -245,7 +246,7 @@ def build_town(town, S, spec):
     box("gbgrass", (W - 0.6, D - 0.6, 0.3), (0, 0, 0.15), gm, 0.05, town)
     cob = ground_mat("#bdb2a0", 0.6, 0.06, "cobblestone_floor_04", 0.3, 0.9)
     box("mainstreet", (W - 3.0, 3.2, 0.06), (0, -1.5, 0.28), cob, 0.01, town)
-    box("crosslane", (2.6, D - 0.8, 0.06), (0, 0.1, 0.28), cob, 0.01, town)
+    box("crosslane", (2.6, 15.2, 0.06), (0, -0.8, 0.28), cob, 0.01, town)     # from the plaza up to the windmill door
     box("plaza", (26, 3.4, 0.06), (0, -0.4 * S + 1.95, 0.28), cob, 0.01, town)
     kerb = mat("#8f8a82", 0.8)
     for yy in (-3.15, 0.15):
@@ -257,6 +258,9 @@ def build_town(town, S, spec):
     for i, (hx, hy, hr) in enumerate(spots):
         h = glb("gb_cottage", (hx, hy, 0.3), hr, 1.0, parent=town, mats={"roof": roofs[i], "plaster": walls[i]})
         houses.append(h)
+        door_y = hy - 2.08 if hr == 0 else hy + 2.08                     # a stone path from every front door to the kerb
+        kerb_y = 0.21 if hr == 0 else -3.21
+        box("doorpath", (1.2, abs(door_y - kerb_y), 0.05), (hx, (door_y + kerb_y) / 2, 0.3), cob, 0.01, town)
     wm = glb("gb_windmill", (0, 8.5, 0.3), 0, 1.0, parent=town)
     houses.append(wm)
     for i, (tx, ty) in enumerate(((-3.3, 5.4), (3.3, 5.4), (-16.0, 9.6), (16.0, 9.6), (-10.0, 9.6), (10.0, 9.6))):
@@ -267,6 +271,8 @@ def build_town(town, S, spec):
         houses.append(glb("gb_flowerbed", (fx, -6.2, 0.3), 0, 0.9, parent=town))
     for bx in (-3.0, 3.2):
         houses.append(glb("gb_bench", (bx, -9.2, 0.31), 0, 1.0, parent=town))
+    for sx in (-1, 1):                                                  # Main Street ends at a lookout bench by the side fence
+        houses.append(glb("gb_bench", (sx * 15.9, -1.5, 0.31), 90 * sx, 1.0, parent=town))
     # fences round the edge, open at the lookout plaza
     edge_y, edge_x = D / 2 - 0.7, W / 2 - 0.7
     for k in range(int((W - 2) // 2)):
@@ -352,7 +358,7 @@ def beach(spec):
         glb("gb_parasol", (px, py, 0.4), r.uniform(0, 360), 1.0, mats={"awn_a": ["#d62839", "#3a86ff", "#ffbe0b", "#2a9d8f"][k % 4]})
         box("towel", (1.0, 2.0, 0.03), (px + 1.2, py, 0.415), mat(["#ef476f", "#06d6a0", "#118ab2", "#ffd166"][k % 4], 0.8), 0.005)
     for k in range(spec.get("huts", 8)):
-        glb("gb_beachhut", (ox - 70 + k * 4.0, oy - 28, 0.4), 0, 1.0, mats={"hut": ["#5fa8d3", "#f28482", "#84a59d", "#f6bd60"][k % 4]})
+        glb("gb_beachhut", (ox - 70 + k * 4.0, oy - 28, 0.4), 180, 1.0, mats={"hut": ["#5fa8d3", "#f28482", "#84a59d", "#f6bd60"][k % 4]})
     lx, ly = ox + 70, oy + 25
     for k in range(7):
         glb("gb_rock", (lx + r.uniform(-7, 7), ly + r.uniform(-7, 7), -1.0), r.uniform(0, 360), r.uniform(3, 5))
