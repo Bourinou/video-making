@@ -189,6 +189,7 @@ def mat(color, rough=0.75, emit=0.0, alpha=1.0):
 
 
 PH_DIR = ASSETS / "polyhaven"
+PH_RES = SCENE.get("texRes", "1k")
 _ph_mean = {}
 
 
@@ -196,13 +197,14 @@ def pbr_detail(nt, bsdf, tc, pid, scale, col, strength=1.0, bump=0.5, rough=True
     """Layer a Poly Haven photo texture (assets/polyhaven/<pid>) under a colour: its light/dark detail multiplies `col`
     (so any tint works), its height map gives relief, its roughness map gives the sheen. Returns the new colour socket."""
     d = PH_DIR / pid
-    if not (d / f"{pid}_diff_1k.jpg").exists():
+    res = PH_RES if (d / f"{pid}_diff_{PH_RES}.jpg").exists() else "1k"      # scene.json "texRes": "2k" -> sharper maps + normal map
+    if not (d / f"{pid}_diff_{res}.jpg").exists():
         return col
     mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (scale, scale, scale)
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
 
     def tex(kind, data=True):
-        f = d / f"{pid}_{kind}_1k.jpg"
+        f = d / f"{pid}_{kind}_{res}.jpg"
         if not f.exists():
             return None
         t = nt.nodes.new("ShaderNodeTexImage"); t.image = img(f); t.projection = "BOX"; t.projection_blend = 0.2
@@ -226,6 +228,10 @@ def pbr_detail(nt, bsdf, tc, pid, scale, col, strength=1.0, bump=0.5, rough=True
     m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "POWER"; m2.inputs[1].default_value = strength
     nt.links.new(m1.outputs[0], m2.inputs[0])
     col = mixrgb(nt, col, m2.outputs[0], 1.0, "MULTIPLY")
+    nm = tex("nor_gl") if res != "1k" else None
+    if nm and bump:
+        n = nt.nodes.new("ShaderNodeNormalMap"); n.inputs["Strength"].default_value = min(1.0, bump * 1.4)
+        nt.links.new(nm.outputs["Color"], n.inputs["Color"]); nt.links.new(n.outputs["Normal"], bsdf.inputs["Normal"]); bump = 0
     dp = tex("disp")
     if dp and bump:
         b = nt.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = bump; b.inputs["Distance"].default_value = 0.02
@@ -479,6 +485,8 @@ if CINE:   # low warm sun, long shadows, deeper sky; moodier rooms
     TIMES["day"] = {"sun": 4.6, "sunc": "#ffc98f", "rot": (66, 6, -48), "hor": "#ffdcb8", "zen": "#3d78d8", "bg": 0.85, "lamp": 0}
     TIMES["indoor"] = {"sun": 3.4, "sunc": "#ffb877", "rot": (62, 8, -40), "hor": "#e6c7a6", "zen": "#9c8674", "bg": 0.7, "lamp": 0}
     TIMES["night"] = {"sun": 0.9, "sunc": "#8fa2ff", "rot": (58, -20, 60), "hor": "#26336e", "zen": "#080d24", "bg": 0.8, "lamp": 220}
+for _tn, _tv in SCENE.get("times", {}).items():   # extra lighting presets of one video (scene.json "times"), e.g. a blackout
+    TIMES[_tn] = {**TIMES.get(_tv.get("like", "day"), TIMES["day"]), **{k: (tuple(v) if k == "rot" else v) for k, v in _tv.items() if k != "like"}}
 
 # ------------------------------------------------------------------ world
 SKY = {}
@@ -1185,7 +1193,8 @@ class Char:
                 box("sleeve", (U * 0.995, U * 1.015, 0.8 * U), (0, 0, -0.4 * U), topmat((side * 1.5 * U, 0, 0.6 * U)), 0.02, arm)
             self.arms.append(arm)
         for ex in lk.get("extras", []):
-            self.extra(ex, skin)
+            if ex not in EXT_EXTRAS:
+                self.extra(ex, skin)
         self.neck = empty("neck", (0, 0, 4 * U), 0, self.root)
         faces = list(dict.fromkeys([spec.get("face", "flat")] + [k["face"] for k in spec.get("faces", [])]))
         fr = "_fr" if lk.get("freckles") else ""
@@ -1199,6 +1208,9 @@ class Char:
         build_hair(self.head, lk.get("hair", "messy"), lk.get("hairColor", "#3a2416"))
         if lk.get("hat"):
             build_hat(self.head, lk["hat"], lk.get("hatColor"))
+        for ex in lk.get("extras", []):                         # blender/extras/<name>.py: build(char, look), after the head exists
+            if ex in EXT_EXTRAS:
+                EXT_EXTRAS[ex](self, lk)
         self.props(spec.get("hold"))
         if spec.get("show"):
             show_keys(self.root, spec["show"])
@@ -1489,7 +1501,7 @@ def _load_ext(folder):
     return mods
 
 
-EXT_SETS, EXT_PROPS = _load_ext("sets"), _load_ext("props")
+EXT_SETS, EXT_PROPS, EXT_EXTRAS = _load_ext("sets"), _load_ext("props"), _load_ext("extras")
 for st in SCENE.get("sets", []):
     if st["type"] in EXT_SETS:
         EXT_SETS[st["type"]](st)
