@@ -1,0 +1,5 @@
+# desktop monitor, screen faces -Y, 1.0 x 0.6 m panel, foot on z 0
+panel = box(1.04, 0.05, 0.64, at=(0, 0, 0.6)) | bevel(vertical, 0.02) | mat("plastic_dark", color=(0.07,0.07,0.08), roughness=0.35)
+screen = box(0.96, 0.01, 0.56, at=(0, -0.027, 0.6)) | mat("screen", color=(0.02,0.03,0.05), roughness=0.1)
+neck = box(0.08, 0.05, 0.3, at=(0, 0.06, 0.2)) | mat("chrome", color=(0.75,0.75,0.78), metallic=1.0, roughness=0.25)
+foot = box(0.36, 0.24, 0.025, at=(0, 0.04, 0.0125)) | bevel(vertical, 0.05) | mat("chrome", color=(0.75,0.75,0.78), metallic=1.0, roughness=0.25)

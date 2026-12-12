@@ -1,0 +1,12 @@
+# server rack cabinet, front = -Y, 0.8 x 1.0 x 2.2 m
+frame = box(0.8, 1.0, 2.2, at=(0, 0, 1.1)) | bevel(vertical, 0.02) | cut(box(0.68, 0.2, 2.0), at=(0, -0.5, 1.1)) | mat("rack", color=(0.12,0.13,0.15), metallic=0.6, roughness=0.4)
+_u = box(0.64, 0.05, 0.16, at=(0, -0.42, 0.22))
+units = _u | array(10, (0, 0, 0.19)) | mat("unit", color=(0.55,0.57,0.6), metallic=0.7, roughness=0.35)
+_v = box(0.36, 0.02, 0.012, at=(0.02, -0.455, 0.2))
+vents = _v | array(10, (0, 0, 0.19)) | add(box(0.36, 0.02, 0.012), at=(0.02, -0.455, 0.24)) | mat("vent", color=(0.05,0.05,0.06), roughness=0.6)
+_g = box(0.03, 0.02, 0.03, at=(-0.26, -0.455, 0.22))
+ledg = _g | array(10, (0, 0, 0.19)) | mat("led_g", color=(0.2,1.0,0.35), emissive=(0.2,1.0,0.35))
+_b = box(0.03, 0.02, 0.03, at=(-0.21, -0.455, 0.22))
+ledb = _b | array(10, (0, 0, 0.19)) | mat("led_b", color=(0.2,0.6,1.0), emissive=(0.2,0.6,1.0))
+handles = box(0.03, 0.06, 0.3, at=(0.3, -0.52, 1.1)) | mat("chrome", color=(0.8,0.8,0.82), metallic=1.0, roughness=0.2)
+feet = box(0.7, 0.9, 0.05, at=(0, 0, 0.025)) | mat("rack", color=(0.12,0.13,0.15), metallic=0.6, roughness=0.4)

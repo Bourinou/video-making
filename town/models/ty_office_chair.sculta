@@ -1,0 +1,9 @@
+# swivel office chair, faces -Y, seat top z 0.55
+seat = box(0.62, 0.6, 0.12, at=(0, 0, 0.5)) | bevel(top_rim, 0.04, segs=2) | mat("leather", color=(0.1,0.09,0.09), roughness=0.4)
+back = box(0.6, 0.12, 0.85, at=(0, 0.3, 1.0)) | bevel(vertical, 0.05, segs=2) | mat("leather", color=(0.1,0.09,0.09), roughness=0.4)
+arms = box(0.06, 0.4, 0.06, at=(-0.33, 0.02, 0.72)) | add(box(0.06, 0.4, 0.06), at=(0.33, 0.02, 0.72)) | add(box(0.05, 0.05, 0.22), at=(-0.33, 0.1, 0.6)) | add(box(0.05, 0.05, 0.22), at=(0.33, 0.1, 0.6)) | mat("chrome", color=(0.75,0.75,0.78), metallic=1.0, roughness=0.25)
+post = cyl(0.04, 0.36, at=(0, 0, 0.26)) | mat("chrome", color=(0.75,0.75,0.78), metallic=1.0, roughness=0.25)
+_leg = box(0.3, 0.06, 0.04, at=(0.15, 0, 0.08))
+base = _leg | radial(5, r=0) | mat("chrome", color=(0.75,0.75,0.78), metallic=1.0, roughness=0.25)
+_w = sphere(0.04, at=(0.3, 0, 0.04))
+wheels = _w | radial(5, r=0) | mat("plastic_dark", color=(0.07,0.07,0.08), roughness=0.35)

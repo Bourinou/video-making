@@ -1,0 +1,6 @@
+# metal street trash can with lid, 1.0 m tall
+can = revolve([(0.0,0.0),(0.3,0.0),(0.34,0.9),(0.0,0.9)], segs=36) | mat("galv", color=(0.62,0.64,0.66), metallic=0.8, roughness=0.45)
+_r = box(0.04, 0.72, 0.03, at=(0, 0, 0.3))
+ribs = torus(0.325, 0.015, at=(0, 0, 0.3)) | add(torus(0.335, 0.015), at=(0, 0, 0.62)) | mat("galv", color=(0.62,0.64,0.66), metallic=0.8, roughness=0.45)
+lid = revolve([(0.0,0.9),(0.37,0.9),(0.37,0.93),(0.25,0.98),(0.0,1.0)], segs=36) | mat("galv", color=(0.62,0.64,0.66), metallic=0.8, roughness=0.45)
+knob = box(0.16, 0.05, 0.05, at=(0, 0, 1.02)) | mat("galv", color=(0.62,0.64,0.66), metallic=0.8, roughness=0.45)
