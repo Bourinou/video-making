@@ -1495,7 +1495,11 @@ def _load_ext(folder):
         if f.name.startswith("_"):
             continue
         spec = importlib.util.spec_from_file_location(f"ext_{folder}_{f.stem}", f)
-        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        m = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(m)
+        except Exception as ex:                               # one broken extension file must not stop every build
+            print(f"WARN: skipped blender/{folder}/{f.name}: {ex!r}"); warnings.append(f"skipped blender/{folder}/{f.name}: {ex!r}"); continue
         if hasattr(m, "build"):
             mods[f.stem] = m.build
     return mods
