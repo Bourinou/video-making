@@ -569,6 +569,21 @@ def car(x, y, color, rot=0):
     return r
 
 
+def pants_shape(name, loc, color, parent=None, rot=(0, 0, 0), s=1.0, pattern="plain", folded=False):
+    """A loose pair of pants (waist + two legs, 0.65 x 0.9 m at s=1) or, folded=True, a folded slab for shelves and stacks."""
+    r = empty(name, loc, 0, parent); r.rotation_euler = tuple(math.radians(a) for a in rot); r.scale = (s, s, s)
+    pm = tex_mat(pattern, color, 3.0, 0.0, 0.5, fabric="flat" if pattern == "denim" else None)
+    if folded:
+        box("fold", (0.5, 0.38, 0.09), (0, 0, 0.045), pm, 0.025, r)
+        box("foldline", (0.012, 0.385, 0.06), (0.06, 0, 0.045), mat("#000000", 0.9, 0.0, 0.25), 0.0, r)
+        return r
+    box("waist", (0.62, 0.2, 0.14), (0, 0, 0), pm, 0.02, r)
+    box("band", (0.635, 0.215, 0.05), (0, 0, 0.035), mat("#2b2b2b", 0.6), 0.01, r)
+    for sx in (-1, 1):
+        box("pleg", (0.28, 0.19, 0.76), (sx * 0.16, 0, -0.44), pm, 0.02, r)
+    return r
+
+
 def mailbox(x, y):
     box("mbpost", (0.1, 0.1, 1.0), (x, y, 0.5), "#5b3a1e", 0.01)
     box("mb", (0.3, 0.5, 0.3), (x, y, 1.1), "#2a5bd7", 0.06)
@@ -1135,9 +1150,25 @@ class Char:
         shoes = lk.get("shoes", "#f1f1f1")
         skm = mat(skin, 0.45)
         self.torso = box("torso", (2 * U, U, 2 * U), (0, 0, 3 * U), topm, 0.02, self.root)
-        self.legs = []
+        self.legs = []; self.pants = []
+        boxers = bot.get("boxers")                              # boxer shorts on bare legs, pants as removable shells over them
+        if boxers:
+            layers = bot.get("layers") or ([] if bot.get("bare") else [{"pattern": bot.get("pattern", "denim" if not bot.get("color") else "plain"),
+                                                                       "color": bot.get("color", "#3f5f9f")}])
+            layers = [l if isinstance(l, dict) else {"pattern": "plain", "color": l} for l in layers]
         for k, side in enumerate((-1, 1)):
-            lg = box(f"leg{k}", (U * 0.98, U, 2 * U), (side * U / 2, 0, 2 * U), botm if bot.get("skin") else botmat((side * U / 2, 0, -U)), 0.02, self.root, origin_top=True)
+            if boxers:
+                lg = box(f"leg{k}", (U * 0.98, U, 2 * U), (side * U / 2, 0, 2 * U), skm, 0.02, self.root, origin_top=True)
+                box("boxer", (U * 1.01, U * 1.03, 0.78 * U), (0, 0, -0.39 * U),
+                    tex_mat(bot.get("boxersPattern", "dots"), boxers, 3.0, 0.0, 0.5, offset=(side * U / 2, 0, 0)), 0.02, lg)
+                for j, ly in enumerate(layers):                 # outer layers are shorter and a bit wider: grandma's three pairs
+                    ln = (1.72 - 0.5 * j) * U; g = 1.045 + 0.035 * j
+                    sh = box("pants", (U * g, U * (g + 0.02), ln), (0, 0, -ln / 2 - 0.004 * j),
+                             tex_mat(ly.get("pattern", "plain"), ly["color"], 3.0, 0.0, 0.45,
+                                     fabric="flat" if ly.get("pattern") == "denim" else None, offset=(side * U / 2, 0, -U)), 0.02, lg)
+                    self.pants.append((sh, ln, j))
+            else:
+                lg = box(f"leg{k}", (U * 0.98, U, 2 * U), (side * U / 2, 0, 2 * U), botm if bot.get("skin") else botmat((side * U / 2, 0, -U)), 0.02, self.root, origin_top=True)
             box("shoe", (U * 1.0, U * 1.02, 0.3 * U), (0, 0, -1.86 * U), mat(shoes, 0.45), 0.02, lg)
             self.legs.append(lg)
         if lk.get("dress"):
@@ -1235,6 +1266,18 @@ class Char:
             for z in (0.0, 0.116):                           # brown crust on the two short sides
                 box("crust", (0.35, 0.016, 0.052), (0.002, -0.172, z + 0.03), "#b9814a", 0.0, sw)
                 box("crust", (0.016, 0.35, 0.052), (-0.172, 0.002, z + 0.03), "#b9814a", 0.0, sw)
+        elif hold == "tp":                                    # one toilet paper roll lying on the hand
+            prim("cyl", "tproll", (0, -U / 2 - 0.13, end + 0.08), mat("#fbfbf7", 0.8), arm, radius=0.12, depth=0.22, vertices=24)
+            prim("cyl", "tpcore", (0, -U / 2 - 0.13, end + 0.08), "#8a6a48", arm, radius=0.045, depth=0.226, vertices=16)
+        elif hold == "tppack":                                # a big 3 x 3 pack of rolls in plastic, carried in front
+            pk = empty("tppack", (0, -U / 2 - 0.3, end + 0.05), 0, arm)
+            for ix in range(3):
+                for iy in range(3):
+                    for iz in range(2):
+                        c = (-0.17 + ix * 0.17, -0.17 + iy * 0.17, -0.17 + iz * 0.17)
+                        prim("cyl", "tproll", c, mat("#fbfbf7", 0.8), pk, radius=0.082, depth=0.165, vertices=20)
+            box("wrap", (0.54, 0.54, 0.35), (0, 0, -0.085), mat("#cfe8ff", 0.1, 0.0, 0.25), 0.03, pk)
+            box("tplabel", (0.3, 0.01, 0.13), (0, -0.276, -0.085), mat("#3a86ff", 0.4), 0.0, pk)
         elif hold == "phone":                                 # lies on the hand, never inside it
             box("phone", (0.2, 0.04, 0.36), (0, -U / 2 - 0.03, end + 0.14), "#23262e", 0.012, arm)
             box("phonescreen", (0.16, 0.012, 0.3), (0, -U / 2 - 0.052, end + 0.14), mat("#7fd4ff", 0.3, 1.5), 0.0, arm)
@@ -1256,6 +1299,12 @@ class Char:
         box("collar", (0.47, 0.47, 0.06), (0, -0.48, 0.66), "#e63946", 0.02, self.root)
         self.tail = empty("tailpivot", (0, 0.45, 0.68), 0, self.root)
         box("tail", (0.08, 0.08, 0.32), (0, 0.06, 0.14), dm, 0.03, self.tail, rot=(-30, 0, 0))
+        self.dogpants = None
+        if sp.get("look", {}).get("pants"):                    # little shorts over the back half; pantsDrop squashes them to the feet
+            self.dogpants = g = empty("dogpants", (0, 0, 0), 0, self.root); pm = tex_mat("plain", sp["look"]["pants"], 3, 0.0, 0.45)
+            box("dpants", (0.49, 0.5, 0.46), (0, 0.22, 0.55), pm, 0.04, g)
+            for lx in (-0.14, 0.14):
+                box("dpleg", (0.165, 0.165, 0.22), (lx, 0.3, 0.22), pm, 0.02, g)
         self.legs = self.arms = []; self.vis = {}; self.neck = self.head; self.z = sp.get("z", 0.0); self.torso = None
         if sp.get("show"):
             show_keys(self.root, sp["show"])
@@ -1284,6 +1333,29 @@ class Char:
             set_interp(self.root, "LINEAR", "location")
         elif self.legs:
             self.key_pose(1)
+        if sp.get("sit") and self.legs:                      # classic blocky sit: straight legs forward (seat at z + 0.6 m)
+            for lg in self.legs:
+                lg.rotation_euler.x = math.radians(-90); lg.keyframe_insert("rotation_euler", index=0, frame=1)
+        for sh in sp.get("shake", []):                       # effort: the whole body trembles, head bobs
+            f0, f1 = frame(sh["from"]), frame(sh["to"]); x0 = self.root.location.x; a = sh.get("amp", 0.035)
+            self.root.keyframe_insert("location", index=0, frame=max(1, f0 - 1))
+            for k, f in enumerate(range(f0, f1, 2)):
+                self.root.location.x = x0 + (a if k % 2 else -a); self.root.keyframe_insert("location", index=0, frame=f)
+                if self.neck is not self.head:
+                    self.neck.rotation_euler.x = math.radians(10 if k % 4 < 2 else -4); self.neck.keyframe_insert("rotation_euler", index=0, frame=f)
+            self.root.location.x = x0; self.root.keyframe_insert("location", index=0, frame=f1)
+            if self.neck is not self.head:
+                self.neck.rotation_euler.x = 0; self.neck.keyframe_insert("rotation_euler", index=0, frame=f1)
+        if sp.get("pantsDrop"):                              # every pair slides down to the ankles at once
+            f = frame(sp["pantsDrop"]["at"]); d = 6
+            if self.spec.get("kind") == "dog" and self.dogpants:
+                g = self.dogpants; g.keyframe_insert("scale", frame=f)
+                g.scale = (1.12, 1.05, 0.22); g.keyframe_insert("scale", frame=f + d)
+            for sh, ln, j in getattr(self, "pants", []):
+                sh.keyframe_insert("location", index=2, frame=f); sh.keyframe_insert("scale", frame=f)
+                bz = 0.22 + 0.04 * j
+                sh.location.z = -1.72 * U + ln * bz / 2 + 0.012 * j; sh.scale = (1.14 + 0.03 * j, 1.12 + 0.03 * j, bz)
+                sh.keyframe_insert("location", index=2, frame=f + d); sh.keyframe_insert("scale", frame=f + d)
         for r in sp.get("armRaise", []):
             arm = self.arms[r.get("arm", 1)]; f = frame(r["at"])
             arm.rotation_euler.x = math.radians(r.get("fromAngle", 0)); arm.keyframe_insert("rotation_euler", index=0, frame=max(1, f - int(0.2 * FPS)))

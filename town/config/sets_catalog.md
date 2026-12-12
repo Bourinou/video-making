@@ -51,3 +51,13 @@ Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. S
 | clawd (prop) | at [x,y(,z)], rot, scale, show, to + start + end (slide), hops [{from,to}], eyes open/happy/dizzy, eyesAt, fall {at}, rise {at}, hold "toothbrush" | me: orange block body, 2 arm stubs, 4 legs, black eyes; 1.2 m wide and 1 m tall at scale 1 |
 | sound "mower" | | two runaway lawn-mower engines, 1.25 s |
 | script.json extras | watermark, description, tags, voice {..} | per-video watermark text, description line and hashtags, voice overrides |
+| livingroom (set) | at, wall, sofa | room 10 x 8 m with a 3.7 m couch facing -Y: seat top z 0.55; sit at (ox+-0.9, oy+1.6) with `"sit": true`, z -0.05; clawd on the couch at (ox, oy+1.55, 0.55). Side table (ox+2.75, oy+1.6) top z 0.62. Floor top z 0.1 (floor sitting z -0.5). Use time "indoor". |
+| pantsfactory (set) | at | the AI's pants workshop, "PANTS FACTORY" sign on the back wall; sewing table (ox, oy+0.7) top z 0.55 with the machine on its left half (needle ox-0.85); clawd at (ox-1.85, oy+0.75); finished pants pile (ox+2.6, oy+0.2); shelves of folded pants, rack of hanging pants. Use time "indoor". |
+| tpstack (prop) | at [x,y,z], cols, rows, base, steps, per | toilet paper pile: a new layer pops in at every step (e.g. every HUSS) |
+| oilbottle (prop) | at [x,y,z], scale, level, steps | clear "BABY OIL" bottle, the pink oil drops a notch at every step |
+| smoke (prop) | at [x,y,z], size, show | grey puffs rising in a loop while shown (overheating) |
+| pants (prop) | at, color, pattern, rot, scale, folded, to + start + end, spin | a loose pair of pants (or folded slab), can fly somewhere |
+| character bottom "boxers" | look.bottom: boxers (colour), boxersPattern, bare (no pants), layers [colours] (pants worn on top of each other, outer ones shorter) | boxers on bare legs with pants as shells; `"pantsDrop": {"at"}` drops every pair to the ankles. Dog: look.pants + pantsDrop |
+| character "sit", "shake" | sit: true (legs straight forward), shake [{from, to}] | sitting on a couch or the floor; trembling with effort (HUSS) |
+| hold: tp, tppack | | one toilet paper roll in the hand; a big wrapped pack of rolls carried in front |
+| clawd extras | pants (colour), pantsDrop {at}, hold "pantsstack" / "tp", shake, sew | Clawd in pants that can fall, carrying folded pants or a roll, trembling, sewing |

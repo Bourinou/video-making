@@ -2,10 +2,12 @@
 spec: at [x, y] or [x, y, z], rot, scale (1 = 1.2 m wide, 1 m tall), show,
       to [x, y] + start + end (slide there, like the mower), hops [{from, to}] (bouncing while it works),
       eyes "open" | "happy" | "dizzy", eyesAt [{at, eyes}], fall {at} / rise {at} (slumps to one side, crashed / gets back up),
-      hold "toothbrush" (optional)."""
+      hold "toothbrush" | "pantsstack" (folded pants on his head) | "tp" (a roll in his arm),
+      pants (colour: he wears pants) + pantsDrop {at} (they fall to his feet), shake [{from, to}] (trembling with effort),
+      sew [{from, to}] (arm stubs hammer up and down)."""
 import math
 
-from __main__ import FPS, box, empty, frame, mat, set_interp, show_keys
+from __main__ import FPS, box, empty, frame, mat, pants_shape, prim, set_interp, show_keys, tex_mat
 
 U = 0.1
 ORANGE = "#d77757"
@@ -17,8 +19,7 @@ def build(spec):
     body = empty("clawdbody", (0, 0, 0), 0, root)                       # hops and falls happen here, the root only slides
     om = mat(ORANGE, 0.75); bk = mat("#0d0d0f", 0.4); wh = mat("#ffffff", 0.4)
     box("body", (12 * U, 8 * U, 8 * U), (0, 0, 6 * U), om, 0.03, body)
-    for sx in (-1, 1):
-        box("arm", (2.2 * U, 2 * U, 2 * U), (sx * 7.1 * U, 0, 5 * U), om, 0.02, body)
+    arms = [box("arm", (2.2 * U, 2 * U, 2 * U), (sx * 7.1 * U, 0, 5 * U), om, 0.02, body) for sx in (-1, 1)]
     for lx in (-4.5, -2.5, 2.5, 4.5):
         box("leg", (1.1 * U, 1.6 * U, 2.2 * U), (lx * U, 0, 1.1 * U), om, 0.012, body)
     sets = {}
@@ -38,6 +39,34 @@ def build(spec):
     if spec.get("hold") == "toothbrush":
         box("brushhandle", (0.5 * U, 0.5 * U, 5 * U), (8.4 * U, -1.5 * U, 6.5 * U), mat("#3a86ff", 0.3), 0.02, body, rot=(20, 0, 0))
         box("brushhead", (0.6 * U, 1.2 * U, 1.3 * U), (8.4 * U, -2.9 * U, 8.6 * U), wh, 0.02, body, rot=(20, 0, 0))
+    if spec.get("hold") == "pantsstack":                                  # delivery: a pile of folded pants on his head
+        for k, c in enumerate(["#4a6fa5", "#ffffff", "#2f6b3a", "#c1121f", "#ffbe0b"]):
+            pants_shape("stackpants", ((k % 2 - 0.5) * 0.04, 0, 10 * U + 0.005 + k * 0.092), c, body, (0, 0, (k * 17) % 24 - 12), 1.25, folded=True)
+    if spec.get("hold") == "tp":
+        prim("cyl", "tproll", (7.1 * U, -2.6 * U, 5 * U), mat("#fbfbf7", 0.8), body, radius=0.12, depth=0.24, vertices=24)
+        prim("cyl", "tpcore", (7.1 * U, -2.6 * U, 5 * U), "#8a6a48", body, radius=0.042, depth=0.244, vertices=12)
+    if spec.get("pants"):                                                # his own little pants: shorts + four leg tubes
+        pg = empty("cpantsgroup", (0, 0, 0), 0, body); pm = tex_mat("plain", spec["pants"], 3.0, 0.0, 0.45)
+        box("cpants", (12.3 * U, 8.3 * U, 2.6 * U), (0, 0, 3.28 * U), pm, 0.03, pg)
+        box("cband", (12.36 * U, 8.36 * U, 0.4 * U), (0, 0, 4.45 * U), mat("#2b2b2b", 0.6), 0.01, pg)
+        for lx in (-4.5, -2.5, 2.5, 4.5):
+            box("cpleg", (1.45 * U, 1.95 * U, 1.6 * U), (lx * U, 0, 1.25 * U), pm, 0.012, pg)
+        if spec.get("pantsDrop"):
+            f = frame(spec["pantsDrop"]["at"]); pg.keyframe_insert("scale", frame=f)
+            pg.scale = (1.08, 1.08, 0.16); pg.keyframe_insert("scale", frame=f + 6)
+    for sw in spec.get("sew", []):
+        f0, f1 = frame(sw["from"]), frame(sw["to"])
+        for k, f in enumerate(range(f0, f1, 3)):
+            for j, a in enumerate(arms):
+                a.location.z = (5 + (1.2 if (k + j) % 2 else -0.6)) * U; a.keyframe_insert("location", index=2, frame=f)
+        for a in arms:
+            a.location.z = 5 * U; a.keyframe_insert("location", index=2, frame=f1)
+    for sh in spec.get("shake", []):
+        f0, f1 = frame(sh["from"]), frame(sh["to"]); amp = sh.get("amp", 0.04)
+        body.keyframe_insert("location", index=0, frame=max(1, f0 - 1))
+        for k, f in enumerate(range(f0, f1, 2)):
+            body.location.x = amp if k % 2 else -amp; body.keyframe_insert("location", index=0, frame=f)
+        body.location.x = 0; body.keyframe_insert("location", index=0, frame=f1)
     changes = [(1, spec.get("eyes", "open"))] + [(frame(e["at"]), e["eyes"]) for e in spec.get("eyesAt", [])]
     for f, which in changes:
         for name, g in sets.items():

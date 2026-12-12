@@ -16,6 +16,7 @@ import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abs
 import common  # noqa: E402,F401  (restarts inside the kit's .venv)
 import argparse
 import io
+import os
 import re
 import subprocess
 import sys
