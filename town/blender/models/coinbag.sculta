@@ -1,0 +1,5 @@
+# a fat sack of coins with a $ tag, 0.5 m tall
+sack = revolve([(0,0),(0.2,0),(0.26,0.12),(0.24,0.28),(0.1,0.38),(0.06,0.4),(0,0.4)], segs=32) | mat("burlap", color=(0.72,0.55,0.32), roughness=0.95)
+tie = torus(0.065, 0.02, at=(0,0,0.39)) | mat("rope", color=(0.45,0.3,0.15), roughness=0.9)
+top = cone(0.06, 0.13, 0.12, at=(0,0,0.46)) | mat("burlap", color=(0.72,0.55,0.32), roughness=0.95)
+coins = cyl(0.06, 0.012, at=(0.24,-0.12,0.006)) | add(cyl(0.06, 0.012, at=(0.3,0.02,0.006))) | add(cyl(0.06, 0.012, at=(0.27,-0.05,0.02), rot=(15,0,0))) | mat("gold", color=(1,0.75,0.2), metallic=1, roughness=0.25)

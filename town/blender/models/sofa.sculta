@@ -1,0 +1,8 @@
+# plump lava-town couch, 2.3 m wide, seat top 0.55, front -Y (one sitter in the middle, or a stander on the seat)
+base = box(2.3, 1.0, 0.3, at=(0,0.05,0.27)) | bevel(all, 0.06, segs=3) | mat("fabric", color=(0.2,0.42,0.38), roughness=0.85)
+cushions = box(0.6, 0.78, 0.15, at=(-0.62,-0.02,0.48)) | bevel(all, 0.06, segs=3) | array(3, (0.62,0,0)) | mat("cushion", color=(0.24,0.5,0.45), roughness=0.85)
+back = box(2.3, 0.26, 0.62, at=(0,0.42,0.72)) | bevel(all, 0.09, segs=3) | mat("fabric", color=(0.2,0.42,0.38), roughness=0.85)
+arms = box(0.22, 1.0, 0.5, at=(-1.04,0.05,0.55)) | bevel(all, 0.08, segs=3) | mirror(x) | mat("fabric", color=(0.2,0.42,0.38), roughness=0.85)
+buttons = sphere(0.025, at=(-0.62,0.285,0.8)) | array(3, (0.62,0,0)) | mat("button", color=(0.12,0.25,0.22), roughness=0.5)
+legs = cone(0.04, 0.025, 0.14, at=(-1.0,-0.35,0.05)) | mirror(x) | add(cone(0.04, 0.025, 0.14, at=(-1.0,0.45,0.05)) | mirror(x)) | mat("wood", color=(0.45,0.27,0.13), roughness=0.55)
+pillow = box(0.42, 0.14, 0.38, at=(0.82,0.25,0.72), rot=(-12,0,-14)) | bevel(all, 0.06, segs=3) | mat("pillow", color=(0.95,0.75,0.25), roughness=0.85)

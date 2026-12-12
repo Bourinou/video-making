@@ -1,0 +1,4 @@
+# the turning part of the LAVA knob (pointer up at rest): centre at origin, faces -Y
+cap = cyl(0.42, 0.3, axis=y, at=(0,-0.15,0)) | bevel(all, 0.04) | mat("knob", color=(0.12,0.11,0.11), roughness=0.35)
+grip = box(0.2, 0.36, 0.95, at=(0,-0.2,0)) | bevel(all, 0.05) | mat("knob", color=(0.12,0.11,0.11), roughness=0.35)
+pointer = box(0.08, 0.04, 0.32, at=(0,-0.39,0.28)) | mat("pointer", color=(1,0.35,0.05), emissive=(1,0.3,0.05))

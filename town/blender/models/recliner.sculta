@@ -1,0 +1,9 @@
+# granny's wingback armchair, 2.14 m wide (room for blocky arms), seat top 0.6, front -Y
+base = box(2.14, 1.15, 0.36, at=(0,0.05,0.3)) | bevel(all, 0.07, segs=3) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+seat = box(1.6, 0.95, 0.14, at=(0,-0.02,0.53)) | bevel(all, 0.06, segs=3) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+back = box(1.94, 0.3, 1.1, at=(0,0.5,1.0)) | bevel(all, 0.1, segs=3) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+wings = box(0.22, 0.45, 0.6, at=(-0.93,0.3,1.25)) | bevel(all, 0.08, segs=3) | mirror(x) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+arms = box(0.2, 1.1, 0.55, at=(-0.97,0.05,0.6)) | bevel(all, 0.08, segs=3) | mirror(x) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+armcap = cyl(0.13, 1.1, axis=y, at=(-0.97,0.05,0.88)) | mirror(x) | mat("velvet", color=(0.55,0.16,0.22), roughness=0.8)
+doily = box(0.7, 0.04, 0.4, at=(0,0.34,1.42)) | bevel(all, 0.015) | mat("lace", color=(0.97,0.96,0.92), roughness=0.9)
+legs = cyl(0.05, 0.14, at=(-0.85,-0.4,0.07)) | mirror(x) | add(cyl(0.05, 0.14, at=(-0.85,0.5,0.07)) | mirror(x)) | mat("wood", color=(0.35,0.2,0.1), roughness=0.5)

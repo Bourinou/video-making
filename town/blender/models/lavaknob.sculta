@@ -1,0 +1,7 @@
+# the giant LAVA knob on its wall plate: plate 2.4 x 2.4 in XZ, knob centre (0,-0.2,1.6), dial ring with ticks, front -Y
+plate = box(2.4, 0.12, 2.4, at=(0,0.05,1.6)) | bevel(all, 0.05) | mat("brass", color=(0.72,0.5,0.22), metallic=0.9, roughness=0.35)
+bolts = cyl(0.05, 0.05, axis=y, at=(-1.05,-0.03,0.5)) | mirror(x) | add(cyl(0.05, 0.05, axis=y, at=(-1.05,-0.03,2.7)) | mirror(x)) | mat("iron", color=(0.15,0.15,0.16), metallic=0.7, roughness=0.4)
+face = cyl(0.95, 0.04, axis=y, at=(0,-0.03,1.6)) | mat("dialface", color=(0.95,0.92,0.82), roughness=0.6)
+def tk(i) = box(0.05, 0.03, 0.2, at=(0.82*cos((210-i*24)*pi/180), -0.06, 1.6+0.82*sin((210-i*24)*pi/180)), rot=(0,i*24-120,0))
+ticks = tk(0) | add(tk(1)) | add(tk(2)) | add(tk(3)) | add(tk(4)) | add(tk(5)) | add(tk(6)) | add(tk(7)) | add(tk(8)) | add(tk(9)) | add(tk(10)) | mat("ink", color=(0.08,0.06,0.05), roughness=0.5)
+hot = box(0.12, 0.03, 0.26, at=(0.82*cos(-30*pi/180), -0.065, 1.6+0.82*sin(-30*pi/180)), rot=(0,120,0)) | mat("hot", color=(1,0.25,0.05), emissive=(1,0.25,0.05))
