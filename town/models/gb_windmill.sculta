@@ -1,0 +1,9 @@
+# small windmill, front = -Y, tower 3 m wide, ~8 m tall with blades
+tower = revolve([(0.0,0.0),(1.6,0.0),(1.25,5.2),(0.0,5.2)], segs=8) | mat("plaster", color=(0.96,0.93,0.86), roughness=0.85)
+cap = cone(1.5, 0.15, 1.6, segs=8, at=(0, 0, 5.2)) | mat("roof", color=(0.32,0.36,0.5), roughness=0.7)
+door = box(0.9, 0.3, 1.7, at=(0, -1.5, 0.85)) | mat("door", color=(0.45,0.26,0.14), roughness=0.6)
+win = box(0.6, 0.3, 0.6, at=(0, -1.33, 3.2)) | mat("glass", color=(0.55,0.75,0.9), roughness=0.1)
+hub = cyl(0.35, 0.5, axis=y, at=(0, -1.55, 5.2)) | mat("dark_wood", color=(0.3,0.18,0.1), roughness=0.7)
+_bl = box(0.7, 0.08, 3.4, at=(0, -1.82, 7.0))
+blades = _bl | add(box(0.7, 0.08, 3.4), at=(0, -1.82, 3.4)) | add(box(3.4, 0.08, 0.7), at=(1.8, -1.82, 5.2)) | add(box(3.4, 0.08, 0.7), at=(-1.8, -1.82, 5.2)) | mat("sail", color=(0.95,0.92,0.84), roughness=0.8)
+spars = box(0.16, 0.12, 7.4, at=(0, -1.76, 5.2)) | add(box(7.4, 0.12, 0.16), at=(0, -1.76, 5.2)) | mat("dark_wood", color=(0.3,0.18,0.1), roughness=0.7)

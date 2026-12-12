@@ -1,0 +1,6 @@
+# white picket fence section, 2 m long along X, 0.9 m tall
+_p = box(0.1, 0.05, 0.85, at=(-0.9, 0, 0.425))
+pickets = _p | array(10, (0.2, 0, 0)) | mat("trim", color=(1,1,1), roughness=0.5)
+_t = cone(0.07, 0.0, 0.1, segs=4, at=(-0.9, 0, 0.9))
+tips = _t | array(10, (0.2, 0, 0)) | mat("trim", color=(1,1,1), roughness=0.5)
+rails = box(2.0, 0.04, 0.08, at=(0, 0.04, 0.25)) | add(box(2.0, 0.04, 0.08), at=(0, 0.04, 0.65)) | mat("trim", color=(1,1,1), roughness=0.5)

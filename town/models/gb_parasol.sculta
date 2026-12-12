@@ -1,0 +1,5 @@
+# striped beach parasol, 2.6 m tall, 2.4 m wide
+pole = cyl(0.04, 2.6, at=(0, 0, 1.3)) | mat("trim", color=(1,1,1), roughness=0.5)
+_c = cone(1.2, 0.05, 0.6, segs=8, at=(0, 0, 2.45))
+canopy = _c | add(cone(0.6, 0.05, 0.31, segs=8), at=(0, 0, 2.76)) | mat("awn_a", color=(0.84,0.16,0.22), roughness=0.7)
+top = sphere(0.08, at=(0, 0, 3.08)) | mat("trim", color=(1,1,1), roughness=0.5)

@@ -1,0 +1,5 @@
+# street lamp, 3.2 m
+base = cyl(0.18, 0.3, at=(0, 0, 0.15)) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+pole = cyl(0.06, 2.8, at=(0, 0, 1.6)) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+head = cone(0.28, 0.12, 0.35, segs=6, at=(0, 0, 3.0)) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+bulb = sphere(0.16, at=(0, 0, 2.95)) | mat("lampglow", color=(1.0,0.86,0.55), emissive=(1.0,0.8,0.45))

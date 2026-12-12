@@ -1,0 +1,9 @@
+# striped beach hut, front = -Y, 2.2 x 2.0 m, 3 m tall
+hut = box(2.2, 2.0, 2.4, at=(0, 0, 1.2)) | mat("hut", color=(0.35,0.7,0.85), roughness=0.7)
+_s = box(0.25, 2.04, 2.4, at=(-0.825, 0, 1.2))
+stripes = _s | array(4, (0.55, 0, 0)) | mat("awn_b", color=(0.96,0.94,0.9), roughness=0.7)
+roof = box(1.5, 2.4, 0.16, at=(-0.62, 0, 2.7), rot=(0, -27, 0)) | mirror(x) | mat("roof", color=(0.85,0.3,0.25), roughness=0.7)
+_g = cyl(0.4, 1.96, axis=y, segs=3) | rotate(0, -90, 0) | scale(3.18, 1, 1) | move(0, 0, 2.6)
+gable = _g | mat("hut", color=(0.35,0.7,0.85), roughness=0.7)
+door = box(0.9, 0.08, 1.7, at=(0, -1.02, 0.95)) | mat("door", color=(0.98,0.85,0.3), roughness=0.5)
+deck = box(2.6, 0.8, 0.15, at=(0, -1.35, 0.075)) | mat("bench_wood", color=(0.6,0.38,0.2), roughness=0.7)
