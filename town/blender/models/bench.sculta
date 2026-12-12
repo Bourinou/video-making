@@ -1,0 +1,6 @@
+seat = box(1.8, 0.09, 0.05, at=(0,-0.22,0.47)) | bevel(all, 0.012) | array(4, (0,0.13,0)) | mat("wood", color=(0.62,0.38,0.2), roughness=0.7)
+back = box(1.8, 0.04, 0.1, at=(0,0.26,0.66)) | bevel(all, 0.012) | array(3, (0,0.02,0.15)) | mat("wood", color=(0.62,0.38,0.2), roughness=0.7)
+legf = box(0.07, 0.07, 0.45, at=(-0.75,-0.25,0.225)) | mirror(x) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+legb = box(0.07, 0.07, 0.95, at=(-0.75,0.27,0.475)) | mirror(x) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+arm = box(0.07, 0.6, 0.06, at=(-0.82,0.0,0.68)) | mirror(x) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)
+rail = box(0.06, 0.56, 0.05, at=(-0.75,0.0,0.43)) | mirror(x) | mat("iron", color=(0.1,0.11,0.12), metallic=0.6, roughness=0.45)

@@ -1,0 +1,4 @@
+# coffee mug, 0.12 m tall
+cup = pipe(0.05, 0.043, 0.12, at=(0, 0, 0.06)) | add(cyl(0.05, 0.01), at=(0, 0, 0.005)) | mat("ceramic", color=(0.95,0.95,0.95), roughness=0.25)
+handle = torus(0.03, 0.009, at=(0.06, 0, 0.065), rot=(90, 0, 0)) | mat("ceramic", color=(0.95,0.95,0.95), roughness=0.25)
+coffee = cyl(0.044, 0.005, at=(0, 0, 0.105)) | mat("coffee", color=(0.25,0.13,0.06), roughness=0.15)

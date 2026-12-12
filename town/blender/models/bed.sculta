@@ -1,0 +1,6 @@
+frame = box(1.5, 2.3, 0.3, at=(0,0,0.25)) | bevel(vertical, 0.04) | mat("wood", color=(0.62,0.38,0.2), roughness=0.7)
+head = box(1.6, 0.1, 1.1, at=(0,1.15,0.55)) | bevel(all, 0.03) | mat("wood", color=(0.62,0.38,0.2), roughness=0.7)
+legs = box(0.1, 0.1, 0.12, at=(-0.68,-1.08,0.06)) | mirror(x) | mat("wood", color=(0.62,0.38,0.2), roughness=0.7)
+mattress = box(1.42, 2.18, 0.22, at=(0,0.02,0.5)) | bevel(all, 0.06, segs=3) | mat("sheet", color=(0.96,0.96,0.98), roughness=0.85)
+pillow = box(0.9, 0.42, 0.14, at=(0,0.82,0.67)) | bevel(all, 0.06, segs=3) | mat("pillow", color=(0.98,0.98,1), roughness=0.85)
+blanket = box(1.48, 1.35, 0.06, at=(0,-0.38,0.63)) | bevel(all, 0.025, segs=2) | mat("blanket", color=(0.25,0.45,0.85), roughness=0.85)

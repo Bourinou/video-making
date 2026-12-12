@@ -1,0 +1,5 @@
+frame = box(0.8, 0.9, 2.4, at=(0,0,1.2)) | bevel(vertical, 0.03) | mat("rack", color=(0.12,0.13,0.16), metallic=0.5, roughness=0.4)
+units = box(0.68, 0.04, 0.16, at=(0,-0.45,0.3)) | bevel(all, 0.01) | array(11, (0,0,0.19)) | mat("unit", color=(0.22,0.23,0.27), metallic=0.4, roughness=0.35)
+leds = box(0.03, 0.02, 0.03, at=(-0.27,-0.475,0.3)) | array(11, (0,0,0.19)) | mat("ledg", color=(0.2,1,0.4), emissive=(0.2,1,0.4))
+leds2 = box(0.03, 0.02, 0.03, at=(-0.2,-0.475,0.3)) | array(11, (0,0,0.19)) | mat("ledb", color=(0.2,0.6,1), emissive=(0.2,0.6,1))
+vents = box(0.3, 0.02, 0.012, at=(0.12,-0.475,0.27)) | array(11, (0,0,0.19)) | mat("black", color=(0.03,0.03,0.04), roughness=0.6)
