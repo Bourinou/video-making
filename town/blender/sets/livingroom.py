@@ -2,7 +2,7 @@
 Layout (relative to at=[ox, oy]): floor top z 0.1. Couch along y=oy+1.7, 3.7 m wide, seat top z 0.55, backrest at y=oy+2.15.
 SITTING SPOTS (char with "sit": true, z=-0.05, rot 0): (ox-0.9, oy+1.6) and (ox+0.9, oy+1.6); clawd on the couch: at (ox, oy+1.55, 0.55).
 Side table right of the couch at (ox+2.75, oy+1.6), top z 0.62 (put the oilbottle there); free floor left of the couch at (ox-2.85, oy+1.5)
-for a tpstack (z 0.1). Floor sitting: z=-0.5. Use time "indoor"."""
+for a tpstack (z 0.1). Floor sitting on the rug (top z 0.13): z=-0.47; standing on the rug: z 0.13. Use time "indoor"."""
 import bpy
 from __main__ import box, ground_mat, hexrgb, link, mat, prim, tex_mat, text, wall_mat
 
@@ -25,7 +25,6 @@ def build(spec):
     box("sofaback", (3.7, 0.3, 0.75), (ox, oy + 2.3, 0.84), cm, 0.06)
     for sx in (-1, 1):
         box("sofaarm", (0.3, 1.0, 0.62), (ox + sx * 2.0, oy + 1.7, 0.52), cm, 0.08)
-    box("pillow", (0.45, 0.16, 0.42), (ox - 1.6, oy + 1.85, 0.76), tex_mat("dots", "#ffbe0b", 4, 0.0), 0.07, rot=(0, 0, 12))
     # side table + lamp
     box("sidetable", (0.6, 0.6, 0.05), (ox + 2.75, oy + 1.6, 0.6), "#7a4b2a", 0.01)
     for lx in (-0.25, 0.25):
