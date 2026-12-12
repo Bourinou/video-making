@@ -125,7 +125,10 @@ def main():
             if k == "ig_reels_avg_watch_time" and isinstance(v, (int, float)): v = f"{v / 1000:.1f} s"  # Meta gives ms
             print(f"{k}: {v}")
     elif a.cmd == "publish":
-        publish(a.video, open(a.caption_file, encoding="utf-8").read().strip())
+        cap = open(a.caption_file, encoding="utf-8").read().strip()
+        import desc
+        if desc.problems(cap): sys.exit("description refused:\n" + "\n".join(desc.problems(cap)) + "\n(see tools/desc.py)")
+        publish(a.video, cap)
 
 
 if __name__ == "__main__":

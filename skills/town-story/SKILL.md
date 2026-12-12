@@ -24,6 +24,6 @@ Ask the watermark question of `AGENTS.md` before starting; yes -> `"watermark": 
 7. **Preview**: say the time (~0.14 s per frame), `run.py <slug> preview` in the background, send `output/<slug>_preview.mp4`.
 8. **Final** (when asked): say the time (~0.5 s per frame), `run.py <slug> final` in the background. Sound-only fixes: `assemble`.
 9. **Deliver**: send the mp4; say what was not checked (sound by ear). Give the description as a ready-to-paste block: one short funny
-   first-person line, blank line, the `HASHTAGS` of the root `.env` + 2 tags. Nothing else.
+   first-person line, blank line, the `HASHTAGS` of the root `.env` + 2 tags, checked with `python tools/desc.py`. Nothing else.
 10. **Keep what is reusable**: new sets/props/sounds/tracks into the kit, their row in `sets_catalog.md` or the README table, user feedback
     into "Lessons learned". Commit the kit changes (`town: <what>`); the project folder itself is personal and not in git.

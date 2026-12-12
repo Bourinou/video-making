@@ -27,6 +27,8 @@ def setup(fps=30, size=(1080, 1920), samples=None, exposure=-1.8):
 def render(out, nframes, sel=None):
     """Render frames to <out>/NNNN.png. sel: None = all, else comma-separated frames and/or a-b ranges. Cameras switch on their timeline markers."""
     out = os.path.abspath(out); os.makedirs(out, exist_ok=True)       # Blender resolves relative output paths elsewhere
+    if os.environ.get("PROBE"):                # tools/check.py: scan for clipping and teleports instead of rendering
+        from . import probe; probe.run(out, nframes); print("DONE"); return
     if sel:                                    # comma-separated frames and/or a-b ranges, e.g. '5,20-30,40'
         frames = []
         for x in sel.split(","):

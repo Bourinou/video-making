@@ -1,0 +1,128 @@
+"""clawdlib.probe: scan an animated scene for clipping and teleports instead of rendering it (run by tools/check.py, inside Blender).
+render.render() calls run() when the PROBE environment variable is set; the result goes to <out>/probe.json.
+- clipping: a mesh whose vertices go into another mesh, in frames where the camera sees it. Parts that never move against each
+  other (an eye on Clawd's body) are skipped: they are built that way. Reported when the overlap changes over time (a watch going
+  into the body when the arm rises) or when two different characters/props overlap.
+- jumps: an isolated spike of movement (a teleport) on a visible object, away from camera cuts (timeline markers)."""
+import json, os
+import bpy, numpy as np
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+SC = bpy.context.scene
+MAX_VERTS = 300          # vertices sampled per mesh for the inside test
+STEP = 2                 # clipping is tested every STEP frames
+FRAC = 0.2               # share of a mesh's sampled vertices inside the other one that counts as clipping
+GROW = 0.15              # ...when it is this much more than the pair's smallest overlap (parts of one character)
+
+
+def _root(o):
+    while o.parent: o = o.parent
+    return o.name
+
+
+def _camera(f, marks):
+    cams = [c for fr, c in marks if fr <= f]
+    return cams[-1] if cams else (marks[0][1] if marks else SC.camera)
+
+
+def _seen(cam, p):
+    if cam is None: return True
+    v = world_to_camera_view(SC, cam, p)
+    return v.z > 0 and -0.05 <= v.x <= 1.05 and -0.05 <= v.y <= 1.05
+
+
+def _rigid(o):
+    return not any(m.type in ("ARMATURE", "LATTICE", "CURVE", "HOOK", "SHRINKWRAP", "SIMPLE_DEFORM", "WAVE", "CLOTH", "SOFT_BODY")
+                   for m in o.modifiers) and not (o.data.shape_keys and len(o.data.shape_keys.key_blocks) > 1)
+
+
+def run(out, nframes):
+    os.makedirs(out, exist_ok=True)
+    marks = sorted(((m.frame, m.camera) for m in SC.timeline_markers if m.camera), key=lambda x: x[0])
+    cuts = {fr for fr, _ in marks}
+    obs = [o for o in SC.objects if o.type == "MESH" and not o.hide_render]
+    dg = bpy.context.evaluated_depsgraph_get()
+    local = {}                                   # name -> (verts, sampled verts, polys, bvh, bbox min, bbox max)
+    deformed = {}                                # name -> {frame: shape} for meshes that change shape (armature, shape keys...)
+
+    def shape(o):
+        me = o.evaluated_get(dg).to_mesh(); vs = [v.co.copy() for v in me.vertices]; ps = [tuple(p.vertices) for p in me.polygons]
+        o.evaluated_get(dg).to_mesh_clear()
+        if not vs or not ps: return None
+        step = max(1, len(vs) // MAX_VERTS); lo = Vector([min(v[i] for v in vs) for i in range(3)]); hi = Vector([max(v[i] for v in vs) for i in range(3)])
+        return vs, vs[::step], ps, BVHTree.FromPolygons(vs, ps), lo, hi
+
+    SC.frame_set(1)
+    for o in obs:
+        s = shape(o)
+        if s: local[o.name] = s
+    obs = [o for o in obs if o.name in local]
+    root = {o.name: _root(o) for o in obs}
+
+    def frac(a, b, f, Ma, Mb):
+        """Share of a's sampled vertices inside b at frame f, tested in b's own space."""
+        _, sa, _, _, _, _ = deformed.get(a, {}).get(f, local[a]); _, _, _, tb, lo, hi = deformed.get(b, {}).get(f, local[b])
+        try: M = Mb.inverted() @ Ma
+        except ValueError: return 0.0
+        n = 0
+        for v in sa:
+            p = M @ v
+            if not all(lo[i] - 1e-4 <= p[i] <= hi[i] + 1e-4 for i in range(3)): continue
+            hit = tb.find_nearest(p)
+            if hit[0] is not None and (p - hit[0]).dot(hit[1]) < -1e-4: n += 1
+        return n / len(sa)
+
+    mats, centers, spans, seen = {}, {}, {}, {}
+    for f in range(1, nframes + 1):
+        SC.frame_set(f); cam = _camera(f, marks); dg = bpy.context.evaluated_depsgraph_get()
+        for o in obs:
+            M = o.matrix_world.copy(); mats.setdefault(o.name, {})[f] = M
+            if not _rigid(o) and (f - 1) % STEP == 0:        # deformed mesh: keep its shape on every tested frame
+                s = shape(o)
+                if s: local[o.name] = s; deformed.setdefault(o.name, {})[f] = s
+            _, _, _, _, lo, hi = local[o.name]
+            corners = [M @ Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+            centers.setdefault(o.name, {})[f] = corners
+            spans[o.name] = max(spans.get(o.name, 0), (hi - lo).length * max(M.to_scale()))
+            seen.setdefault(o.name, {})[f] = abs(M.determinant()) > 1e-9 and _seen(cam, M @ ((lo + hi) / 2))
+
+    # ---- jumps: the biggest corner move of a frame is far bigger than the frames around it
+    jumps = {}
+    for o in obs:
+        c = centers[o.name]; mv = {f: max((c[f][i] - c[f - 1][i]).length for i in range(8)) for f in range(2, nframes + 1)}
+        for f in range(2, nframes + 1):
+            if f in cuts or f - 1 in cuts or not (seen[o.name][f] and seen[o.name][f - 1]): continue
+            near = [mv[g] for g in (f - 3, f - 2, f + 2, f + 3) if g in mv]     # f ± 1 left out: a one-frame blip jumps there and back
+            if mv[f] > 0.25 * max(spans[o.name], 0.05) and mv[f] > 3 * max(near + [1e-6]):
+                k = (root[o.name], f)
+                if (root[o.name], f - 1) in jumps: continue                    # the way back of a blip already reported
+                jumps[k] = max(jumps.get(k, 0), mv[f])
+
+    # ---- clipping: pairs whose world boxes meet on a tested frame, then the vertex test
+    names = [o.name for o in obs]; F = list(range(1, nframes + 1, STEP)); clips, MEET = {}, {}
+    C = np.array([[[tuple(p) for p in centers[n][f]] for f in F] for n in names])          # objects x frames x 8 corners x 3
+    LO, HI = C.min(axis=2), C.max(axis=2); SEEN = np.array([[seen[n][f] for f in F] for n in names])
+    for j, f in enumerate(F):
+        meet = np.all((LO[:, None, j] <= HI[None, :, j]) & (LO[None, :, j] <= HI[:, None, j]), axis=-1)
+        meet &= SEEN[:, None, j] | SEEN[None, :, j]
+        for a, b in zip(*np.nonzero(np.triu(meet, 1))): MEET.setdefault((int(a), int(b)), []).append(f)
+    still = {n: n not in deformed and all(mats[n][f] == mats[n][1] for f in range(2, nframes + 1)) for n in names}
+    for (ia, ib), fs in MEET.items():
+        a, b = names[ia], names[ib]; same = root[a] == root[b]
+        if still[a] and still[b]: continue                         # set dressing that never moves: checked by eye on the frames
+        if same and a not in deformed and b not in deformed:
+            r0 = mats[b][1].inverted_safe() @ mats[a][1]
+            if all(sum(abs(x - y) for ra, rb in zip(mats[b][f].inverted_safe() @ mats[a][f], r0) for x, y in zip(ra, rb)) < 1e-4 for f in F):
+                continue                                          # built together, never moving against each other: by design
+        vals = {f: max(frac(a, b, f, mats[a][f], mats[b][f]), frac(b, a, f, mats[b][f], mats[a][f])) for f in fs}
+        low = min(vals.values()) if len(fs) == len(F) else 0.0     # frames where the boxes do not meet count as 0
+        bad = [f for f, v in vals.items() if v >= FRAC and (not same or v - low >= GROW)]
+        if bad:
+            clips[f"{a} / {b}"] = {"frames": [min(bad), max(bad)], "count": len(bad), "max": round(max(vals[f] for f in bad), 2), "roots": [root[a], root[b]]}
+
+    fps = SC.render.fps or 30
+    res = {"clips": clips, "jumps": [{"object": r, "frame": f, "time": round((f - 1) / fps, 2), "move": round(m, 3)} for (r, f), m in sorted(jumps.items(), key=lambda x: x[0][1])]}
+    json.dump(res, open(os.path.join(out, "probe.json"), "w"), indent=1)
+    print("DONE probe", len(clips), "clips", len(res["jumps"]), "jumps")

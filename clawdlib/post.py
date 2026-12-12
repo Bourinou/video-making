@@ -1,6 +1,6 @@
 """clawdlib.post: 2D post-processing and encoding (plain Python + Pillow + ffmpeg, never imported by Blender).
 Do NOT `import clawdlib` from here (that pulls bpy): use `import importlib.util` or run via tools/build.py."""
-import array, os, subprocess, wave
+import os, subprocess, wave
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 W, H = 1080, 1920; W_MAX = 920; LH = 72
 
@@ -69,43 +69,71 @@ def vignette(strength=0.42):
     return Image.radial_gradient("L").resize((W, H)).point(lambda v: 255 - int(strength * max(0, v - 110))).convert("RGB")
 
 
-def loop_audio(src_wav, dst_wav, seconds, xfade=0.03):
-    """Cut the audio to exactly `seconds`; the first `xfade` s is cross-faded from what follows the cut, so the loop point does not click.
-    Needs the source to be at least seconds + xfade long (else a plain 5 ms fade in/out is used)."""
-    with wave.open(src_wav) as w_: sr = w_.getframerate(); src = array.array("h", w_.readframes(w_.getnframes()))
-    N = round(seconds * sr); out = array.array("h", src[:2 * N]); XF = int(xfade * sr)
-    if len(src) >= 2 * (N + XF):
-        for i in range(XF):
-            k = i / XF
-            for c in (0, 1): out[2 * i + c] = int(src[2 * (N + i) + c] * (1 - k) + src[2 * i + c] * k)
+def loop_audio(src_wav, dst_wav, seconds, xfade=0.06):
+    """Seamless loop (the method validated on dododo): the sound runs `xfade` s ahead, and over the last `xfade` s the song's own
+    continuation fades out while its very start fades in on top, so the last sample leads straight into the first one: no click at the
+    loop point. `xfade` is capped by what the source holds past the loop point (none: a plain 5 ms fade in/out)."""
+    import numpy as np
+    with wave.open(src_wav) as w_: sr, ch = w_.getframerate(), w_.getnchannels(); a = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).reshape(-1, ch).astype(np.float32)
+    N = round(seconds * sr); X = max(0, min(int(xfade * sr), len(a) - N - 1))
+    if X:
+        out = a[X:N + X].copy(); k = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, X)))[:, None]     # raised-cosine crossfade
+        out[N - X:] = a[N:N + X] * (1 - k) + a[:X] * k
     else:
-        n = len(out) // 2; e = int(0.005 * sr)
-        for i in range(min(e, n)):
-            for c in (0, 1): out[2 * i + c] = int(out[2 * i + c] * i / e); out[2 * (n - 1 - i) + c] = int(out[2 * (n - 1 - i) + c] * i / e)
-    with wave.open(dst_wav, "wb") as w_: w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(sr); w_.writeframes(out.tobytes())
+        out = a[:N].copy(); e = min(int(0.005 * sr), len(out) // 2); r = np.linspace(0, 1, e)[:, None]
+        out[:e] *= r; out[len(out) - e:] *= r[::-1]
+    with wave.open(dst_wav, "wb") as w_: w_.setnchannels(ch); w_.setsampwidth(2); w_.setframerate(sr); w_.writeframes(out.clip(-32768, 32767).astype(np.int16).tobytes())
+
+
+def loop_preview(mp4, dst, seconds=3.0):
+    """The loop point as the viewer gets it: the last `seconds` of the reel followed by its first `seconds` (to watch and listen for a jerk or a click)."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", f"-{seconds}", "-i", mp4, "-t", f"{seconds}", "-i", mp4, "-filter_complex",
+                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", dst], check=True)
+    print("loop preview", dst)
+
+
+def lofi(src, dst, n, fps, size=(180, 320), q=20, rate=15):
+    """Old low-quality video look (validated on puppy_edit, hello_hands, speech_bubble): the frames go through a tiny mpeg4 at a starved
+    bitrate (`size`, quality `q`: higher = worse, `rate` fps) and come back up to full size: blocks, smear, mush.
+    Picture only: subtitles, captions and the watermark go on AFTER it, sharp. src/dst = folders of NNNN.png."""
+    tmp = dst + ".mp4"; os.makedirs(dst, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(src, "%04d.png"), "-vf", f"fps={rate},scale={size[0]}:{size[1]}:flags=bilinear",
+                    "-c:v", "mpeg4", "-q:v", str(q), "-g", "30", tmp], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-vf", f"fps={fps},scale={W}:{H}:flags=bicubic", "-frames:v", str(n), os.path.join(dst, "%04d.png")], check=True)
 
 
 def run(tl, frames, wk, out, audio, sub_y=0.74, bloom_thr=240, bloom_k=0.35):
     """Standard post for a trend: bloom, vignette, glowing subtitles (tl.LINES), white flashes (tl.FLASH), then mp4 with looped audio.
     tl = the trend's timeline module (FPS, NFRAMES, LINES, optional FLASH, optional VIGNETTE strength: 0 for bright flat backdrops, optional CAPTION = (text, y ratio) held the whole reel,
-    optional WATERMARK = True or "dark": the WATERMARK name of the root .env on every frame). No fade, no signature: the reel must loop."""
-    tmp = os.path.join(wk, "post"); os.makedirs(tmp, exist_ok=True)
+    optional WATERMARK = True or "dark": the WATERMARK name of the root .env on every frame,
+    optional LOFI = True or a dict of lofi() settings: the old low-quality video look on the picture, the text and watermark staying sharp on top).
+    No fade, no signature: the reel must loop."""
+    tmp = os.path.join(wk, "post"); os.makedirs(tmp, exist_ok=True); lo = getattr(tl, "LOFI", None)
     wm = getattr(tl, "WATERMARK", False); wm_text = os.environ.get("WATERMARK", "") if wm else ""
     if wm and not wm_text: raise SystemExit("timeline.WATERMARK is set but WATERMARK is empty in the root .env")
     vig = vignette(getattr(tl, "VIGNETTE", 0.42)); white = Image.new("RGB", (W, H), (255, 255, 255))
-    for f in range(1, tl.NFRAMES + 1):
+    def picture(f):
         t = (f - 1) / tl.FPS
         im = ImageChops.multiply(bloom(Image.open(os.path.join(frames, f"{f:04d}.png")).convert("RGB"), bloom_thr, bloom_k), vig)
+        a = 0.0
+        for ts, s in getattr(tl, "FLASH", []):
+            if ts <= t < ts + 0.25: a = max(a, s * (1 - (t - ts) / 0.25) ** 1.4)
+        return Image.blend(im, white, min(1, a)) if a else im
+
+    if lo:                                      # picture first, crushed, then the sharp text on top
+        pic, low = os.path.join(wk, "pic"), os.path.join(wk, "low"); os.makedirs(pic, exist_ok=True)
+        for f in range(1, tl.NFRAMES + 1): picture(f).save(os.path.join(pic, f"{f:04d}.png"))
+        lofi(pic, low, tl.NFRAMES, tl.FPS, **(lo if isinstance(lo, dict) else {}))
+    for f in range(1, tl.NFRAMES + 1):
+        t = (f - 1) / tl.FPS
+        im = Image.open(os.path.join(low, f"{f:04d}.png")).convert("RGB") if lo else picture(f)
         for t0, t1, text, col in tl.LINES:
             if t0 <= t < t1: im = subtitle(im, text, col, sub_y)
         if getattr(tl, "CAPTION", None): im = caption(im, *tl.CAPTION)
         for t0, t1, text in getattr(tl, "TYPED", []):
             if t0 <= t < t1: im = typed(im, text)
         if wm_text: im = watermark(im, wm_text, wm == "dark")
-        a = 0.0
-        for ts, s in getattr(tl, "FLASH", []):
-            if ts <= t < ts + 0.25: a = max(a, s * (1 - (t - ts) / 0.25) ** 1.4)
-        if a: im = Image.blend(im, white, min(1, a))
         im.save(os.path.join(tmp, f"{f:04d}.png"))
     dur = tl.NFRAMES / tl.FPS; mix = os.path.join(wk, "loop.wav"); loop_audio(audio, mix, dur)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(tl.FPS), "-i", os.path.join(tmp, "%04d.png"), "-i", mix,

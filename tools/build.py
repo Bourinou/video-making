@@ -2,6 +2,7 @@
 Usage: python tools/build.py <trend> [--frames a-b|f1,f2] [--post-only] [--samples N]
   --frames    render only these frames (re-render after a fix), then post everything
   --post-only skip Blender, redo post + encode from the frames already in build/<trend>/frames
+Also writes build/<trend>/loop_preview.mp4: the last 3 s then the first 3 s, the loop point as the viewer gets it.
 Settings come from the root .env (tools/env.py): BLENDER = path to blender.exe, WATERMARK = the account name a reel's post step writes."""
 import argparse, importlib.util, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,10 +16,10 @@ def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
-def blender(scene, out, sel=None, samples=None):
-    """Run a scene script in Blender; prints only its useful lines. Returns True when the render finished."""
+def blender(scene, out, sel=None, samples=None, extra=None):
+    """Run a scene script in Blender; prints only its useful lines. Returns True when the render finished. extra: more environment variables."""
     if not BLENDER: sys.exit("Blender not found: set BLENDER in the root .env")
-    env = dict(os.environ); cmd = [BLENDER, "-b", "-P", scene, "--", out] + ([sel] if sel else [])
+    env = dict(os.environ, **(extra or {})); cmd = [BLENDER, "-b", "-P", scene, "--", out] + ([sel] if sel else [])
     if samples: env["SAMPLES"] = str(samples)
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     keep = [l for l in (p.stdout + p.stderr).splitlines() if "Shadow buffer" not in l and any(k in l for k in ("Traceback", "Error", "DONE", "skipped", "view:", "  File "))]
@@ -35,4 +36,6 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "to_publish"), exist_ok=True)
     post = load("clawdpost", os.path.join(ROOT, "clawdlib", "post.py"))
     custom = os.path.join(T, "post.py")      # optional per-trend post: def run(tl, frames, wk, out, audio)
-    (load("trendpost", custom) if os.path.exists(custom) else post).run(tl, F, B, os.path.join(ROOT, "to_publish", f"clawdy_{a.trend}.mp4"), os.path.join(T, "audio.wav"))
+    mp4 = os.path.join(ROOT, "to_publish", f"clawdy_{a.trend}.mp4")
+    (load("trendpost", custom) if os.path.exists(custom) else post).run(tl, F, B, mp4, os.path.join(T, "audio.wav"))
+    post.loop_preview(mp4, os.path.join(B, "loop_preview.mp4"))     # end + start: send it with the reel so the loop is checked by eye and ear
