@@ -1,10 +1,10 @@
 """Lava school: a parkour classroom 16 x 12 m, open toward -Y, the floor is lava. Desks stand on basalt pillars; a rope hangs from
 a ceiling beam; a climbing wall on the left; chalkboard "PARKOUR 101".
 Layout (relative to at=[ox, oy]); lava top z 0.0:
-  DESKS on pillars (pillar top z 1.0, desk top z 1.81; a kid stands on a desk at (x, y-0.1) z 1.81): x = ox-3.6, ox, ox+3.6 at y = oy+2.6, oy+0.6
+  DESKS on pillars (pillar top z 1.0, desk top z 1.78; a kid stands on a desk at (x, y-0.1) z 1.81): x = ox-3.6, ox, ox+3.6 at y = oy+2.6, oy+0.6
     (6 desks); stepping pillars between them at (ox-1.8, oy+1.6) and (ox+1.8, oy+1.6) (top z 1.0, 0.9 x 0.9).
   TEACHER ledge at the board: (ox, oy+4.7) top z 1.2. The rope beam runs along X at y=oy-1.5, z 7.6 (a `lwrope` prop hangs there).
-  Use time "indoor"."""
+  DOOR to the hallway on the right wall at (ox+7.95, oy+4.4), on a landing (top z 1.0); ceiling at z 8.1. Use time "indoor"."""
 import sys
 from pathlib import Path
 
@@ -23,9 +23,9 @@ def build(spec):
     lava.plane("schoollava", (ox, oy - 9), (16, 30), 0.0)
     lava.lights((ox, oy + 0.5), (14, 9), 900, n=(2, 1))
     wc = "#f1e3c6"
-    box("backwall", (16, 0.3, 9.0), (ox, oy + 6.15, 4.5), wall_mat(wc), 0)
+    box("backwall", (16, 0.3, 8.4), (ox, oy + 6.15, 4.2), wall_mat(wc), 0)
     for sx in (-1, 1):
-        box("sidewall", (0.3, 12, 9.0), (ox + sx * 8.15, oy, 4.5), wall_mat(wc), 0)
+        box("sidewall", (0.3, 12, 8.4), (ox + sx * 8.15, oy, 4.2), wall_mat(wc), 0)
     box("scorch", (16, 0.06, 0.9), (ox, oy + 5.98, 0.45), mat("#2a1d18", 0.9), 0)      # walls blackened by the heat
     for sx in (-1, 1):
         box("scorch_s", (0.06, 12, 0.9), (ox + sx * 7.98, oy, 0.45), mat("#2a1d18", 0.9), 0)
@@ -61,5 +61,20 @@ def build(spec):
     for k, (x, t, c) in enumerate(((-5.6, "JUMP\nSAFELY", "#ffbe0b"), (5.6, "FLOOR =\nLAVA", "#e63946"))):
         box("poster", (1.4, 0.05, 1.8), (ox + x, oy + 5.96, 3.6), mat(c, 0.5), 0.0)
         text(t, (ox + x, oy + 5.93, 3.6), 0.26, "#1b1b1f", extrude=0.006)
+    # a real classroom: a ceiling with light panels, a door to the hallway (on a landing: the floor is lava), a clock, the teacher's desk
+    box("ceiling", (16.6, 12.6, 0.3), (ox, oy, 8.25), wall_mat("#e9e4da"), 0)
+    for x in (-4.5, 0.0, 4.5):
+        for y in (-2.5, 2.5):
+            box("ceilpanel", (2.4, 1.0, 0.04), (ox + x, oy + y, 8.08), mat("#fff6e0", 0.3, 2.5), 0.0)
+    box("landing", (1.3, 1.5, 1.2), (ox + 7.35, oy + 4.4, 0.4), bas, 0.05)
+    box("doorframe", (0.1, 1.35, 2.35), (ox + 7.98, oy + 4.4, 2.17), mat("#ffffff", 0.5), 0.01)
+    box("door", (0.08, 1.15, 2.2), (ox + 7.95, oy + 4.4, 2.1), hq.wood("#8a5a33", "kitchen_wood", 1.0, 0.55), 0.01)
+    box("doorglass", (0.09, 0.5, 0.7), (ox + 7.95, oy + 4.4, 2.65), mat("#cfe9ff", 0.1, 1.0), 0.0)
+    prim("sphere", "doorknob", (ox + 7.88, oy + 3.95, 2.05), mat("#b08d57", 0.3), radius=0.05)
+    prim("cyl", "clock", (ox, oy + 5.97, 5.4), mat("#ffffff", 0.4), rot=(90, 0, 0), radius=0.35, depth=0.06, vertices=40)
+    prim("torus", "clockrim", (ox, oy + 5.94, 5.4), mat("#1b1b1f", 0.4), rot=(90, 0, 0), major_radius=0.35, minor_radius=0.03)
+    box("clockh", (0.03, 0.02, 0.2), (ox, oy + 5.93, 5.48), mat("#1b1b1f", 0.4), 0)
+    box("clockm", (0.22, 0.02, 0.025), (ox + 0.1, oy + 5.93, 5.4), mat("#1b1b1f", 0.4), 0)
+    hq.model("schooldesk", (ox - 1.0, oy + 4.95, 1.24), 0, 1.0, mats={"metal": "#3d405b"})
     L = bpy.data.lights.new("schoollight", "AREA"); L.energy = 500; L.size = 10; L.color = hexrgb("#fff0d6")[:3]
-    lo = link(bpy.data.objects.new("schoollight", L)); lo.location = (ox, oy + 1.0, 8.6)
+    lo = link(bpy.data.objects.new("schoollight", L)); lo.location = (ox, oy + 1.0, 7.9)

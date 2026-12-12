@@ -55,7 +55,15 @@ def build(spec):
     for k, (x, y) in enumerate(((-5.8, -1.0), (-6.2, 0.2), (5.9, -0.6))):
         prim("cyl", "barrel", (ox + x, oy + y, 0.85), mat(["#c1121f", "#2a6f97", "#c1121f"][k], 0.5), radius=0.38, depth=1.1, vertices=24)
         prim("cyl", "barrelband", (ox + x, oy + y, 0.85), mat("#2b2d42", 0.4), radius=0.39, depth=0.08, vertices=24)
+    # a real room: a ceiling (the bulb hangs from it) and a door to the stairs up to my depot
+    box("ceiling", (14.0, 10.0, 0.3), (ox, oy - 0.85, 8.15), bw, 0)
+    door = hq.wood("#5a3b24", "kitchen_wood", 1.0, 0.55)
+    box("doorframe", (0.1, 1.3, 2.4), (ox - 6.98, oy - 2.6, 1.5), mat("#2b2d42", 0.5), 0.01)
+    box("door", (0.08, 1.1, 2.2), (ox - 6.95, oy - 2.6, 1.4), door, 0.01)
+    prim("sphere", "doorknob", (ox - 6.88, oy - 2.15, 1.4), mat("#b08d57", 0.3), radius=0.05)
+    box("exitplate", (0.04, 1.0, 0.36), (ox - 6.97, oy - 2.6, 2.95), mat("#1b7f3b", 0.5, 0.6), 0.01)
+    text("EXIT", (ox - 6.94, oy - 2.6, 2.95), 0.2, "#ffffff", extrude=0.004, emit=0.6, rot=(90, 0, 90))
     L = bpy.data.lights.new("worklight", "AREA"); L.energy = 260; L.size = 8; L.color = hexrgb("#ffd2a0")[:3]
-    lo = link(bpy.data.objects.new("worklight", L)); lo.location = (ox, oy - 1.0, 8.4)
+    lo = link(bpy.data.objects.new("worklight", L)); lo.location = (ox, oy - 1.0, 7.8)
     prim("cyl", "bulbcord", (ox, oy + 1.2, 6.6), mat("#111111", 0.5), radius=0.015, depth=2.8)
     prim("sphere", "bulb", (ox, oy + 1.2, 5.15), mat("#fff1c9", 0.2, 4.0), radius=0.14)
