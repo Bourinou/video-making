@@ -102,7 +102,9 @@ print("view:", sc.view_settings.view_transform, "| look:", sc.view_settings.look
 
 
 # ------------------------------------------------------------------ helpers: animation curves
-def fcurves_of(action):
+def fcurves_of(action, slot=None):
+    """F-curves of an action; with slot, only that slot's (Blender 5 keys an object and its data, e.g. the
+    camera and its lens, into ONE action with two slots: without the filter, set_interp on one changes both)."""
     try:
         return list(action.fcurves)
     except Exception:
@@ -111,7 +113,8 @@ def fcurves_of(action):
     for layer in action.layers:
         for strip in layer.strips:
             for cb in strip.channelbags:
-                out += list(cb.fcurves)
+                if slot is None or getattr(cb, "slot", None) in (None, slot):
+                    out += list(cb.fcurves)
     return out
 
 
@@ -119,7 +122,7 @@ def set_interp(idb, kind, path=None):
     ad = getattr(idb, "animation_data", None)
     if not ad or not ad.action:
         return
-    for fc in fcurves_of(ad.action):
+    for fc in fcurves_of(ad.action, getattr(ad, "action_slot", None)):
         if path is None or fc.data_path.startswith(path):
             for kp in fc.keyframe_points:
                 kp.interpolation = kind
