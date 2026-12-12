@@ -11,7 +11,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`props`](docs/props.md) — food, phones and small props: `burger`, `soda`, `noserve`, `menu_board`, `puff`, `anger`, `nokia`
 - [`sets`](docs/sets.md) — backdrops and rooms: `diner`, `flat_mat`, `dreamy`, `drift`, `wallpaper`, `backrooms`
 - [`gait`](docs/gait.md) — planted-feet walk for the Clawd rig: `plan_steps`, `gait`, `legs_apply`
-- [`render`](docs/render.md) — Eevee setup and frame rendering: `render.setup`, `render.render`, `render.run`; with `PROBE=1` in the environment `render.render` runs `probe.run` instead (clipping and teleport scan, used by `tools/check.py`)
+- [`render`](docs/render.md) — Eevee setup and frame rendering: `render.setup`, `render.render`, `render.run`; `probe` (clipping and teleport scan for `tools/check.py`)
 - [`post`](docs/post.md) — bloom, vignette, captions, audio loop, encode (plain Python, not Blender): `bloom`, `subtitle`, `caption`, `typed`, `vignette`, `loop_audio`, `loop_preview`, `lofi`, `run`
 
 ## Packs (`clawdlib/packs/*.py`): themed pieces born from one reel, import explicitly with `from clawdlib.packs.<name> import ...`

@@ -11,7 +11,7 @@ Usage:
 with the description they approved."""
 import argparse, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-import env
+import desc, env
 
 VERSION = "v27.0"
 GRAPH = f"https://graph.facebook.com/{VERSION}"
@@ -125,9 +125,8 @@ def main():
             if k == "ig_reels_avg_watch_time" and isinstance(v, (int, float)): v = f"{v / 1000:.1f} s"  # Meta gives ms
             print(f"{k}: {v}")
     elif a.cmd == "publish":
-        cap = open(a.caption_file, encoding="utf-8").read().strip()
-        import desc
-        if desc.problems(cap): sys.exit("description refused:\n" + "\n".join(desc.problems(cap)) + "\n(see tools/desc.py)")
+        cap = open(a.caption_file, encoding="utf-8").read().strip(); bad = desc.problems(cap)
+        if bad: sys.exit("description refused (tools/desc.py):\n" + "\n".join(bad))
         publish(a.video, cap)
 
 

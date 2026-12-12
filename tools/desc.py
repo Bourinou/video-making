@@ -1,6 +1,4 @@
-"""Check a video description before showing it to the user or posting it, then print it ready to paste.
-Format: the caption line(s) in the first person, one blank line, then exactly 5 lowercase hashtags on one line, starting with the
-HASHTAGS of the root .env. Never the account name, never "Clawd" (the AI speaks as "I" / "me").
+"""Check a description (caption in the first person, blank line, exactly 5 hashtags starting with the HASHTAGS of the root .env) and print it ready to paste.
 Usage: python tools/desc.py <file.txt>      (or the text on stdin; exit code 1 = fix it)"""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +22,7 @@ def problems(text):
     if tags[:len(base)] != base: bad.append("the hashtags must start with the HASHTAGS of the root .env, in that order")
     acc = env.get("WATERMARK").lstrip("@").lower()
     body = " ".join(cap).lower()
-    if acc and acc in body: bad.append("never the account name in the caption")
+    if acc and re.search(rf"\b{re.escape(acc)}\b", body): bad.append("never the account name in the caption")
     if re.search(r"\bclawd", body): bad.append('never "Clawd" in the caption: the AI speaks in the first person ("I", "me")')
     return bad
 

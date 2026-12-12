@@ -1,7 +1,7 @@
 # <trend name>
 
-- **Trend**: what the original videos show, in two lines, and their format (video, still image, photo edit, ...).
-- **References**: every link the user gave for the original (all of them), and the files kept in `refs/` (not in git; delete them once the reel is in `published/`).
+- **Trend**: what the original videos show, in two lines, and their format (video, still image, photo edit).
+- **References**: every link the user gave for the original, and the files kept in `refs/` (not in git; delete them once the reel is in `published/`).
 - **Clawd version**: who Clawd is here, who else is in the scene, the twist if any.
 - **Beats** (time → what happens → subtitle): filled from `tools/analyze.py`.
 - **Loop**: video length in music bars, and how the last frame returns to the first.

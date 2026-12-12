@@ -2,7 +2,7 @@
 Usage: python tools/build.py <trend> [--frames a-b|f1,f2] [--post-only] [--samples N]
   --frames    render only these frames (re-render after a fix), then post everything
   --post-only skip Blender, redo post + encode from the frames already in build/<trend>/frames
-Also writes build/<trend>/loop_preview.mp4: the last 3 s then the first 3 s, the loop point as the viewer gets it.
+Also writes build/<trend>/loop_preview.mp4 (the last 3 s, then the first 3 s).
 Settings come from the root .env (tools/env.py): BLENDER = path to blender.exe, WATERMARK = the account name a reel's post step writes."""
 import argparse, importlib.util, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,4 +38,4 @@ if __name__ == "__main__":
     custom = os.path.join(T, "post.py")      # optional per-trend post: def run(tl, frames, wk, out, audio)
     mp4 = os.path.join(ROOT, "to_publish", f"clawdy_{a.trend}.mp4")
     (load("trendpost", custom) if os.path.exists(custom) else post).run(tl, F, B, mp4, os.path.join(T, "audio.wav"))
-    post.loop_preview(mp4, os.path.join(B, "loop_preview.mp4"))     # end + start: send it with the reel so the loop is checked by eye and ear
+    if os.path.exists(mp4): post.loop_preview(mp4, os.path.join(B, "loop_preview.mp4"))
