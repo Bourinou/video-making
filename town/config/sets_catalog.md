@@ -106,3 +106,7 @@ Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. S
 | hallway (set) | at, wall, outside, glow | entrance hall 6 x 5 m open toward -Y, front door opening at (ox, oy+3.1) with daylight behind; use time "indoor" |
 | bakery option skipCakes | [k..] | leave counter cakes out (0-5) to free room on the counter |
 | clawd extras | breath [{from, to}], reach [{from, to, dist}] | a deep breath; right arm stub reaches forward (door knob) |
+| `track` (prop) | A Sculta model (`model`: cake, mug...) that follows `keys [{at, pos, rot}]`: carry an object away (a stolen cake) | `{"type":"track","model":"cake","keys":[...],"scale":0.9}` |
+| hare `holds` item `none` | Arms up, nothing in the paws (when a `track` prop is carried instead) | `"holds":[{"item":"none","from":L(7,0.02)}]` |
+| clawd `lookDown` | `[{from, to, deg}]` Clawd nods forward to look at something at his feet | `"lookDown":[{"from":L(20),"to":L(22),"deg":22}]` |
+| shot `orbit`, `shake`, `lens2`, `ease` | Camera moves: `orbit` degrees around the look point, hand-held `shake` (metres), zoom to `lens2`, eased push | `cam(12, 0, ..., orbit=55, shake=0.05)` |

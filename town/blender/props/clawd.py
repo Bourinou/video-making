@@ -78,6 +78,13 @@ def build(spec):
         while f <= f1:
             body.location.z = 0.22 if up else 0.0; body.keyframe_insert("location", index=2, frame=f); up = not up; f += 5
         body.location.z = 0.0; body.keyframe_insert("location", index=2, frame=f1 + 1)
+    for ld in spec.get("lookDown", []):                                  # nods forward to look at something at his feet
+        f0 = frame(ld["from"]); f1 = frame(ld["to"]) if ld.get("to") else None; d = ld.get("deg", 20)
+        body.rotation_euler.x = 0; body.keyframe_insert("rotation_euler", index=0, frame=max(1, f0 - 8))
+        body.rotation_euler.x = math.radians(d); body.keyframe_insert("rotation_euler", index=0, frame=f0)
+        if f1:
+            body.keyframe_insert("rotation_euler", index=0, frame=f1)
+            body.rotation_euler.x = 0; body.keyframe_insert("rotation_euler", index=0, frame=f1 + 8)
     for br in spec.get("breath", []):                                   # a deep breath: he swells, then lets it out
         f0, f1 = frame(br["from"]), frame(br["to"]); fm = (f0 + f1) // 2
         for f, v in ((f0, (1, 1, 1)), (fm, (1.07, 1.07, 1.16)), (f1, (1, 1, 1))):

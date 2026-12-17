@@ -93,11 +93,12 @@ if CINE:
             except Exception:
                 pass
         sc.view_settings.exposure = float(CINE.get("exposure", 0.4))
-        _E.use_raytracing = True; _E.taa_render_samples = int(CINE.get("samples", 32))
+        _E.use_raytracing = bool(CINE.get("raytracing", False)); _E.taa_render_samples = int(CINE.get("samples", 32))   # screen-space ray tracing flickers frame to frame: off
         sc.render.use_motion_blur = bool(CINE.get("motionBlur", True)); sc.render.motion_blur_shutter = 0.35
         _E.use_volumetric_shadows = True
     except Exception as ex:
         print("cinematic setting skipped", ex)
+sc.render.filter_size = float(WORLD.get("filterSize", 2.4))          # wider pixel filter: thin frames and textures stop crawling while the camera moves
 print("view:", sc.view_settings.view_transform, "| look:", sc.view_settings.look, "| exposure:", sc.view_settings.exposure)
 
 
@@ -351,8 +352,9 @@ def siding_mat(color, board=0.22):
 def glass_mat():
     key = ("glass",)
     if key not in _mats:
-        m = mat("#27405f", 0.06); b = m.node_tree.nodes["Principled BSDF"]
-        b.inputs["Metallic"].default_value = 0.85; b.inputs["Base Color"].default_value = hexrgb("#8fb4d9")
+        m = mat("#27405f", 0.55); b = m.node_tree.nodes["Principled BSDF"]       # matte "glass": a mirror shows the (changing) scene and flickers
+        b.inputs["Metallic"].default_value = 0.0; b.inputs["Base Color"].default_value = hexrgb("#3d6a9e")
+        b.inputs["Emission Color"].default_value = hexrgb("#6fa3d6"); b.inputs["Emission Strength"].default_value = 0.35
         _mats[key] = m
     return _mats[key]
 
@@ -1448,7 +1450,7 @@ def flyface(p):
 
 # ------------------------------------------------------------------ camera + shots
 def make_camera():
-    cd = bpy.data.cameras.new("cam"); cd.sensor_width = 36; cd.clip_end = 600
+    cd = bpy.data.cameras.new("cam"); cd.sensor_width = 36; cd.clip_start = 0.25; cd.clip_end = 400
     _cine_cam = cd
     cam = link(bpy.data.objects.new("cam", cd)); sc.camera = cam
     tgt = link(bpy.data.objects.new("cam_target", None))
@@ -1464,16 +1466,34 @@ def make_camera():
         push = sh.get("push", 0.08) * (float(CINE.get("pushMul", 1.6)) if CINE else 1.0)
         push *= min(1.0, (f1 - f0) / (FPS * 2.5))             # short shots push less: same gentle speed, no sudden zoom
         p1 = p0 + (look - p0) * push + Vector(sh.get("drift", (0, 0, 0)))
-        for f, p in ((f0, p0), (f1, p1)):
-            cam.location = p; cam.keyframe_insert("location", frame=f)
-            tgt.location = look + (Vector(sh.get("lookDrift", (0, 0, 0))) if f == f1 else Vector()); tgt.keyframe_insert("location", frame=f)
-            cd.lens = sh.get("lens", 35); cd.keyframe_insert("lens", frame=f)
+        ldrift = Vector(sh.get("lookDrift", (0, 0, 0)))
+        orbit, shake, lens0 = float(sh.get("orbit", 0)), float(sh.get("shake", 0)), sh.get("lens", 35); lens1 = sh.get("lens2", lens0)
+        if orbit or shake or lens1 != lens0 or sh.get("ease"):
+            # smooth move: eased push/drift + orbit around the look point (degrees) + hand-held shake (metres) + zoom (lens2), a key every 2 frames
+            rng = random.Random(1000 + i); n = max(1, f1 - f0); sx = sy = sz = 0.0
+            for f in list(range(f0, f1, 2)) + [f1]:
+                u = (f - f0) / n; e = u * u * (3 - 2 * u) if sh.get("ease", True) else u
+                pos = p0 + (p1 - p0) * e; tg = look + ldrift * e
+                if orbit:
+                    a = math.radians(orbit * e); d = pos - tg
+                    pos = tg + Vector((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), d.z))
+                if shake:
+                    sx += (rng.uniform(-1, 1) * shake - sx) * 0.55; sy += (rng.uniform(-1, 1) * shake - sy) * 0.55; sz += (rng.uniform(-1, 1) * shake * 0.7 - sz) * 0.55
+                    pos = pos + Vector((sx, sy, sz)); tg = tg + Vector((sx * 0.6, sy * 0.6, sz * 0.6))
+                cam.location = pos; cam.keyframe_insert("location", frame=f)
+                tgt.location = tg; tgt.keyframe_insert("location", frame=f)
+                cd.lens = lens0 + (lens1 - lens0) * e; cd.keyframe_insert("lens", frame=f)
+        else:
+            for f, p in ((f0, p0), (f1, p1)):
+                cam.location = p; cam.keyframe_insert("location", frame=f)
+                tgt.location = look + (ldrift if f == f1 else Vector()); tgt.keyframe_insert("location", frame=f)
+                cd.lens = lens0; cd.keyframe_insert("lens", frame=f)
         t = sh.get("time", SCENE.get("time", "day"))
         if t != last_time:
             apply_time(f0, t); last_time = t
         sc.timeline_markers.new(f"S{i + 1}", frame=f0)
         markers.append((f0, f1))
-    set_interp(cam, "LINEAR"); set_interp(tgt, "LINEAR"); set_interp(cd, "CONSTANT")
+    set_interp(cam, "LINEAR"); set_interp(tgt, "LINEAR"); set_interp(cd, "LINEAR")
     if CINE:
         cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = float(CINE.get("fstop", 1.4)); cd.dof.aperture_blades = 7
     return markers

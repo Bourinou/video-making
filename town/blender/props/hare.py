@@ -2,7 +2,7 @@
 ears at scale 1 (use 0.8 for a big hare next to people).
 spec: at [x, y(, z)], rot (omit it when there is a path: he faces where he hops), scale, show,
       path [{from, to, start [x, y(, z)], end [x, y(, z)], hop (arc height, default 0.3), n (hops, default one per 0.33 s)}] (hops along the line; z may
-        rise, e.g. a leap onto a counter), headTurn [{at, y}] (degrees, +y = to his left), earFlick [{at}], holds [{item: cake|mail|recorder, from, to}] (an item in both paws, arms come up),
+        rise, e.g. a leap onto a counter), headTurn [{at, y}] (degrees, +y = to his left), earFlick [{at}], holds [{item: cake|mail|recorder|none, from, to}] (an item in both paws, arms come up),
         style 1 | 2 | 3 (cute / white buck-tooth bunny / real hare), stare true (default): never moves except the idle breathing, nose and ear twitch."""
 import math
 
@@ -46,29 +46,29 @@ def build(spec):
         sh.name = "harearm" + ("L" if sx < 0 else "R")
     neck = empty("hareneck", (0, -0.03, 0.60), 0, pitch)
     box("head", (0.42 * ch, 0.40, 0.36), (0, -0.02, 0.15), fur, 0.05, neck)                    # head sinks into the shoulders
-    box("cheeks", (0.48 * ch, 0.20, 0.15), (0, -0.12, 0.07), cream, 0.05, neck)
+    box("cheeks", (0.48 * ch, 0.20, 0.15), (0, -0.135, 0.07), cream, 0.05, neck)
     box("muzzle", (0.21, 0.15, 0.16), (0, -0.25, 0.08), cream, 0.04, neck)
-    nose = box("nose", (0.085, 0.045, 0.06), (0, -0.335, 0.13), pink, 0.015, neck)
+    nose = box("nose", (0.085, 0.045, 0.06), (0, -0.335, 0.13), pink, 0.0, neck)
     ey = 0.19
     for sx in (-1, 1):
         ex = sx * 0.125 * ch
         if st["eye"] == "round":                                                                # big friendly eyes with two glints
-            box("eye", (0.12, 0.03, 0.15), (ex, -0.207, ey), ink, 0.03, neck)
-            box("glint", (0.045, 0.012, 0.055), (ex - 0.02, -0.226, ey + 0.035), white, 0.012, neck)
-            box("glint2", (0.022, 0.012, 0.025), (ex + 0.025, -0.226, ey - 0.04), white, 0.008, neck)
+            box("eye", (0.12, 0.03, 0.15), (ex, -0.226, ey), ink, 0.0, neck)
+            box("glint", (0.045, 0.012, 0.055), (ex - 0.02, -0.246, ey + 0.035), white, 0.0, neck)
+            box("glint2", (0.022, 0.012, 0.025), (ex + 0.025, -0.246, ey - 0.04), white, 0.0, neck)
         else:                                                                                    # calm half-closed eyes
-            box("sclera", (0.105, 0.03, 0.115), (ex, -0.207, ey), white, 0.01, neck)
-            box("pupil", (0.065, 0.034, 0.075), (ex, -0.225, ey - 0.012), ink, 0.012, neck)
-            box("lid", (0.125, 0.04, 0.062), (ex, -0.215, ey + 0.032), dark, 0.012, neck)
+            box("sclera", (0.105, 0.03, 0.115), (ex, -0.226, ey), white, 0.0, neck)
+            box("pupil", (0.065, 0.034, 0.075), (ex, -0.246, ey - 0.012), ink, 0.0, neck)
+            box("lid", (0.125, 0.04, 0.062), (ex, -0.252, ey + 0.032), dark, 0.0, neck)
         if st["blush"]:
-            box("blush", (0.085, 0.012, 0.05), (sx * 0.16 * ch, -0.232, 0.085), mat("#ff9aa8", 0.7), 0.01, neck)
+            box("blush", (0.085, 0.012, 0.05), (sx * 0.16 * ch, -0.252, 0.085), mat("#ff9aa8", 0.7), 0.0, neck)
     if st["smile"]:                                                                              # little smile
-        box("smileL", (0.045, 0.014, 0.014), (-0.032, -0.327, 0.055), ink, 0.004, neck, rot=(0, 0, 0)); box("smileR", (0.045, 0.014, 0.014), (0.032, -0.327, 0.055), ink, 0.004, neck)
-        box("smileM", (0.03, 0.014, 0.014), (0, -0.327, 0.042), ink, 0.004, neck)
+        box("smileL", (0.045, 0.014, 0.014), (-0.032, -0.327, 0.055), ink, 0.0, neck, rot=(0, 0, 0)); box("smileR", (0.045, 0.014, 0.014), (0.032, -0.327, 0.055), ink, 0.0, neck)
+        box("smileM", (0.03, 0.014, 0.014), (0, -0.327, 0.042), ink, 0.0, neck)
     else:
-        box("mouth", (0.08, 0.02, 0.012), (0, -0.327, 0.055), ink, 0.004, neck)
+        box("mouth", (0.08, 0.02, 0.012), (0, -0.327, 0.055), ink, 0.0, neck)
     if st["teeth"]:
-        box("teeth", (0.075, 0.02, 0.06), (0, -0.328, 0.02), white, 0.008, neck)
+        box("teeth", (0.075, 0.02, 0.06), (0, -0.328, 0.02), white, 0.0, neck)
         box("teethsplit", (0.008, 0.022, 0.05), (0, -0.33, 0.02), mat("#d8d2c4", 0.5), 0.0, neck)
     ears = []
     ew, eh, et = st["ear"]
@@ -86,6 +86,8 @@ def build(spec):
             box("cakebase", (0.44, 0.44, 0.15), (0, 0, 0), mat("#f4d9b5", 0.8), 0.02, g)
             box("cakeicing", (0.46, 0.46, 0.06), (0, 0, 0.1), mat("#ff8fb1", 0.6), 0.02, g)
             box("cakecherry", (0.08, 0.08, 0.08), (0, 0, 0.18), mat("#d62828", 0.35), 0.03, g)
+        elif hd["item"] == "none":                                       # arms up, nothing in the paws (something else is carried)
+            pass
         elif hd["item"] == "mail":
             box("letter", (0.34, 0.03, 0.22), (0, -0.04, 0.0), mat("#fbfaf4", 0.8), 0.006, g, rot=(-12, 0, 0))
             box("stamp", (0.06, 0.012, 0.06), (0.11, -0.062, 0.05), mat("#d62828", 0.6), 0.003, g, rot=(-12, 0, 0))
