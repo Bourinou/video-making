@@ -3,7 +3,7 @@ white wall tiles, kitchen-wood counter, Sculta cakes and ovens.
 Layout (relative to at=[ox, oy]): floor top z 0.1.
   COUNTER along y=oy+0.6 (5.0 x 0.9 m, top z 1.05) with 6 cakes on it; the baker stands behind it at (ox, oy+1.5), rot 0.
   Back wall y=oy+4.0: 4 shelves of cakes (z 1.2 .. 3.3), "BAKERY" sign at z 4.6, two ovens at (ox-4.4, oy+3.2) and (ox+4.4, oy+3.2).
-  A free cake for a hand: put a `model` cake prop at the counter front (ox, oy+0.4, 1.05). cakes: count of cakes in the room (40).
+  A free cake for a hand: put a `model` cake prop at the counter front (ox, oy+0.4, 1.05). cakes: count of cakes in the room (40). skipCakes [k..]: counter cakes (0-5, x = ox-2.05+0.82k) to leave out, to free room on the counter.
   Use time "indoor"."""
 import sys
 from pathlib import Path
@@ -30,6 +30,8 @@ def build(spec):
     box("countertop", (5.15, 1.0, 0.06), (ox, oy + 0.6, 1.07), ground_mat("#f3efe8", 2, 0.04, "concrete_floor_02", 0.8, 0.25), 0.015)
     box("counterstripe", (5.02, 0.05, 0.12), (ox, oy + 0.13, 0.85), "#e76f51", 0.01)
     for k in range(6):
+        if k in spec.get("skipCakes", []):
+            continue
         hq.model("cake", (ox - 2.05 + k * 0.82, oy + 0.75, 1.1), k * 25, 1.0)
     # shelves of cakes
     sw = hq.wood("#7a4b2a", "kitchen_wood", 1.0, 0.6)

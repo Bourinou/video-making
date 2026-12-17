@@ -24,7 +24,7 @@
  },
  "fps": 30,
  "samples": 16,
- "preview_samples": 4,
+ "preview_samples": 16,
  "still_samples": 16,
  "exposure": -0.3,
  "raytracing": false,

@@ -78,6 +78,16 @@ def build(spec):
         while f <= f1:
             body.location.z = 0.22 if up else 0.0; body.keyframe_insert("location", index=2, frame=f); up = not up; f += 5
         body.location.z = 0.0; body.keyframe_insert("location", index=2, frame=f1 + 1)
+    for br in spec.get("breath", []):                                   # a deep breath: he swells, then lets it out
+        f0, f1 = frame(br["from"]), frame(br["to"]); fm = (f0 + f1) // 2
+        for f, v in ((f0, (1, 1, 1)), (fm, (1.07, 1.07, 1.16)), (f1, (1, 1, 1))):
+            body.scale = v; body.keyframe_insert("scale", frame=f)
+    for rc in spec.get("reach", []):                                    # the right arm stub reaches forward (for a door knob), then comes back
+        f0, f1 = frame(rc["from"]), frame(rc["to"]); a = arms[1]
+        a.location.y = 0; a.keyframe_insert("location", index=1, frame=max(1, f0 - 6))
+        a.location.y = -rc.get("dist", 3.5) * U; a.keyframe_insert("location", index=1, frame=f0)
+        a.keyframe_insert("location", index=1, frame=f1)
+        a.location.y = 0; a.keyframe_insert("location", index=1, frame=f1 + 8)
     for key, ang in (("fall", 24), ("rise", 0)):
         if spec.get(key):
             f = frame(spec[key]["at"]); prev = body.rotation_euler.y
