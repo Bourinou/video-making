@@ -78,7 +78,9 @@ def interior(spec, hx, hy, hz, w, h):
     hf = box("hallfront", (x1 - x0 - 2 * e, 0.03, z1 - z0), ((x0 + x1) / 2, fy, (z0 + z1) / 2), wm, 0)   # one piece, so the wall texture runs on
     hc = _cutter("hallfrontcut", (gx0 + 0.002, fy - 0.05, hz - 0.1), (gx1 - 0.002, fy + 0.05, gz1 - 0.002))
     m = hf.modifiers.new("door", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = hc
-    jy0, jy1 = face + 0.05, y0 + 0.045                             # jambs: the doorway's sides inside the wall, behind the door frame
+    fr = [o for o in bpy.data.objects if o.name.startswith("doorframe") and o.type == "MESH" and abs(((_bbox(o)[0][0] + _bbox(o)[1][0]) / 2) - cx) < 0.3 and abs(_bbox(o)[0][1] - face) < 0.3]
+    frame_y = min(_bbox(o)[0][1] for o in fr) if fr else dlo[1]
+    jy0, jy1 = frame_y + 0.005, y0 + 0.045                         # jambs cover the cut faces of the frame AND the wall (same plane: they would fight)
     for xx in (gx0 + 0.0095, gx1 - 0.0095):
         box("doorreveal", (0.015, jy1 - jy0, gz1 - 0.002 - hz), (xx, (jy0 + jy1) / 2, hz + (gz1 - 0.002 - hz) / 2), TRIM, 0)
     box("doorrevealtop", (gx1 - gx0 - 0.034, jy1 - jy0, 0.015), (cx, (jy0 + jy1) / 2, gz1 - 0.0095), TRIM, 0)
@@ -101,7 +103,7 @@ def interior(spec, hx, hy, hz, w, h):
         box("stair", (0.9, 0.3, 0.18 * (k + 1)), (x1 - 0.5, y1 - 0.45 - k * 0.3 if False else y0 + 0.55 + k * 0.3, hz + 0.09 * (k + 1)), wood, 0.01)
     ld = bpy.data.lights.new("hallight_in", "POINT"); ld.energy = opt.get("light", 70); ld.color = (1.0, 0.86, 0.66); ld.shadow_soft_size = 0.4
     lo = link(bpy.data.objects.new("hallight_in", ld)); lo.location = (cx, (y0 + y1) / 2, z1 - 0.35)
-    return {"hinge": (hx, dlo[1], hz), "leaf": leaf, "slab": slab[0], "w": w, "top": dhi[2], "bottom": dlo[2]}
+    return {"frame_y": frame_y, "hinge": (hx, dlo[1], hz), "leaf": leaf, "slab": slab[0], "w": w, "top": dhi[2], "bottom": dlo[2]}
 
 
 def build(spec):
@@ -112,8 +114,13 @@ def build(spec):
         bpy.context.view_layer.update()
         slab = inside["slab"]; dm = slab.data.materials[0] if slab.data.materials else mat(col, 0.35)
         hw, sy = inside["w"], slab.dimensions.y
-        if inside["bottom"] > hz + 0.04:                     # the door reaches down to the sill
-            box("doorbottom", (hw, sy, inside["bottom"] - hz - 0.035), (hw / 2, sy / 2, (hz + 0.035 + inside["bottom"]) / 2 - hz), dm, 0.0, hinge)
+        if inside["bottom"] > hz + 0.04:                     # the door itself reaches down to the sill: its bottom vertices move down, no extra piece
+            slab.data = slab.data.copy(); drop = inside["bottom"] - (hz + 0.035); mid = (inside["bottom"] + inside["top"]) / 2
+            mw, mi = slab.matrix_world, slab.matrix_world.inverted()
+            for v in slab.data.vertices:
+                w_ = mw @ v.co
+                if w_.z < mid:
+                    w_.z -= drop; v.co = mi @ w_
         for o in list(inside["leaf"]):
             if o.name.startswith("doorpanel"):               # the same panels on the inside face
                 lo, hi = _bbox(o)
@@ -127,7 +134,7 @@ def build(spec):
         for zz in (hb + 0.25, hb + (inside["top"] - inside["bottom"]) / 2, inside["top"] - hz - 0.25):
             prim("cyl", "hingeknuckle", (0.0, -0.004, zz), metal, hinge, radius=0.016, depth=0.11, vertices=12)
             box("hingeleaf", (0.05, 0.004, 0.1), (0.027, -0.004, zz), metal, 0.0, hinge)
-            box("hingeframe", (0.045, 0.006, 0.1), (hinge.location.x - 0.027, hinge.location.y + 0.0265, hinge.location.z + zz), metal, 0.0)
+            box("hingeframe", (0.045, 0.006, 0.1), (hinge.location.x - 0.027, inside["frame_y"] - 0.006, hinge.location.z + zz), metal, 0.0)   # 3 mm proud of the frame
         for o in inside["leaf"]:
             mw = o.matrix_world.copy(); o.parent = hinge; o.matrix_parent_inverse = hinge.matrix_world.inverted(); o.matrix_world = mw
     else:
