@@ -101,6 +101,10 @@ def build(spec):
             body.keyframe_insert("rotation_euler", index=1, frame=f); body.keyframe_insert("location", index=2, frame=f)
             body.rotation_euler.y = math.radians(ang); body.location.z = 0.12 if ang else 0.0
             body.keyframe_insert("rotation_euler", index=1, frame=f + 7); body.keyframe_insert("location", index=2, frame=f + 7)
+    for t in spec.get("turns", []):                                      # turns on the spot: [{at, rot, dur}]
+        f = frame(t["at"]); d = max(1, int(t.get("dur", 0.25) * 30))
+        root.keyframe_insert("rotation_euler", index=2, frame=f)
+        root.rotation_euler.z = math.radians(t["rot"]); root.keyframe_insert("rotation_euler", index=2, frame=f + d)
     if spec.get("to"):
         root.keyframe_insert("location", frame=frame(spec["start"]))
         root.location = (spec["to"][0], spec["to"][1], z0); root.keyframe_insert("location", frame=frame(spec["end"]))

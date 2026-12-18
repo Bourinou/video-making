@@ -620,7 +620,7 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
     for cx in (-1, 1):
         for cy in (-1, 1):
             box("corner", (0.16, 0.16, h - 0.38), (cx * w / 2, cy * d / 2, 0.38 + (h - 0.38) / 2), "#f4f1ea", 0.02, root)
-    box("trim", (w + 0.16, d + 0.16, 0.24), (0, 0, h - 0.02), "#f4f1ea", 0.03, root)
+    box("trim", (w + 0.22, d + 0.22, 0.24), (0, 0, h - 0.02), "#f4f1ea", 0.03, root)
     box("fascia", (w + 0.86, d + 0.94, 0.12), (0, 0, h + 0.1), "#f4f1ea", 0.02, root)
     box("chimney", (0.6, 0.6, 2.0), (w / 2 - 1.1, d / 5, h + 1.3), tex_mat("bricks", "#9c4a3a", 1.0, 0.05), 0.02, root)
     box("chimneycap", (0.74, 0.74, 0.1), (w / 2 - 1.1, d / 5, h + 2.33), "#5a5a5a", 0.02, root)
@@ -641,11 +641,13 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
         box("doorpanel", (0.66, 0.05, 0.7 if pz < 1.5 else 0.62), (door_x, -d / 2 - 0.085, pz), mat(dc, 0.3), 0.02, root)
     box("doorframe", (1.28, 0.1, 2.34), (door_x, -d / 2 + 0.0, 1.51), "#f4f1ea", 0.02, root)
     prim("sphere", "knob", (door_x + 0.36, -d / 2 - 0.13, 1.4), mat("#e0b23a", 0.2), root, radius=0.055)
-    box("doorstep", (1.5, 0.5, 0.2), (door_x, -d / 2 - 0.28, 0.28), "#c9c4bb", 0.02, root)
+    box("doorstep", (1.5, 0.5, 0.24), (door_x, -d / 2 - 0.28, 0.29), "#c9c4bb", 0.02, root)
     box("porchlamp", (0.14, 0.12, 0.24), (door_x + 0.9, -d / 2 - 0.08, 2.3), mat("#ffd98a", 0.4, 2.5), 0.03, root)
     wins = [w / 3.2, -w / 3.2] if not garage else [w / 3.5]
     for wx in wins:
         for wz in ([1.7] if h < 4 else [1.6, 3.6]):
+            if garage and wz < 3:                            # the garage door is there: no ground-floor window (they flickered through each other)
+                continue
             box("win", (1.2, 0.1, 1.0), (wx, -d / 2 - 0.03, wz), glass_mat(), 0.0, root)
             box("winframe", (1.4, 0.1, 1.2), (wx, -d / 2 + 0.0, wz), "#f4f1ea", 0.02, root)
             box("mullion", (0.06, 0.13, 1.0), (wx, -d / 2 - 0.06, wz), "#f4f1ea", 0.0, root)
@@ -654,11 +656,10 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
             for sx in (-0.78, 0.78):
                 box("shutter", (0.28, 0.08, 1.1), (wx + sx, -d / 2 - 0.03, wz), roofc, 0.01, root)
     if garage:
-        box("garage", (2.6, 0.12, 2.2), (w / 4 + 0.2, -d / 2 - 0.02, 1.48), siding_mat("#f1eee6", 0.45), 0.02, root)
+        box("garage", (2.5, 0.12, 2.2), (w / 4 + 0.15, -d / 2 - 0.02, 1.48), siding_mat("#f1eee6", 0.45), 0.02, root)
         box("driveway", (2.8, 4.5, 0.04), (w / 4 + 0.2, -d / 2 - 2.25, 0.02), ground_mat("#b9b9b9", 1.5, 0.08, "concrete_floor_02", 0.5), 0, root)
-        for k in range(RNG.randint(0, 3)):
-            box("mbox", (0.6, 0.5, 0.45), (w / 4 + RNG.uniform(-0.5, 1.0), -d / 2 - 0.6 - RNG.uniform(0, 0.4), 0.23 + k * 0.45),
-                tex_mat("plain", "#c49a6c", 2, 0.3), 0.02, root)
+        for k in range(RNG.randint(0, 3)):                   # no stacked boxes any more (they looked odd); the draws keep the street layout the same
+            RNG.uniform(-0.5, 1.0); RNG.uniform(0, 0.4)
     if porch or fancy:
         box("porch", (w * 0.7, 1.8, 0.3), (0, -d / 2 - 0.9, 0.15), ground_mat("#b08860", 2, 0.1, "wood_floor", 0.6), 0.02, root)
         for px in (-w * 0.33, w * 0.33) if not fancy else (-w * 0.33, -w * 0.11, w * 0.11, w * 0.33):
@@ -1342,7 +1343,8 @@ class Char:
             step = int(w.get("step", 7)); amp = w.get("amp", 32); ph = sp.get("phase", 0)
             if sp.get("sneak"):
                 amp, step = 18, 10
-            for k, f in enumerate(range(f0, f1 + 1, step)):
+            self.key_pose(max(1, f0 - 1), (0, 0), (0, 0))     # standing still until the walk starts (no frozen mid-stride pose)
+            for k, f in enumerate(range(f0 + step // 2, f1 + 1, step)):
                 sgn = 1 if (k + ph) % 2 == 0 else -1
                 self.key_pose(f, (sgn * amp, -sgn * amp), (-sgn * amp * 0.8, sgn * amp * 0.8))
             self.key_pose(f1 + 4, (0, 0), (0, 0))
@@ -1355,6 +1357,11 @@ class Char:
                 lg.rotation_euler.x = math.radians(-90); lg.keyframe_insert("rotation_euler", index=0, frame=1)
         for sh in sp.get("shake", []):                       # effort: the whole body trembles, head bobs
             f0, f1 = frame(sh["from"]), frame(sh["to"]); x0 = self.root.location.x; a = sh.get("amp", 0.035)
+            ad = self.root.animation_data                    # where he is at that moment (not where his last walk ends)
+            if ad and ad.action:
+                for fc in fcurves_of(ad.action, getattr(ad, "action_slot", None)):
+                    if fc.data_path == "location" and fc.array_index == 0:
+                        x0 = fc.evaluate(f0)
             self.root.keyframe_insert("location", index=0, frame=max(1, f0 - 1))
             for k, f in enumerate(range(f0, f1, 2)):
                 self.root.location.x = x0 + (a if k % 2 else -a); self.root.keyframe_insert("location", index=0, frame=f)

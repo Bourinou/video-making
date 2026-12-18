@@ -2,7 +2,7 @@
 ears at scale 1 (use 0.8 for a big hare next to people).
 spec: at [x, y(, z)], rot (omit it when there is a path: he faces where he hops), scale, show,
       path [{from, to, start [x, y(, z)], end [x, y(, z)], hop (arc height, default 0.3), n (hops, default one per 0.33 s)}] (hops along the line; z may
-        rise, e.g. a leap onto a counter), headTurn [{at, y}] (degrees, +y = to his left), earFlick [{at}], holds [{item: cake|mail|recorder|none, from, to}] (an item in both paws, arms come up),
+        rise, e.g. a leap onto a counter), headTurn [{at, y}] (degrees, +y = to his left), earFlick [{at}], holds [{item: cake|mail|recorder|none, from, to}], carry "<tag>" (a point in his paws a track prop follows) (an item in both paws, arms come up),
         style 1 | 2 | 3 (cute / white buck-tooth bunny / real hare), stare true (default): never moves except the idle breathing, nose and ear twitch."""
 import math
 
@@ -80,6 +80,8 @@ def build(spec):
             box("eartip", (ew + 0.002, 0.057, 0.13), (0, 0, eh - 0.055), mat(st["tip"], 0.7), 0.012, e)
         ears.append(e)
     arms = [o for o in pitch.children if o.name.startswith("harearm")]
+    if spec.get("carry"):                                                 # a point in his paws a `track` prop can follow (carry: "<tag>")
+        cy = empty("harecarry", (0, -0.40, 0.08), 0, pitch); cy["carry"] = spec["carry"]
     for hd in spec.get("holds", []):                                     # an item in both paws between two moments (arms come up)
         g = empty("hareheld", (0, -0.40, 0.20), 0, pitch)
         if hd["item"] == "cake":

@@ -109,4 +109,8 @@ Animation fields: walk, sneak, turns, head, armRaise, wave, hops, faces, show. S
 | `track` (prop) | A Sculta model (`model`: cake, mug...) that follows `keys [{at, pos, rot}]`: carry an object away (a stolen cake) | `{"type":"track","model":"cake","keys":[...],"scale":0.9}` |
 | hare `holds` item `none` | Arms up, nothing in the paws (when a `track` prop is carried instead) | `"holds":[{"item":"none","from":L(7,0.02)}]` |
 | clawd `lookDown` | `[{from, to, deg}]` Clawd nods forward to look at something at his feet | `"lookDown":[{"from":L(20),"to":L(22),"deg":22}]` |
+| swingdoor `interior` | `{wall}`: cuts a real doorway into the house walls behind the door (hides the painted door, the doorstep) and builds a lit hall behind it (floor, stairs, console, lamp, picture), so an open door shows the inside instead of a black panel | `"interior":{"wall":"#e8d3b9"}` |
+| hare `carry` + track `follow` | hare `"carry":"cake"` puts an anchor in his paws; a `track` prop with `"follow":{"tag":"cake","from":L(7),"dur":0.22}` slides into the paws over `dur` and then moves with him (no teleport) | set in the project's `make_scene.py` |
+| clawd `turns` | `[{at, rot, dur}]` Clawd turns on the spot (absolute heading, degrees) | `"turns":[{"at":L(7,0.35),"rot":70,"dur":0.3}]` |
+| check_zfight.py | `blender --background <blend> --python blender/check_zfight.py -- [frame]` lists boxes whose faces share a plane (flicker when the camera moves). Many hits are harmless (round bushes, side-by-side stripes): look for walls, frames, windows, doors | |
 | shot `orbit`, `shake`, `lens2`, `ease` | Camera moves: `orbit` degrees around the look point, hand-held `shake` (metres), zoom to `lens2`, eased push | `cam(12, 0, ..., orbit=55, shake=0.05)` |

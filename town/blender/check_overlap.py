@@ -1,11 +1,12 @@
-"""Finds characters (and Clawd) that pass through each other: compares the boxes of every body part of every visible pair,
+"""Finds characters (and Clawd, and the hares) that pass through each other: compares the boxes of every body part of every visible pair,
 every 6 frames. Run by `run.py check`. A hit = move them apart."""
 import bpy, json, sys
 from mathutils import Vector
 proj = sys.argv[sys.argv.index("--") + 1]
 S = json.load(open(proj + "/scene.json")); sc = bpy.context.scene
 ids = [c["id"] for c in S["characters"]]
-roots = [bpy.data.objects[i] for i in ids if i in bpy.data.objects] + [o for o in bpy.data.objects if o.name.startswith("clawd") and not o.name.startswith("clawdbody")]
+roots = [bpy.data.objects[i] for i in ids if i in bpy.data.objects] + [o for o in bpy.data.objects if o.name.startswith("clawd") and not o.name.startswith("clawdbody")] \
+    + [o for o in bpy.data.objects if o.type == "EMPTY" and (o.name == "hare" or o.name.startswith("hare.")) ]
 def kids(o):
     out = []
     for c in o.children:

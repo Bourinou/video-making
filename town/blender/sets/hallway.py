@@ -20,8 +20,8 @@ def build(spec):
     box("skirt", (6.0, 0.06, 0.22), (ox, oy + 2.92, 0.21), "#ffffff", 0.01)
     # door frame (white) around the opening, standing proud of the wall
     for sx in (-1, 1):
-        box("jamb", (0.14, 0.4, 2.2), (ox + sx * 0.57, oy + 3.1, 1.2), "#ffffff", 0.01)
-    box("lintel", (1.28, 0.4, 0.14), (ox, oy + 3.1, 2.27), "#ffffff", 0.01)
+        box("jamb", (0.16, 0.4, 2.22), (ox + sx * 0.57, oy + 3.1, 1.21), "#ffffff", 0.01)
+    box("lintel", (1.3, 0.42, 0.14), (ox, oy + 3.1, 2.26), "#ffffff", 0.01)
     box("daylight", (3.2, 0.05, 3.6), (ox, oy + 3.62, 1.6), mat(spec.get("outside", "#fff3d6"), 0.9, spec.get("glow", 3.2)), 0)
     # left wall: coat rack with coats and a hat shelf
     box("rackboard", (0.08, 1.8, 0.18), (ox - 3.06, oy + 1.2, 1.9), "#5b3a1e", 0.01)
