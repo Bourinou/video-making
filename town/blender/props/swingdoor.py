@@ -75,9 +75,9 @@ def interior(spec, hx, hy, hz, w, h):
     for sx, xx in ((-1, x0), (1, x1)):
         box("hallside", (0.03, y1 - y0 - 2 * e, z1 - z0), (xx - sx * (e + 0.015), (y0 + y1) / 2, (z0 + z1) / 2), wm, 0)
     fy = y0 + e + 0.015                                            # inner face of the front wall, up to the doorway's jambs
-    box("hallfront", (gx0 + 0.002 - (x0 + e), 0.03, z1 - z0), ((x0 + e + gx0 + 0.002) / 2, fy, (z0 + z1) / 2), wm, 0)
-    box("hallfront", (x1 - e - (gx1 - 0.002), 0.03, z1 - z0), ((gx1 - 0.002 + x1 - e) / 2, fy, (z0 + z1) / 2), wm, 0)
-    box("hallfront", (gx1 - gx0 - 0.004, 0.03, z1 - e - (gz1 - 0.002)), (cx, fy, (gz1 - 0.002 + z1 - e) / 2), wm, 0)
+    hf = box("hallfront", (x1 - x0 - 2 * e, 0.03, z1 - z0), ((x0 + x1) / 2, fy, (z0 + z1) / 2), wm, 0)   # one piece, so the wall texture runs on
+    hc = _cutter("hallfrontcut", (gx0 + 0.002, fy - 0.05, hz - 0.1), (gx1 - 0.002, fy + 0.05, gz1 - 0.002))
+    m = hf.modifiers.new("door", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = hc
     jy0, jy1 = face + 0.05, y0 + 0.045                             # jambs: the doorway's sides inside the wall, behind the door frame
     for xx in (gx0 + 0.0095, gx1 - 0.0095):
         box("doorreveal", (0.015, jy1 - jy0, gz1 - 0.002 - hz), (xx, (jy0 + jy1) / 2, hz + (gz1 - 0.002 - hz) / 2), TRIM, 0)
