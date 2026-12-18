@@ -122,6 +122,12 @@ def build(spec):
             elif o.name.startswith("knob"):
                 lo, hi = _bbox(o)
                 prim("sphere", "knob_in", ((lo[0] + hi[0]) / 2 - hinge.location.x, sy + 0.05, (lo[2] + hi[2]) / 2 - hinge.location.z), mat("#e0b23a", 0.2), hinge, radius=0.055)
+        metal = mat("#8d8880", 0.3)                         # three hinges: a knuckle on the axis, a leaf on the door, a leaf on the frame
+        hb = inside["bottom"] - hz
+        for zz in (hb + 0.25, hb + (inside["top"] - inside["bottom"]) / 2, inside["top"] - hz - 0.25):
+            prim("cyl", "hingeknuckle", (0.0, -0.004, zz), metal, hinge, radius=0.016, depth=0.11, vertices=12)
+            box("hingeleaf", (0.05, 0.004, 0.1), (0.027, -0.004, zz), metal, 0.0, hinge)
+            box("hingeframe", (0.045, 0.006, 0.1), (hinge.location.x - 0.027, hinge.location.y + 0.0265, hinge.location.z + zz), metal, 0.0)
         for o in inside["leaf"]:
             mw = o.matrix_world.copy(); o.parent = hinge; o.matrix_parent_inverse = hinge.matrix_world.inverted(); o.matrix_world = mw
     else:
