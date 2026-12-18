@@ -52,6 +52,17 @@ def interior(spec, hx, hy, hz, w, h):
     if not slab:
         print("WARN: swingdoor interior: no house door found"); return None
     dlo, dhi = _bbox(slab[0])
+    if opt.get("doorWidth"):                               # widen the house's door and its frame about the door's centre (a wider way in)
+        from mathutils import Matrix
+        k = opt["doorWidth"] / (dhi[0] - dlo[0]); c0 = (dlo[0] + dhi[0]) / 2
+        sm = Matrix.Translation((c0, 0, 0)) @ Matrix.Diagonal((k, 1, 1, 1)) @ Matrix.Translation((-c0, 0, 0))
+        frames = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("doorframe") and abs((_bbox(o)[0][0] + _bbox(o)[1][0]) / 2 - c0) < 0.3 and abs(_bbox(o)[0][1] - face) < 0.3]
+        for o in leaf + frames:
+            if o.name.startswith("knob"):                    # the knob keeps its shape: it only moves
+                o.matrix_world = Matrix.Translation(((sm @ o.matrix_world.translation) - o.matrix_world.translation)) @ o.matrix_world
+            else:
+                o.matrix_world = sm @ o.matrix_world
+        bpy.context.view_layer.update(); dlo, dhi = _bbox(slab[0])
     hx, w, h = dlo[0], dhi[0] - dlo[0], dhi[2] - hz; cx = hx + w / 2
     room = ([max(wlo[0] + 0.3, cx - 1.7), face + 0.25, hz], [min(whi[0] - 0.3, cx + 1.7), min(whi[1] - 0.3, face + opt.get("depth", 3.0)), hz + 2.75])
     gx0, gx1, gz1 = hx - 0.004, hx + w + 0.004, hz + h + 0.004            # the doorway: the door plus a hair of gap all round
