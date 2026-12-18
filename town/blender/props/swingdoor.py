@@ -12,6 +12,9 @@ from mathutils import Vector
 from __main__ import box, empty, frame, ground_mat, link, mat, prim, set_interp, show_keys, tex_mat, wall_mat
 
 
+TRIM = "#f4f1ea"
+
+
 def _bbox(o):
     cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
     return [min(c[i] for c in cs) for i in range(3)], [max(c[i] for c in cs) for i in range(3)]
@@ -45,7 +48,8 @@ def interior(spec, hx, hy, hz, w, h):
             continue
         lo, hi = _bbox(o); c = [(lo[i] + hi[i]) / 2 for i in range(3)]
         near = hx - 0.2 <= c[0] <= hx + w + 0.2 and face - 0.4 <= c[1] <= face + 0.4 and hz - 0.1 <= c[2] <= hz + h + 0.2
-        if near and (o.name.startswith(("door.", "doorpanel", "knob", "doorstep", "doorframe")) or o.name in ("door", "knob")):
+        lamp = o.name.startswith("porchlamp") and hx - 1.3 <= c[0] <= hx + w + 1.3 and abs(c[1] - face) < 0.4
+        if lamp or near and (o.name.startswith(("door.", "doorpanel", "knob", "doorstep", "doorframe")) or o.name in ("door", "knob")):
             o.hide_render = True; o.hide_viewport = True          # the painted door and its frame go: the doorway gets its own casing
         elif o is walls or (o.name.startswith("foundation") and lo[0] <= cx <= hi[0] and lo[1] <= face + 0.1 <= hi[1] and lo[2] < hz + 0.2 < hi[2] + 0.2):
             for k, cu in enumerate(cuts):
@@ -62,8 +66,8 @@ def interior(spec, hx, hy, hz, w, h):
     box("hallfront", (x1 - e - (hx + w + e), 0.03, z1 - z0), ((hx + w + e + x1 - e) / 2, fy, (z0 + z1) / 2), wm, 0)
     box("hallfront", (w + 2 * e, 0.03, z1 - e - (hz + h + e)), (cx, fy, (hz + h + e + z1 - e) / 2), wm, 0)
     for sx in (-1, 1):                                             # the doorway's own sides, painted
-        box("doorreveal", (0.02, 0.55 - 2 * e, h - e), (cx + sx * (w / 2 - e - 0.01), face + 0.02, hz + (h - e) / 2), wm, 0)
-    box("doorrevealtop", (w - 2 * e - 0.05, 0.55 - 2 * e - 0.01, 0.02), (cx, face + 0.02, hz + h - e - 0.01), wm, 0)
+        box("doorreveal", (0.02, 0.55 - 2 * e, h - e), (cx + sx * (w / 2 - e - 0.01), face + 0.02, hz + (h - e) / 2), TRIM, 0)
+    box("doorrevealtop", (w - 2 * e - 0.05, 0.55 - 2 * e - 0.01, 0.02), (cx, face + 0.02, hz + h - e - 0.01), TRIM, 0)
     bx = (x0 + x1) / 2; by = y1 - 0.05
     box("skirtb", (x1 - x0 - 0.05, 0.03, 0.14), (bx, by - 0.01, hz + 0.07), "#ffffff", 0.005)
     box("hallrug", (1.1, 1.8, 0.02), (cx, (y0 + y1) / 2 - 0.1, hz + 0.012), tex_mat("plain", "#b5483a", 3, 0.0, 0.95, fabric="knitted_fleece"), 0.008)
@@ -77,10 +81,12 @@ def interior(spec, hx, hy, hz, w, h):
     box("lampshade", (0.3, 0.3, 0.22), (cx - 0.85, by - 0.22, hz + 1.26), mat("#ffe3a6", 0.6, 2.0), 0.02)
     for k in range(6):                                             # stairs going up along the side wall
         box("stair", (0.9, 0.3, 0.18 * (k + 1)), (x1 - 0.5, y1 - 0.45 - k * 0.3 if False else y0 + 0.55 + k * 0.3, hz + 0.09 * (k + 1)), wood, 0.01)
-    for sx in (-1, 1):                                             # casing around the doorway, proud of the wall (in front of the foundation too)
-        box("casing", (0.14, 0.07, h + 0.14), (cx + sx * (w / 2 + 0.07), face - 0.035, hz + (h + 0.14) / 2), "#f4f1ea", 0.01)
-    box("casingtop", (w, 0.07, 0.14), (cx, face - 0.035, hz + h + 0.07), "#f4f1ea", 0.01)
-    box("threshold", (w, 0.3, 0.02), (cx, face + 0.1, hz + 0.01), "#9a8f86", 0.004)
+    # one clean white frame: two side boards, a head board over them, a cap on top (same white as the jambs inside the doorway)
+    for sx in (-1, 1):
+        box("casing", (0.16, 0.07, h), (cx + sx * (w / 2 + 0.08), face - 0.035, hz + h / 2), TRIM, 0.008)
+    box("casingtop", (w + 0.32, 0.07, 0.18), (cx, face - 0.035, hz + h + 0.09), TRIM, 0.008)
+    box("casingcap", (w + 0.44, 0.11, 0.05), (cx, face - 0.055, hz + h + 0.205), TRIM, 0.008)
+    box("threshold", (w + 0.02, 0.36, 0.03), (cx, face + 0.08, hz + 0.015), "#cfc9bf", 0.006)
     ld = bpy.data.lights.new("hallight_in", "POINT"); ld.energy = opt.get("light", 70); ld.color = (1.0, 0.86, 0.66); ld.shadow_soft_size = 0.4
     lo = link(bpy.data.objects.new("hallight_in", ld)); lo.location = (cx, (y0 + y1) / 2, z1 - 0.35)
     return face
@@ -89,8 +95,8 @@ def interior(spec, hx, hy, hz, w, h):
 def build(spec):
     hx, hy, hz = spec["at"]; w = spec.get("w", 1.0); h = spec.get("h", 2.1); t = spec.get("t", 0.1); col = spec.get("color", "#7a3b2e")
     face = interior(spec, hx, hy, hz, w, h) if spec.get("interior") else None
-    if face is not None:                                     # the leaf sits inside the doorway, hinged on its outer edge: it never touches the casing
-        hx, hy, w, h = hx + 0.015, face - 0.005, w - 0.03, h - 0.015; y0 = t / 2
+    if face is not None:                                     # the leaf sits inside the doorway, hinged on its outer edge, above the sill: it never touches the frame
+        hx, hy, hz, w, h = hx + 0.04, face - 0.005, hz + 0.035, w - 0.08, h - 0.085; y0 = t / 2
     else:
         y0 = 0.0
     hinge = empty("swingdoor", (hx, hy, hz), 0)
