@@ -172,21 +172,38 @@ EYES = {
     "angry": lambda d: (oval_eyes(d, h=100, w=60, y=440, shine=False), brows(d, 50, y=300, length=180, width=34)),
     "sad": lambda d: (oval_eyes(d, h=130), brows(d, -26, y=250, length=120, width=20)),
 }
+EYES["content"] = EYES["smile"]; EYES["fear"] = EYES["scared"]
 
 
-def say_a(d):                                                   # "Pa-": wide open
-    open_mouth(d, [C - 115, 590, C + 115, 810])
+def say_a(d):                                                   # "Pa-": jaw dropped, wider than tall, top teeth and tongue (an A, not an O)
+    open_mouth(d, [C - 160, 590, C + 160, 800], teeth=True)
+
+
+def say_o(d):                                                   # surprise: a small round O
+    open_mouth(d, [C - 62, 620, C + 62, 790], tongue=False)
+
+
+def content(d):                                                 # idle: smiling with the mouth closed
+    oval_eyes(d, h=140); brows(d, -8, y=245, length=120, width=20)
+    d.arc([C - 150, 560, C + 150, 760], 20, 160, fill=INK, width=28)
+
+
+def fear(d):                                                    # scared, mouth closed (tight wavy line)
+    oval_eyes(d, h=165, w=55, look=(0, 6)); brows(d, -30, y=230, length=120, width=20)
+    pts = [(C - 130 + i * 26, 710 + (12 if i % 2 else -12)) for i in range(11)]
+    d.line(pts, fill=INK, width=22, joint="curve")
 
 
 def say_i(d):                                                   # "-trick": a wide open smile (like grin's mouth, a bit flatter): top teeth, tongue
     smile_mouth(d, w=230, y0=600, h=170)
 
 
-FACES = {"flat": flat, "laugh": laugh, "smile": smile, "grin": grin, "talk": talk, "shock": shock, "scared": scared, "worried": worried,
+FACES = {"content": content, "fear": fear, "flat": flat, "laugh": laugh, "smile": smile, "grin": grin, "talk": talk, "shock": shock, "scared": scared, "worried": worried,
          "angry": angry, "sly": sly, "sad": sad, "mayor_smile": mayor_smile, "mayor_flat": mayor_flat, "mayor_shock": mayor_shock}
 for _n, _e in EYES.items():
     FACES[f"{_n}_say"] = (lambda e: lambda d: (e(d), say_a(d)))(_e)
     FACES[f"{_n}_sayi"] = (lambda e: lambda d: (e(d), say_i(d)))(_e)
+    FACES[f"{_n}_o"] = (lambda e: lambda d: (e(d), say_o(d)))(_e)
 
 
 def main():
