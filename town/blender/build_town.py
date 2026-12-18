@@ -634,7 +634,7 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
     roof.data.materials.append(tex_mat("shingles", roofc, 1.5, 0.05)); roof.data.materials.append(wm)
     for pi in (2, 3):                                        # gable ends are wall, not roof
         roof.data.polygons[pi].material_index = 1
-    door_x = -w / 4 if garage else 0
+    door_x = -w / 3 if garage else 0                        # garage houses: door to the left, window between door and garage
     dc = "#7a3b2e" if i % 2 else "#2f4858"
     box("door", (1.0, 0.12, 2.1), (door_x, -d / 2 - 0.02, 1.43), mat(dc, 0.35), 0.03, root)
     for pz in (0.95, 1.95):
@@ -642,12 +642,10 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
     box("doorframe", (1.28, 0.1, 2.34), (door_x, -d / 2 + 0.0, 1.51), "#f4f1ea", 0.02, root)
     prim("sphere", "knob", (door_x + 0.36, -d / 2 - 0.13, 1.4), mat("#e0b23a", 0.2), root, radius=0.055)
     box("doorstep", (1.5, 0.5, 0.24), (door_x, -d / 2 - 0.28, 0.29), "#c9c4bb", 0.02, root)
-    box("porchlamp", (0.14, 0.12, 0.24), (door_x + 0.9, -d / 2 - 0.08, 2.3), mat("#ffd98a", 0.4, 2.5), 0.03, root)
-    wins = [w / 3.2, -w / 3.2] if not garage else [w / 3.5]
+    box("porchlamp", (0.14, 0.12, 0.24), (door_x + 0.8, -d / 2 - 0.08, 2.47), mat("#ffd98a", 0.4, 2.5), 0.03, root)
+    wins = [w / 3.2, -w / 3.2] if not garage else [-0.35]
     for wx in wins:
         for wz in ([1.7] if h < 4 else [1.6, 3.6]):
-            if garage and wz < 3:                            # the garage door is there: no ground-floor window (they flickered through each other)
-                continue
             box("win", (1.2, 0.1, 1.0), (wx, -d / 2 - 0.03, wz), glass_mat(), 0.0, root)
             box("winframe", (1.4, 0.1, 1.2), (wx, -d / 2 + 0.0, wz), "#f4f1ea", 0.02, root)
             box("mullion", (0.06, 0.13, 1.0), (wx, -d / 2 - 0.06, wz), "#f4f1ea", 0.0, root)
@@ -656,8 +654,16 @@ def house(x, y, i=0, w=6.0, d=5.0, h=3.4, rot=0, porch=False, garage=None, fancy
             for sx in (-0.78, 0.78):
                 box("shutter", (0.28, 0.08, 1.1), (wx + sx, -d / 2 - 0.03, wz), roofc, 0.01, root)
     if garage:
-        box("garage", (2.5, 0.12, 2.2), (w / 4 + 0.15, -d / 2 - 0.02, 1.48), siding_mat("#f1eee6", 0.45), 0.02, root)
-        box("driveway", (2.8, 4.5, 0.04), (w / 4 + 0.2, -d / 2 - 2.25, 0.02), ground_mat("#b9b9b9", 1.5, 0.08, "concrete_floor_02", 0.5), 0, root)
+        gx, gw, gh = w / 2 - 1.25, 2.2, 2.2                    # a real sectional garage door: plain panels, grooves, a top row of windows, a trim frame
+        box("garage", (gw, 0.12, gh), (gx, -d / 2 - 0.02, 0.38 + gh / 2), mat("#e4e1da", 0.5), 0.01, root)
+        for k in range(1, 4):
+            box("garagegroove", (gw - 0.08, 0.012, 0.035), (gx, -d / 2 - 0.085, 0.38 + k * gh / 4), "#b9b5ad", 0.0, root)
+        for k in range(4):
+            box("garagewin", (0.38, 0.012, 0.22), (gx - 0.75 + k * 0.5, -d / 2 - 0.085, 0.38 + gh * 0.86), glass_mat(), 0.0, root)
+        for sx in (-1, 1):
+            box("garagetrim", (0.12, 0.16, gh + 0.06), (gx + sx * (gw / 2 + 0.06), -d / 2 - 0.02, 0.38 + gh / 2 + 0.03), "#f4f1ea", 0.01, root)
+        box("garagetrim", (gw + 0.36, 0.16, 0.12), (gx, -d / 2 - 0.02, 0.38 + gh + 0.12), "#f4f1ea", 0.01, root)
+        box("driveway", (2.8, 4.5, 0.04), (w / 2 - 1.25, -d / 2 - 2.25, 0.02), ground_mat("#b9b9b9", 1.5, 0.08, "concrete_floor_02", 0.5), 0, root)
         for k in range(RNG.randint(0, 3)):                   # no stacked boxes any more (they looked odd); the draws keep the street layout the same
             RNG.uniform(-0.5, 1.0); RNG.uniform(0, 0.4)
     if porch or fancy:
@@ -1366,7 +1372,7 @@ class Char:
             for k, f in enumerate(range(f0, f1, 2)):
                 self.root.location.x = x0 + (a if k % 2 else -a); self.root.keyframe_insert("location", index=0, frame=f)
                 if self.neck is not self.head:
-                    self.neck.rotation_euler.x = math.radians(10 if k % 4 < 2 else -4); self.neck.keyframe_insert("rotation_euler", index=0, frame=f)
+                    self.neck.rotation_euler.x = math.radians(2.5 if k % 4 < 2 else -1.0); self.neck.keyframe_insert("rotation_euler", index=0, frame=f)   # a small shiver, not a nod
             self.root.location.x = x0; self.root.keyframe_insert("location", index=0, frame=f1)
             if self.neck is not self.head:
                 self.neck.rotation_euler.x = 0; self.neck.keyframe_insert("rotation_euler", index=0, frame=f1)

@@ -158,8 +158,35 @@ def laugh(d):
         d.ellipse([cx - 24, 470, cx + 24, 540], fill=(120, 190, 255, 255))
 
 
+# ---- talking without changing the eyes: the same eyes and brows as a face, with a speaking mouth (<face>_say "a", <face>_sayi "i")
+EYES = {
+    "flat": lambda d: oval_eyes(d),
+    "smile": lambda d: (oval_eyes(d, h=140), brows(d, -8, y=245, length=120, width=20)),
+    "grin": lambda d: [d.arc([cx - 75, 360, cx + 75, 480], 200, 340, fill=INK, width=30) for cx in (C - 165, C + 165)],
+    "talk": lambda d: oval_eyes(d, h=140),
+    "shock": lambda d: (ring_eyes(d), brows(d, -22, y=215, length=130, width=22)),
+    "scared": lambda d: (oval_eyes(d, h=165, w=55, look=(0, 6)), brows(d, -30, y=230, length=120, width=20)),
+    "worried": lambda d: (oval_eyes(d, h=135), brows(d, -32, y=250, length=130, width=22),
+                          d.polygon([(C + 330, 230), (C + 300, 300), (C + 360, 300)], fill=(120, 190, 255, 255)),
+                          d.ellipse([C + 296, 270, C + 364, 340], fill=(120, 190, 255, 255))),
+    "angry": lambda d: (oval_eyes(d, h=100, w=60, y=440, shine=False), brows(d, 50, y=300, length=180, width=34)),
+    "sad": lambda d: (oval_eyes(d, h=130), brows(d, -26, y=250, length=120, width=20)),
+}
+
+
+def say_a(d):                                                   # "Pa-": wide open
+    open_mouth(d, [C - 115, 590, C + 115, 810])
+
+
+def say_i(d):                                                   # "-trick": wide and flat, teeth showing
+    open_mouth(d, [C - 135, 650, C + 135, 750], tongue=False, teeth=True)
+
+
 FACES = {"flat": flat, "laugh": laugh, "smile": smile, "grin": grin, "talk": talk, "shock": shock, "scared": scared, "worried": worried,
          "angry": angry, "sly": sly, "sad": sad, "mayor_smile": mayor_smile, "mayor_flat": mayor_flat, "mayor_shock": mayor_shock}
+for _n, _e in EYES.items():
+    FACES[f"{_n}_say"] = (lambda e: lambda d: (e(d), say_a(d)))(_e)
+    FACES[f"{_n}_sayi"] = (lambda e: lambda d: (e(d), say_i(d)))(_e)
 
 
 def main():
