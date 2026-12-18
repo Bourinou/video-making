@@ -4,7 +4,7 @@
   tools/run.py <slug> check            # automatic shot check only (blocked / inside / face away / hidden)
   tools/run.py <slug> stills [frames]  # check frames + stills/contact_sheet.jpg (captions drawn in); default = 1 per shot
   tools/run.py <slug> estimate         # times 4 real full-quality frames -> how long `final` will take
-  tools/run.py <slug> preview          # half-size quick video -> output/<slug>_preview.mp4
+  tools/run.py <slug> preview          # half-size quick video -> output/<slug>_preview.mp4 (--start/--end: re-render only those frames)
   tools/run.py <slug> final            # full 1080x1920 video -> output/<slug>.mp4
   tools/run.py <slug> final --start 120 --end 210   # re-render only those frames, then re-assemble
   tools/run.py <slug> assemble         # re-assemble video from existing frames (after audio/caption changes)
@@ -311,7 +311,7 @@ def main():
     elif a.step == "stills":
         stills(proj, a.frames)
     elif a.step == "preview":
-        render(proj, False)
+        render(proj, False, a.start, a.end)
     elif a.step == "final":
         render(proj, True, a.start, a.end)
     else:

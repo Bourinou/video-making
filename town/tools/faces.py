@@ -178,8 +178,8 @@ def say_a(d):                                                   # "Pa-": wide op
     open_mouth(d, [C - 115, 590, C + 115, 810])
 
 
-def say_i(d):                                                   # "-trick": wide and flat, teeth showing
-    open_mouth(d, [C - 135, 650, C + 135, 750], tongue=False, teeth=True)
+def say_i(d):                                                   # "-trick": a wide open smile (like grin's mouth, a bit flatter): top teeth, tongue
+    smile_mouth(d, w=230, y0=600, h=170)
 
 
 FACES = {"flat": flat, "laugh": laugh, "smile": smile, "grin": grin, "talk": talk, "shock": shock, "scared": scared, "worried": worried,
