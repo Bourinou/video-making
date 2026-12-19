@@ -27,7 +27,6 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`office`](docs/office.md) — night office desk at desk-toy scale: `op_`, `wood`, `slab`, `tube`, `soft`, `rotary_phone`, `printer`, `chair_back`, `book`, `wire_glass`, `brick`, `desk_edge`, `night_office`, `buzz`
 - [`pord`](docs/pord.md) — peeking and suspicious faces: `curtain`, `squint`, `sus_brows`, `roll`, `link_lights`
 - [`reveal`](docs/reveal.md) — viewport-to-render wave + Poly Haven loaders: `reveal_group`, `reveal_key`, `solid_wrap`, `wrap_all`, `ph_tex`, `ph_model`, `ph_world`, `reveal_world`, `fly`, `fly_out`, `hdri_sun`
-- [`rides`](docs/rides.md) — vehicles I ride, Sculta models in `clawdlib/models`: `ride` (skateboard, pogo, jetpack, ball, trampoline), `jetpack`, `flame_key`, `trampoline`, `roll`, `lean`
 - [`viewport`](docs/viewport.md) — Blender viewport look + the default cube that turns into Clawd: `seg`, `backdrop`, `grid_floor`, `cam_gizmo`, `light_gizmo`, `outline`, `morph_rig`, `shape`, `wink`, `stage_lights`
 - [`water`](docs/water.md) — drinks and duck-scale sets: `clear_mat`, `water_mat`, `planks`, `bricks`, `stars_mat`, `lathe`, `bottle`, `glass`, `chair`, `world`, `starry_stage`, `home`, `garden`
 - [`xmas`](docs/xmas.md) — Christmas props (also in `from clawdlib import *`): `santa_hat`, `fireplace`, `flicker`, `gift`, `xmas_tree`, `sparkle`, `stripes`, `wreath`, `candle`, `cookies`, `cozy_room`, `cozy_tick`
