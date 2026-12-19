@@ -19,37 +19,39 @@ def _sticker_outline(im, r=5):
     return Image.alpha_composite(ol, im)
 
 
+def _bez(p0, p1, p2, p3, n=24):
+    return [tuple((1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * e for a, b, c, e in zip(p0, p1, p2, p3)) for u in (i / n for i in range(n + 1))]
+
+
 def hat_sticker(w):
-    """Santa hat w px wide (band width): red cap flopping to the right, white fluffy band, pompom. Returns (RGBA, band centre in the image)."""
-    s = SS; bw = int(w * s); bh = int(bw * 0.24); iw, ih = int(bw * 1.35), int(bw * 1.0)
+    """Santa hat w px wide (band width): a round red cap leaning to the left, its tail folded down the front to a pompom that rests
+    above the left end of the white fluffy band (nothing sticks out past the band). Returns (RGBA, band centre in the image)."""
+    s = SS; bw = int(w * s); bh = int(bw * 0.24); iw, ih = int(bw * 1.12), int(bw * 1.0)
     im = Image.new("RGBA", (iw, ih), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     bx0 = int(bw * 0.06); by = int(ih * 0.72)                                  # band top-left
-    red, dark = (196, 16, 30, 255), (150, 8, 20, 255)
-    # cap: a bulging cone from the band up, its tip flopping down to the right
-    tip = (bx0 + bw * 1.12, by - bh * 0.35)
-    pts = [(bx0 + bw * 0.04, by + 4)]
-    for i in range(0, 21):                                                     # left/top curve
-        u = i / 20; x = bx0 + bw * (0.04 + 0.55 * u); y = by - bh * (0.2 + 1.8 * math.sin(PI * u * 0.62))
-        pts.append((x, y))
-    for i in range(0, 13):                                                     # over the top towards the tip
-        u = i / 12; x = bx0 + bw * (0.59 + (tip[0] - bx0 - bw * 0.59) / bw * u); y = by - bh * 1.68 * (1 - u) + (tip[1] - by + 0) * u * 1.0 - bh * 0.5 * math.sin(PI * u)
-        pts.append((x, y))
-    pts += [(tip[0] + bh * 0.1, tip[1] + bh * 0.25), (bx0 + bw * 0.86, by - bh * 0.9), (bx0 + bw * 0.97, by + 4)]
-    d.polygon(pts, fill=red)
-    d.line([(bx0 + bw * 0.62, by - bh * 1.5), (bx0 + bw * 0.86, by - bh * 0.95)], fill=dark, width=max(2, int(bh * 0.08)))   # a fold
+    red, dark, lite, white = (200, 18, 32, 255), (146, 8, 20, 255), (226, 52, 60, 255), (250, 250, 250, 255)
+    P = lambda x, y: (bx0 + bw * (1 - x), by + bw * y)                         # band units: x 0..1 from the band's right end, y up = negative
+    # cap: one smooth dome, higher on the left of centre
+    d.polygon(_bez(P(0.03, 0.03), P(0.04, -0.28), P(0.24, -0.47), P(0.56, -0.47)) + _bez(P(0.56, -0.47), P(0.80, -0.47), P(0.97, -0.30), P(0.97, 0.03)), fill=red)
+    d.line(_bez(P(0.15, -0.20), P(0.21, -0.32), P(0.33, -0.39), P(0.47, -0.40)), fill=lite, width=int(bw * 0.022), joint="curve")    # sheen
+    d.line(_bez(P(0.60, -0.45), P(0.76, -0.41), P(0.86, -0.31), P(0.885, -0.17)), fill=dark, width=int(bw * 0.014), joint="curve")   # the folded tail
     # fluffy band: a rounded bar with a scalloped edge
-    d.rounded_rectangle((bx0, by, bx0 + bw, by + bh), radius=bh // 2, fill=(250, 250, 250, 255))
+    d.rounded_rectangle((bx0, by, bx0 + bw, by + bh), radius=bh // 2, fill=white)
     n = 16
     for i in range(n + 1):
         x = bx0 + bw * i / n; r = bh * 0.2
-        for y in (by + r * 0.6, by + bh - r * 0.6): d.ellipse((x - r, y - r, x + r, y + r), fill=(250, 250, 250, 255))
+        for y in (by + r * 0.6, by + bh - r * 0.6): d.ellipse((x - r, y - r, x + r, y + r), fill=white)
     d.line([(bx0 + bh * 0.4, by + bh * 0.72), (bx0 + bw - bh * 0.4, by + bh * 0.72)], fill=(222, 222, 228, 255), width=max(2, int(bh * 0.07)))
-    pr = bh * 0.55; d.ellipse((tip[0] - pr, tip[1] - pr * 0.6, tip[0] + pr, tip[1] + pr * 1.4), fill=(250, 250, 250, 255))
+    # pompom: a fluffy ball on the cap, with a thin dark rim so it reads on the red
+    cx, cy = P(0.875, -0.095); pr = bw * 0.082
+    for col, grow in ((dark, bw * 0.008), (white, 0)):
+        for k in range(10):
+            a = 2 * PI * k / 10; x = cx + pr * 0.62 * math.cos(a); y = cy + pr * 0.62 * math.sin(a); r = pr * 0.5 + grow
+            d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+        d.ellipse((cx - pr * 0.8, cy - pr * 0.8, cx + pr * 0.8, cy + pr * 0.8), fill=col)
     im = _sticker_outline(im, 3 * s)
     im = im.resize((iw // s, ih // s), Image.LANCZOS)
     return im, ((bx0 + bw / 2) / s, (by + bh / 2) / s)
-
-
 
 
 def holly(w):
