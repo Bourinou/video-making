@@ -1,0 +1,5 @@
+# skateboard for a 0.34 m Clawd: 0.5 m long (x), wheels touch z=0, grip top at z=0.05
+deck = box(0.36, 0.15, 0.012, at=(0,0,0.04)) | add(cyl(0.075, 0.012, segs=24, at=(0.18,0,0.04))) | add(cyl(0.075, 0.012, segs=24, at=(-0.18,0,0.04))) | mat("deck", color=(0.9,0.75,0.2), roughness=0.4)
+grip = box(0.34, 0.13, 0.004, at=(0,0,0.0485)) | mat("grip", color=(0.05,0.05,0.06), roughness=0.9)
+trucks = box(0.03, 0.1, 0.011, at=(0.16,0,0.027)) | mirror(x) | mat("truck", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+wheels = cyl(0.016, 0.024, axis=y, segs=20, at=(0.16,0.064,0.016)) | mirror(x) | mirror(y) | mat("wheel", color=(0.95,0.95,0.95), roughness=0.4)

@@ -1,0 +1,8 @@
+# pogo stick for a 0.34 m Clawd: tip at the origin, shaft up z, foot plate reaching back (+y) with its top at z=0.142, handle at z=0.27
+tip = cyl(0.024, 0.02, segs=20, at=(0,0,0.01)) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)
+rod = cyl(0.008, 0.11, segs=12, at=(0,0,0.075)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+spring = torus(0.016, 0.004, segs=16, at=(0,0,0.035)) | array(5, (0,0,0.02)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+shaft = cyl(0.017, 0.15, segs=16, at=(0,0,0.205)) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+plate = box(0.36, 0.24, 0.012, at=(0,0.11,0.136)) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+handle = cyl(0.01, 0.3, axis=x, segs=12, at=(0,0,0.27)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+grips = cyl(0.015, 0.06, axis=x, segs=12, at=(0.15,0,0.27)) | mirror(x) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)

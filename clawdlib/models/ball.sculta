@@ -1,0 +1,4 @@
+# circus ball, radius 0.15, centred on the origin: two raised bands show it rolling
+core = sphere(0.146, segs=40) | mat("ball", color=(0.15,0.4,0.9), roughness=0.3)
+band = torus(0.134, 0.016, segs=48) | mat("band", color=(1,1,1), roughness=0.3)
+band2 = torus(0.134, 0.016, segs=48) | rotate(90,0,0) | mat("band2", color=(0.95,0.8,0.1), roughness=0.3)
