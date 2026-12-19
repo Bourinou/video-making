@@ -39,3 +39,11 @@ Lessons:
 - Parts of one Sculta model that only touch (deck on trucks) must overlap or leave a hair of air, never share a face: the probe flickers on coplanar faces.
 - Meant overlaps to list in `CHECK_IGNORE`: running legs in the body's underside, feet in the soft mat, the mat laced in its frame, the pogo rod in its shaft.
 - A decor object scattered at random can sit on the path: drop the ones near it when the path is known.
+
+Rides built around real use (to drive with `packs/physics.py`):
+- `pogo_frame(parent, k)` → (root, set): a pogo I stand on, balanced: tip at the origin, foot bar `PF_H` above it under all four feet, a
+  grip beside each arm stub. `set(d, f)` keys the spring pressed by `d` metres (0..`PF_TRAVEL`): bar and grips slide down the rod, the coil shortens.
+- `skateboard(parent, k)` → (root, spin): the board with four separate wheels (each has a mark, so the turning shows). `spin(dist, f)` keys the
+  wheels for `dist` metres rolled so far: they never slip.
+- `hang_glider(parent, k, sail)` → (root, set): a `GLIDER_SPAN` wide delta wing over me, its frame a Sculta model, the cloth a billowed
+  mesh that flutters: `set(t, f, amp)` keys the flutter. I hang under it by the strap, arm stubs at the grips.

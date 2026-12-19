@@ -1,0 +1,5 @@
+# picture frame 0.62 x 0.82 m hanging on a wall that is the XZ plane at y=0 (the frame sticks out toward -y), origin at its centre.
+# canvas = the picture surface (give it an image), mount = the white passe-partout, moulding = the wooden frame
+moulding = box(0.62, 0.05, 0.82, at=(0,-0.025,0)) | cut(box(0.52, 0.06, 0.72, at=(0,-0.03,0))) | bevel(all, 0.006, segs=2) | mat("frame_wood", color=(0.25,0.15,0.08), roughness=0.4)
+mount = box(0.52, 0.006, 0.72, at=(0,-0.013,0)) | cut(box(0.36, 0.02, 0.52, at=(0,-0.013,0))) | mat("mount", color=(0.93,0.92,0.88), roughness=0.8)
+canvas = box(0.36, 0.004, 0.52, at=(0,-0.010,0)) | mat("canvas", color=(0.8,0.8,0.8), roughness=0.5)

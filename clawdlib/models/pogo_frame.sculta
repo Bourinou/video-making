@@ -1,0 +1,12 @@
+# pogo for a 0.34 m Clawd, balanced: the spring leg is under his centre, he stands on a foot bar (top z=0.2185) and two uprights rise
+# outside his arm stubs to the grips. Lower part (stays on the ground): tip, rod, spring. Upper part (slides down the rod, travel 0.07):
+# housing, collar, bar, pads, uprights, grips. Tip at the origin.
+tip = cyl(0.026, 0.02, segs=24, at=(0,0,0.01)) | bevel(all, 0.004, segs=2) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)
+rod = cyl(0.008, 0.185, segs=16, at=(0,0,0.1075)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+spring = torus(0.017, 0.0035, segs=24, at=(0,0,0.03)) | array(6, (0,0,0.02)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+housing = cyl(0.018, 0.138, segs=24, at=(0,0,0.211)) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+collar = cyl(0.025, 0.012, segs=24, at=(0,0,0.146)) | bevel(all, 0.003, segs=2) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+bar = box(0.66, 0.075, 0.014, at=(0,0,0.208)) | bevel(all, 0.005, segs=3) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+pads = box(0.40, 0.066, 0.004, at=(0,0,0.2165)) | mat("grip", color=(0.05,0.05,0.06), roughness=0.9)
+uprights = cyl(0.009, 0.19, segs=16, at=(0.305,0,0.305)) | mirror(x) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+grips = cyl(0.014, 0.10, axis=y, segs=20, at=(0.296,0,0.3885)) | bevel(all, 0.004, segs=2) | mirror(x) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)

@@ -73,6 +73,93 @@ def pogo(parent=None, k=1.0):
     return root, set_
 
 
+PF_H = 0.2185           # pogo_frame: feet above the tip, spring at rest
+PF_TRAVEL = 0.07        # pogo_frame: spring travel
+GLIDER_SPAN = 1.5
+
+
+def pogo_frame(parent=None, k=1.0):
+    """Balanced pogo for Clawd (model pogo_frame) -> (root, set): the spring leg is under his centre, he stands on the foot bar (PF_H above
+    the tip) and holds the two grips outside his arm stubs, so nothing hides his face. set(d, f) keys the spring compressed by d metres
+    (0..PF_TRAVEL): housing, bar, uprights and grips slide down the rod, the coil shortens. His feet are then PF_H - d above the tip."""
+    root, p = _load("pogo_frame", parent, k); up = [p[n] for n in ("housing", "collar", "bar", "pads", "uprights", "grips") if n in p]; sp = p.get("spring")
+
+    def set_(d, f):
+        d = max(0.0, min(PF_TRAVEL, d))
+        for o in up: o.location.z = -d; key(o, "location", f)
+        if sp: sc = (0.12 - d) / 0.12; sp.scale.z = sc; sp.location.z = 0.02 * (1 - sc); key(sp, "scale", f); key(sp, "location", f)
+    return root, set_
+
+
+def skateboard(parent=None, k=1.0):
+    """Skateboard whose wheels turn -> (root, spin): spin(dist, f) keys the four wheels for a board that has rolled dist metres along its
+    +X (wheel radius 0.016: they turn dist/0.016 rad). Long axis X, wheels touch z=0, feet at SKATE_H."""
+    root, p = _load("skateboard", parent, k); w = p.get("wheels"); wheels = []
+    if w:
+        bm = bmesh.new(); bm.from_mesh(w.data); seen = set(); isl = []
+        for v in bm.verts:
+            if v.index in seen: continue
+            st = [v]; grp = []; seen.add(v.index)
+            while st:
+                a = st.pop(); grp.append(a)
+                for e in a.link_edges:
+                    b = e.other_vert(a)
+                    if b.index not in seen: seen.add(b.index); st.append(b)
+            isl.append(grp)
+        for i, grp in enumerate(isl):
+            c = sum((v.co for v in grp), Vector()) / len(grp); ids = {v.index for v in grp}; nb = bmesh.new(); mp = {}
+            for v in grp: mp[v.index] = nb.verts.new(v.co - c)
+            for fc in bm.faces:
+                if fc.verts[0].index in ids: nb.faces.new([mp[v.index] for v in fc.verts]).smooth = True
+            o = from_bm("wheel", nb, w.data.materials[0], w.parent, w.matrix_local @ c, smooth=True); o.rotation_mode = "XYZ"; wheels.append(o)
+        bm.free(); bpy.data.objects.remove(w)
+        lm = mat("ride_wheel_mark", (40, 40, 44), 0.5)
+        for o in wheels: box("wmark", (0.006, 0.0245, 0.012), (0.009, 0, 0), lm, o, 0.001, 1)       # a core mark so the spin reads
+
+    def spin(dist, f):
+        for o in wheels: o.rotation_euler = (0, dist / 0.016, 0); key(o, "rotation_euler", f)
+    return root, spin
+
+
+def hang_glider(parent=None, k=1.0, sail=None):
+    """Hang glider (model glider_frame + a cloth sail built here) -> (root, set): Clawd hangs upright under it, feet at the origin, facing
+    -Y (the flight direction), the grips beside his arm stubs, 1.5 m span. set(t, f, amp) keys the sail's flutter (amp ~0.012 m).
+    sail: a cloth material (default: ripstop that lets the light through)."""
+    root, p = _load("glider_frame", parent, k); bm = bmesh.new(); N = 14; nose = Vector((0, -0.55, 0.632)); rows = []
+    for sx in (-1, 1):
+        tip = Vector((sx * 0.75, 0.35, 0.632)); tail = Vector((0, 0.45, 0.622)); g = []
+        for i in range(N + 1):
+            a = i / N; le = nose.lerp(tip, a); kl = nose.lerp(tail, a); row = []
+            for j in range(N + 1):
+                b = j / N; pt = le.lerp(kl, b); pt.z += 0.045 * math.sin(math.pi * b) * math.sin(math.pi * min(1.0, a * 1.15)) * (0.4 + 0.6 * a)      # billow between keel and leading edge
+                row.append(bm.verts.new(pt))
+            g.append(row)
+        for i in range(N):
+            for j in range(N):
+                q = (g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1])
+                try: bm.faces.new(q if sx > 0 else q[::-1])
+                except ValueError: pass
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    if sail is None:
+        sail = mat("ride_sailcloth", (238, 240, 235), 0.55, sheen=0.3); nt = sail.node_tree; pb = P_(sail); pb.inputs["Transmission Weight"].default_value = 0.0
+        tr = nt.nodes.new("ShaderNodeBsdfTranslucent"); tr.inputs["Color"].default_value = (*lin((255, 190, 120)), 1); mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.35
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"); nt.links.new(pb.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+        tc = nt.nodes.new("ShaderNodeTexCoord"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 7.0; wv.inputs["Distortion"].default_value = 0.0; nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+        cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = "CONSTANT"; cr.color_ramp.elements[0].color = (*lin((238, 240, 235)), 1); cr.color_ramp.elements[1].position = 0.62; cr.color_ramp.elements[1].color = (*lin((30, 120, 150)), 1)
+        nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], pb.inputs["Base Color"])
+    o = from_bm("glider_sail", bm, sail, root, (0, 0, 0), smooth=True); o.shape_key_add(name="Basis"); keys = []
+    for nm, ph_ in (("fa", 0.0), ("fb", math.pi / 2)):
+        sk = o.shape_key_add(name=nm); sk.slider_min, sk.slider_max = -1.0, 1.0; keys.append(sk)
+        for i, v in enumerate(o.data.vertices):
+            te = max(0.0, (v.co.y + 0.1) / 0.55) ** 2                                                    # only the trailing part flutters
+            sk.data[i].co.z = v.co.z + math.sin(9.0 * abs(v.co.x) + 5.0 * v.co.y + ph_) * te
+
+    def set_(t, f, amp=0.012, speed=26.0):
+        keys[0].value = amp * math.cos(speed * t); keys[1].value = amp * math.sin(speed * t)
+        for sk in keys: sk.keyframe_insert("value", frame=f)
+    return root, set_
+
+
 def trampoline(name, loc, k=1.0, parent=None):
     """Mini trampoline (0.64 m across) -> (root, mat). Feet at loc. The mat is a soft disc with a shape key: key_dip(mat, depth, f)
     sinks its centre by depth metres (negative = bulges up on the rebound)."""

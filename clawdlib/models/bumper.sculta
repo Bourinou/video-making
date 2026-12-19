@@ -1,0 +1,4 @@
+# padded end stop for a rolling ball: a steel rail on two posts with a thick rubber pad on its -x face; the pad face is at x=0, base at z=0
+posts = cyl(0.03, 0.26, segs=16, at=(0.09,0.5,0.13)) | mirror(y) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+rail = box(0.06, 1.3, 0.10, at=(0.09,0,0.22)) | bevel(all, 0.01, segs=2) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+pad = box(0.06, 1.2, 0.14, at=(0.03,0,0.22)) | bevel(all, 0.02, segs=3) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)
