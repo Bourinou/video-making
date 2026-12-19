@@ -23,33 +23,49 @@ def _bez(p0, p1, p2, p3, n=24):
     return [tuple((1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * e for a, b, c, e in zip(p0, p1, p2, p3)) for u in (i / n for i in range(n + 1))]
 
 
+def _fluff(d, pts, r, col):
+    """Fluffy fur edge: a bump of radius ~r at each point."""
+    for i, (x, y) in enumerate(pts):
+        q = r * (1.0 if i % 2 else 0.82); d.ellipse((x - q, y - q, x + q, y + q), fill=col)
+
+
 def hat_sticker(w):
-    """Santa hat w px wide (band width): a round red cap leaning to the left, its tail folded down the front to a pompom that rests
-    above the left end of the white fluffy band (nothing sticks out past the band). Returns (RGBA, band centre in the image)."""
-    s = SS; bw = int(w * s); bh = int(bw * 0.24); iw, ih = int(bw * 1.12), int(bw * 1.0)
-    im = Image.new("RGBA", (iw, ih), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    bx0 = int(bw * 0.06); by = int(ih * 0.72)                                  # band top-left
-    red, dark, lite, white = (200, 18, 32, 255), (146, 8, 20, 255), (226, 52, 60, 255), (250, 250, 250, 255)
-    P = lambda x, y: (bx0 + bw * (1 - x), by + bw * y)                         # band units: x 0..1 from the band's right end, y up = negative
-    # cap: one smooth dome, higher on the left of centre
-    d.polygon(_bez(P(0.03, 0.03), P(0.04, -0.28), P(0.24, -0.47), P(0.56, -0.47)) + _bez(P(0.56, -0.47), P(0.80, -0.47), P(0.97, -0.30), P(0.97, 0.03)), fill=red)
-    d.line(_bez(P(0.15, -0.20), P(0.21, -0.32), P(0.33, -0.39), P(0.47, -0.40)), fill=lite, width=int(bw * 0.022), joint="curve")    # sheen
-    d.line(_bez(P(0.60, -0.45), P(0.76, -0.41), P(0.86, -0.31), P(0.885, -0.17)), fill=dark, width=int(bw * 0.014), joint="curve")   # the folded tail
-    # fluffy band: a rounded bar with a scalloped edge
-    d.rounded_rectangle((bx0, by, bx0 + bw, by + bh), radius=bh // 2, fill=white)
-    n = 16
-    for i in range(n + 1):
-        x = bx0 + bw * i / n; r = bh * 0.2
-        for y in (by + r * 0.6, by + bh - r * 0.6): d.ellipse((x - r, y - r, x + r, y + r), fill=white)
-    d.line([(bx0 + bh * 0.4, by + bh * 0.72), (bx0 + bw - bh * 0.4, by + bh * 0.72)], fill=(222, 222, 228, 255), width=max(2, int(bh * 0.07)))
-    # pompom: a fluffy ball on the cap, with a thin dark rim so it reads on the red
-    cx, cy = P(0.875, -0.095); pr = bw * 0.082
-    for col, grow in ((dark, bw * 0.008), (white, 0)):
-        for k in range(10):
-            a = 2 * PI * k / 10; x = cx + pr * 0.62 * math.cos(a); y = cy + pr * 0.62 * math.sin(a); r = pr * 0.5 + grow
-            d.ellipse((x - r, y - r, x + r, y + r), fill=col)
-        d.ellipse((cx - pr * 0.8, cy - pr * 0.8, cx + pr * 0.8, cy + pr * 0.8), fill=col)
-    im = _sticker_outline(im, 3 * s)
+    """Santa hat w px wide (band width), like a phone filter's: a soft red cap humped to the right whose tail hangs down past the band's right
+    end to a fluffy pompom, a tall white fur band, soft shading, a thin outline. Returns (RGBA, band centre in the image)."""
+    s = SS; bw = int(w * s); bh = int(bw * 0.27); iw, ih = int(bw * 1.30), int(bw * 0.96)
+    bx0 = int(bw * 0.05); by = int(bw * 0.58)                                  # band top-left
+    P = lambda x, y: (bx0 + bw * x, by + bw * y)                               # band units: x 0..1 along the band, y up = negative
+    red, deep, white, grey = (205, 22, 34, 255), (132, 6, 18, 255), (252, 252, 252, 255), (214, 216, 226, 255)
+    grad = Image.linear_gradient("L").rotate(-28, resample=Image.BICUBIC).crop((48, 48, 208, 208)).resize((iw, ih), Image.BICUBIC)
+    # cap: hump on the right of centre, then the tail falls down the right side, outside the band
+    out = (_bez(P(0.03, 0.04), P(0.10, -0.22), P(0.36, -0.44), P(0.62, -0.43)) + _bez(P(0.62, -0.43), P(0.86, -0.42), P(1.06, -0.30), P(1.12, -0.02))
+           + _bez(P(1.12, -0.02), P(1.14, 0.06), P(1.13, 0.12), P(1.11, 0.17)) + [P(1.02, 0.17), P(0.99, 0.04)])
+    m = Image.new("L", (iw, ih), 0); ImageDraw.Draw(m).polygon(out, fill=255)
+    im = Image.new("RGBA", (iw, ih), (0, 0, 0, 0)); im.paste(Image.composite(Image.new("RGBA", (iw, ih), deep), Image.new("RGBA", (iw, ih), red), grad), (0, 0), m)
+    sh = Image.new("L", (iw, ih), 0); ds = ImageDraw.Draw(sh)                  # soft shadows: under the tail's fold and above the band
+    ds.line(_bez(P(0.70, -0.34), P(0.84, -0.30), P(0.95, -0.20), P(1.0, -0.03)), fill=110, width=int(bw * 0.03), joint="curve")
+    ds.line([P(0.02, -0.005), P(0.98, -0.005)], fill=120, width=int(bw * 0.045))
+    sh = sh.filter(ImageFilter.GaussianBlur(bw * 0.016)); hl = Image.new("L", (iw, ih), 0)
+    ImageDraw.Draw(hl).line(_bez(P(0.20, -0.16), P(0.28, -0.27), P(0.40, -0.34), P(0.54, -0.36)), fill=70, width=int(bw * 0.035), joint="curve")
+    hl = hl.filter(ImageFilter.GaussianBlur(bw * 0.02))
+    from PIL import ImageChops
+    im.paste(Image.new("RGBA", (iw, ih), (90, 0, 10, 255)), (0, 0), ImageChops.multiply(sh, m))
+    im.paste(Image.new("RGBA", (iw, ih), (255, 120, 120, 255)), (0, 0), ImageChops.multiply(hl, m))
+    # fur band and pompom: white with a soft grey underside, bumpy fur edges
+    fur = Image.new("L", (iw, ih), 0); df = ImageDraw.Draw(fur); r = bh * 0.085
+    df.rounded_rectangle((bx0, by, bx0 + bw, by + bh), radius=int(bh * 0.42), fill=255)
+    n = 26; edge = [(bx0 + bh * 0.3 + (bw - bh * 0.6) * i / n, y) for i in range(n + 1) for y in (by + r * 0.3, by + bh - r * 0.3)]
+    edge += [(x, by + bh * (0.25 + 0.5 * i / 4)) for i in range(5) for x in (bx0 + r * 0.3, bx0 + bw - r * 0.3)]
+    _fluff(df, edge, r, 255)
+    cx, cy = P(1.068, 0.215); pr = bw * 0.088
+    df.ellipse((cx - pr, cy - pr, cx + pr, cy + pr), fill=255)
+    _fluff(df, [(cx + pr * 0.95 * math.cos(2 * PI * k / 14), cy + pr * 0.95 * math.sin(2 * PI * k / 14)) for k in range(14)], pr * 0.24, 255)
+    shade = Image.new("L", (iw, ih), 0); dsd = ImageDraw.Draw(shade)
+    dsd.rounded_rectangle((bx0 + bh * 0.25, by + bh * 0.62, bx0 + bw - bh * 0.25, by + bh * 1.1), radius=int(bh * 0.2), fill=85)
+    dsd.ellipse((cx - pr * 0.8, cy + pr * 0.1, cx + pr * 1.1, cy + pr * 1.3), fill=85)
+    shade = shade.filter(ImageFilter.GaussianBlur(bw * 0.022))
+    im.paste(Image.composite(Image.new("RGBA", (iw, ih), grey), Image.new("RGBA", (iw, ih), white), shade), (0, 0), fur)
+    im = _sticker_outline(im, int(1.5 * s))
     im = im.resize((iw // s, ih // s), Image.LANCZOS)
     return im, ((bx0 + bw / 2) / s, (by + bh / 2) / s)
 

@@ -7,7 +7,7 @@ Plain Python + Pillow (no bpy) for the post step, plus one Blender helper. Born 
 - In a `scene.py`: `from clawdlib.packs.face_filter import screen_track` (Pillow is absent in Blender's Python; the module still imports).
 
 ## Stickers (RGBA images, drawn at 2× then shrunk, with a thin dark cut-out outline)
-- `hat_sticker(w)` → `(im, band_centre)`: flat Santa hat whose fur band is `w` px wide, round red cap leaning left, its tail folded down the front to a pompom above the band's left end (nothing sticks out past the band, so the frame edge never crops it). Scale it to ~1.06 × the head's width and paste the band centre a little above the head's top front edge, rotated like that edge.
+- `hat_sticker(w)` → `(im, band_centre)`: Santa hat like a phone filter's, its fur band `w` px wide: soft shaded red cap humped to the right, its tail hanging past the band's right end to a fluffy pompom, thin outline. The pompom sticks out ~0.16 × `w` on the right: scale the hat to ~0.9 × the head's width and shift it ~0.065 × that width to the left so the frame edge does not crop it; paste the band centre a little above the head's top front edge, rotated like that edge.
 - `holly(w)`: holly sprig, 3 leaves, 5 berries. `tree(w, lit)`: cartoon tree with a gold star and string lights; `lit` 0..1 shifts which bulbs glow (pass a value that loops). `bauble(w)`: hanging green bauble on a gold string, hang it by its top centre and swing it.
 - `paste_rot(base, sticker, anchor, at, ang)`: paste with the sticker's `anchor` point on `at`, rotated `ang` radians (clockwise on screen).
 - `snow(im, t, END)`: 90 falling flakes over an RGBA frame; whole falls and sways per `END`, so it loops.
