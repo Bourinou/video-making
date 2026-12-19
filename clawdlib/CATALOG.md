@@ -20,6 +20,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`cute`](docs/cute.md) — flat sticker-style cute props: `heart_curve`, `heart_balloon`, `balloon_mat`, `big_paw`, `stretch_arm`, `aim_arm`, `band_screen`
 - [`field`](docs/field.md) — night grass field, frog costume, dance helpers: `grass_mat`, `star_world`, `night_field`, `dancer_lights`, `frog_suit`, `legs_out`, `dance`
 - [`human`](docs/human.md) — realistic people from MPFB: `human`, `part`, `tint`, `place`, `bone`, `face`, `smile`, `ik`, `look_at`, `arms_rest`, `walk`, `legs_rest`, `flat`, `hair_strands`, `stubble`
+- [`lyric`](docs/lyric.md) — 3D kinetic-typography lyric videos and music-toy sets: `font`, `glow`, `flat`, `glass`, `word`, `ring_word`, `tube`, `grid_room`, `key_rgb`, `rail`, `drum_pad`, `ledge`, `bubble`, `vu_meter`, `letter_tile`, `cymbal`, `guitar_body`, `outline`, `neck`, `launchpad`, `piano`, `funnel`, `helix`, `helix_point`, `frame_photo`, `arc`, `Path`, `look_cam`, `look_key`
 - [`office`](docs/office.md) — night office desk at desk-toy scale: `op_`, `wood`, `slab`, `tube`, `soft`, `rotary_phone`, `printer`, `chair_back`, `book`, `wire_glass`, `brick`, `desk_edge`, `night_office`, `buzz`
 - [`pord`](docs/pord.md) — peeking and suspicious faces: `curtain`, `squint`, `sus_brows`, `roll`, `link_lights`
 - [`reveal`](docs/reveal.md) — viewport-to-render wave + Poly Haven loaders: `reveal_group`, `reveal_key`, `solid_wrap`, `wrap_all`, `ph_tex`, `ph_model`, `ph_world`, `reveal_world`, `fly`, `fly_out`, `hdri_sun`
