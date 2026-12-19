@@ -7,42 +7,20 @@ from mathutils import Vector
 from ..core import *
 
 
-def cycles(fps=30, size=(1080, 1920), samples=None, blur=0.5, exposure=0.0, view="Khronos PBR Neutral", bounces=6, noise=0.03):
-    """Use instead of render.setup(): Cycles on the GPU (OptiX, else CUDA, else CPU), adaptive sampling + denoiser, motion blur (blur =
-    shutter in frames, 0 = off), persistent data between frames. 'Khronos PBR Neutral' keeps base colours true (Clawd orange) and rolls
-    the highlights off; Standard clips them, AgX washes the orange. Env overrides for quick tests: SAMPLES, EXPO, VIEW, BLUR."""
-    r = SC.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = size; r.resolution_percentage = 100
-    r.fps = fps; r.film_transparent = False; r.image_settings.file_format = "PNG"; r.use_persistent_data = True
-    c = SC.cycles; dev = "CPU"
-    try:
-        pr = bpy.context.preferences.addons["cycles"].preferences
-        for kind in ("OPTIX", "CUDA"):
-            try:
-                pr.compute_device_type = kind; pr.get_devices()
-                gpus = [d for d in pr.devices if d.type == kind]
-                if gpus:
-                    for d in pr.devices: d.use = d.type == kind
-                    dev = "GPU"; break
-            except Exception: pass
-    except Exception as ex: print("cycles device skipped", ex)
-    c.device = dev; c.samples = int(os.environ.get("SAMPLES", samples or 96)); c.use_adaptive_sampling = True; c.adaptive_threshold = noise
-    c.use_denoising = True
-    for dn in ("OPTIX", "OPENIMAGEDENOISE"):
-        try: c.denoiser = dn; break
-        except Exception: pass
-    try: c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    except Exception: pass
-    c.max_bounces = bounces; c.diffuse_bounces = min(4, bounces); c.glossy_bounces = min(4, bounces); c.transmission_bounces = bounces; c.transparent_max_bounces = 8
-    c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6.0; c.blur_glossy = 0.5
-    sh = float(os.environ.get("BLUR", blur)); r.use_motion_blur = sh > 0; r.motion_blur_shutter = max(sh, 0.01)
-    r.motion_blur_position = "START"          # the shutter opens on the frame: a cut never smears into the shot before (see hold_cuts)
-    for v in (os.environ.get("VIEW", view), "Standard"):
-        try: SC.view_settings.view_transform = v; break
-        except Exception: pass
-    try: SC.view_settings.look = "None"
-    except Exception: pass
-    SC.view_settings.exposure = float(os.environ.get("EXPO", exposure))
-    print("view:", SC.view_settings.view_transform, "| cycles", dev, c.samples, "spp | blur", sh)
+def film(fps=30, blur=0.4, exposure=None):
+    """The film look inside the project's fixed render settings (render.setup: Eevee, 8 samples): adds motion blur (blur = shutter in
+    frames, 0 = off; 0.25 keeps moving text readable), the shutter opening on the frame so hold_cuts works."""
+    from .. import render
+    render.setup(fps) if exposure is None else render.setup(fps, exposure=exposure)
+    r = SC.render; r.use_motion_blur = blur > 0; r.motion_blur_shutter = max(blur, 0.01)
+    for o, k, v in ((r, "motion_blur_position", "START"), (SC.eevee, "motion_blur_steps", 1), (SC.eevee, "motion_blur_depth_scale", 100.0)):
+        try: setattr(o, k, v)
+        except Exception as ex: print("eevee setting skipped", k, ex)
+
+
+def cycles(fps=30, size=(1080, 1920), samples=None, blur=0.5, exposure=0.0, view=None, bounces=6, noise=0.03):
+    """Kept so older scenes still run: the project renders in Eevee only, so this is film() now (samples, view, bounces, noise ignored)."""
+    film(fps, blur)
 
 
 def imperfect(m, scale=40.0, bump=0.02, rough=0.08, smudge=0.0, seed=0.0):
@@ -129,7 +107,7 @@ def linear_keys(objs):
 def hold_cuts(objs, frames):
     """Motion blur and camera cuts: an object that jumps to another place on a cut (the camera, the hero, a light that follows him) would be
     smeared across the whole jump. frames = the first frame of each new shot: the key just before holds its value until the cut.
-    Needs the shutter to open on the frame (cycles() default, motion_blur_position START)."""
+    Needs the shutter to open on the frame (film() sets it: motion_blur_position START)."""
     fs = set(frames)
     for ob in objs:
         for idb in (ob, getattr(ob, "data", None)):

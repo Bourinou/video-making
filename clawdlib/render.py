@@ -3,13 +3,18 @@ import os
 from .core import *
 
 
+SAMPLES = 8      # fixed for every reel, like the engine (Eevee): a better picture comes from the scene (assets, lights, shaders, camera), never from here
+
+
 def setup(fps=30, size=(1080, 1920), samples=None, exposure=-1.8):
     """Portrait Instagram by default. Standard view transform + exposure -1.8 keeps colours true (Clawd orange); AgX washes them out.
-    Env overrides for quick tests: SAMPLES, EXPO, VIEW."""
-    r = SC.render; r.engine = "BLENDER_EEVEE"; r.resolution_x, r.resolution_y = size; r.resolution_percentage = 100
+    The engine and the sample count are fixed (Eevee, SAMPLES): the `samples` argument of older scenes and a SAMPLES variable are ignored.
+    PREVIEW=1 in the environment: half size (540x960), for a version the user only has to say yes or no to (tools/build.py --preview).
+    Env overrides for quick tests: EXPO, VIEW."""
+    r = SC.render; r.engine = "BLENDER_EEVEE"; r.resolution_x, r.resolution_y = size; r.resolution_percentage = 50 if os.environ.get("PREVIEW") else 100
     r.fps = fps; r.film_transparent = False; r.image_settings.file_format = "PNG"
     E = SC.eevee; RT = E.ray_tracing_options
-    for o, k, v in ((E, "taa_render_samples", int(os.environ.get("SAMPLES", samples or 8))), (E, "shadow_pool_size", "2048"), (E, "use_raytracing", True),
+    for o, k, v in ((E, "taa_render_samples", SAMPLES), (E, "shadow_pool_size", "2048"), (E, "use_raytracing", True),
                     (E, "ray_tracing_method", "SCREEN"), (RT, "resolution_scale", "2"), (RT, "screen_trace_quality", 1.0), (RT, "trace_max_roughness", 0.5),
                     (RT, "screen_trace_thickness", 0.2), (RT, "use_denoise", True), (E, "use_fast_gi", True), (E, "fast_gi_method", "GLOBAL_ILLUMINATION"),
                     (E, "fast_gi_resolution", "2"), (E, "fast_gi_ray_count", 4), (E, "fast_gi_step_count", 16), (E, "fast_gi_quality", 1.0), (E, "use_shadows", True),
