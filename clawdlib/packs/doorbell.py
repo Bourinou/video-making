@@ -9,8 +9,9 @@ from ..core import SC, COLL, empty, key
 OUT_W, OUT_H = 1080, 1920
 
 
-def glb(path, loc=(0, 0, 0), rz=0.0, scale=1.0, mats=None, parent=None, name=None):
-    """Import a .glb (a Sculta model) under one empty; mats = {glTF material name: Blender material} swaps materials by name."""
+def glb(path, loc=(0, 0, 0), rz=0.0, scale=1.0, mats=None, parent=None, name=None, worn=False):
+    """Import a .glb (a Sculta model) under one empty; mats = {glTF material name: Blender material} swaps materials by name.
+    worn=True: something a character wears (hat, bag): the probe then checks it does not go into the body it is parented to."""
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in bpy.data.objects if o not in before]
     root = empty(name or os.path.splitext(os.path.basename(path))[0], loc, parent)
@@ -19,6 +20,7 @@ def glb(path, loc=(0, 0, 0), rz=0.0, scale=1.0, mats=None, parent=None, name=Non
         for c in list(o.users_collection): c.objects.unlink(o)
         COLL.objects.link(o)
         if o.parent is None or o.parent not in new: o.parent = root
+        if worn and o.type == "MESH": o["worn"] = True
         if mats and o.type == "MESH":
             for s in o.material_slots:
                 if s.material:

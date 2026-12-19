@@ -2,8 +2,9 @@
 
 Import: `from clawdlib.packs.doorbell import glb, wide_camera, fisheye_frames`
 
-- `glb(path, loc, rz, scale, mats, parent, name)` → root empty: imports a `.glb` (a Sculta model: `npx -y sculta-3d eval --scene --out x.glb x.sculta`)
+- `glb(path, loc, rz, scale, mats, parent, name, worn=False)` → root empty: imports a `.glb` (a Sculta model: `npx -y sculta-3d eval --scene --out x.glb x.sculta`)
   under one empty; `mats = {glTF material name: Blender material}` swaps materials by their Sculta `mat("name")`. `scale` number or (x, y, z).
+  `worn=True` for something a character wears (hat, bag): its meshes get `o["worn"] = True` and the probe (`tools/check.py`) then fails when it goes into the body it is parented to, which it otherwise takes as built that way. Rest a hat on top of the block head (top at local z = 1.0, 1.2 × 0.8), never around it: a round shell cannot enclose the corners.
 - `wide_camera(name, pos, target, tan_v=2.5, size=(1620, 2160))`: Eevee has no fisheye camera, so render a wide perspective frame (vertical half-extent
   `tan_v` = tan of the half angle; adds the camera marker and sets the render size; pass the same size to `render.setup`).
 - `fisheye_frames(raw, out, frames, tan_v, radius=720, theta_max=68°, blur, tint, rim)`: remaps `raw/NNNN.png` to `out/NNNN.png` 1080×1920:

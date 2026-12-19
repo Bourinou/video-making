@@ -1,5 +1,6 @@
 """clawdlib.probe: scan an animated scene for clipping and teleports instead of rendering it; render.render() runs it when PROBE is set.
-Clipping: a mesh going into another on a visible frame (parts of one character only when the overlap grows). Jumps: an isolated spike
+Clipping: a mesh going into another on a visible frame (parts of one character only when the overlap grows, or when one of them is
+worn: o["worn"] = True, a hat that must not go into the head). Jumps: an isolated spike
 of movement away from camera cuts. Result in <out>/probe.json, read by tools/check.py."""
 import json, os
 import bpy, numpy as np
@@ -12,6 +13,7 @@ MAX_VERTS = 300          # vertices sampled per mesh for the inside test
 STEP = 2                 # clipping is tested every STEP frames
 FRAC = 0.2               # share of a mesh's sampled vertices inside the other one that counts as clipping
 GROW = 0.15              # ...when it is this much more than the pair's smallest overlap (parts of one character)
+WORN = 0.03              # share that counts for a worn thing (o["worn"] = True) going into the body of its own character: never by design
 
 
 def _root(o):
@@ -56,6 +58,7 @@ def run(out, nframes):
         if s: local[o.name] = s
     obs = [o for o in obs if o.name in local]
     root = {o.name: _root(o) for o in obs}
+    wears = {o.name: o.get("worn") for o in obs}
 
     def frac(a, b, f, Ma, Mb):
         """Share of a's sampled vertices inside b at frame f, tested in b's own space."""
@@ -108,14 +111,15 @@ def run(out, nframes):
     for (ia, ib), fs in meets.items():
         a, b = names[ia], names[ib]; same = root[a] == root[b]
         if still[a] and still[b]: continue                         # set dressing that never moves: checked by eye on the frames
-        if same and a not in deformed and b not in deformed:
+        worn = same and bool(wears[a]) != bool(wears[b])           # a worn thing (o["worn"] = True: hat, bag) against the body that wears it
+        if same and not worn and a not in deformed and b not in deformed:
             r0 = mats[b][1].inverted_safe() @ mats[a][1]
             if all(sum(abs(x - y) for ra, rb in zip(mats[b][f].inverted_safe() @ mats[a][f], r0) for x, y in zip(ra, rb)) < 1e-4 for f in tested):
                 continue                                          # built together, never moving against each other: by design
         vals = {f: max(frac(a, b, f, mats[a][f], mats[b][f]), frac(b, a, f, mats[b][f], mats[a][f])) for f in fs}
         shown = sum(1 for f in tested if seen[a][f] or seen[b][f])
         low = min(vals.values()) if len(fs) == shown else 0.0      # a visible frame where the boxes do not meet counts as 0
-        bad = [f for f, v in vals.items() if v >= FRAC and (not same or v - low >= GROW)]
+        bad = [f for f, v in vals.items() if v >= (WORN if worn else FRAC) and (not same or worn or v - low >= GROW)]
         if bad:
             clips[f"{a} / {b}"] = {"frames": [min(bad), max(bad)], "count": len(bad), "max": round(max(vals[f] for f in bad), 2), "roots": [root[a], root[b]]}
 
