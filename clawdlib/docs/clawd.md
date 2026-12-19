@@ -6,6 +6,7 @@ Import: `from clawdlib import *`
   - `paws=True`: two paws in front instead of side arm stubs, to grip an edge (set `paw_z` in `pose`).
   - `cap=True`: employee outfit — white cap, red brim and badge, worried eyebrows, two sweat drops.
 - `pose(ch, f, loc, rz, rx, eyes, look, up, mouth, arms, legs, sq, paw_z, drops)`: keys the whole rig at frame `f`. Call it every frame.
+- `Wiggle(fps, amount, arms, legs)` + `pose(..., wig=w.step(world_pos, rz, cut))`: optional, very slight follow-through (the body leans back from an acceleration and rocks upright, squashes a little on an impact, the arm stubs and each leg lag on their own springs). Off unless `wig` is passed, so older reels do not change. Feed `step` every frame in order; `cut=True` on the first frame of a new shot. On a ride, apply `w["lean"]` to the empty that carries me and the ride, and zero it in `w`.
   - `eyes`: `open | wide | puppy | closed | happy | sad` (`EYE` dict). `look` −1..1 sideways, `up` in U.
   - `mouth` 0..1 (use `talk(t, LINES)` from `core.py`), `arms=(left, right)` radians, `legs` swing, `sq` squash/stretch (1 = none).
   - `drops=(u, u)`: sweat drop progress 0..1 each, `None` = hidden. `AWAY`: park a character off-screen in shots where it must not appear.

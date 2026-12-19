@@ -1,0 +1,9 @@
+# hang glider for a 0.34 m Clawd standing at the origin facing -y (he flies toward -y): delta sail 1.07 m across above his head,
+# leading-edge tubes, keel, cross bar, two down-tubes ending in grips just above his arm stubs
+sail = cyl(0.62, 0.012, segs=3, at=(0,0,0)) | rotate(0,0,-90) | scale(1, 0.62, 1) | move(0, 0.06, 0.5) | mat("sail", color=(0.95,0.3,0.1), roughness=0.6)
+stripe = cyl(0.3, 0.004, segs=3, at=(0,0,0)) | rotate(0,0,-90) | scale(1, 0.62, 1) | move(0, 0.1, 0.508) | mat("band2", color=(0.95,0.8,0.1), roughness=0.5)
+edges = cyl(0.011, 0.8, axis=x, segs=12, at=(0,0,0)) | rotate(0,0,47) | move(0.268, -0.036, 0.5) | mirror(x) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+keel = cyl(0.009, 0.66, axis=y, segs=12, at=(0,0.02,0.488)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+cross = cyl(0.009, 0.7, axis=x, segs=12, at=(0,0.12,0.488)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+downs = cyl(0.007, 0.25, segs=12, at=(0.245,0.0,0.365)) | mirror(x) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+grips = cyl(0.013, 0.1, axis=y, segs=16, at=(0.245,0,0.238)) | mirror(x) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)

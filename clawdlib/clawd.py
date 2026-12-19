@@ -54,8 +54,11 @@ EYE = {"open": (1, 1, 0, 0), "wide": (1.15, 1.2, 0.1, 0), "puppy": (1.8, 1.4, 0.
 AWAY = (0, 60, -20)
 
 
-def pose(ch, f, loc, rz=0.0, rx=0.0, eyes="open", look=0.0, up=0.0, mouth=0.0, arms=(0.0, 0.0), legs=0.0, sq=1.0, paw_z=None, drops=None, brow=None, blush=0.0, fold=0.0):
-    r = ch["root"]; s = ch["s"]; r.location = loc; r.rotation_euler = (rx, 0, rz); r.scale = (s / math.sqrt(sq), s / math.sqrt(sq), s * sq)
+def pose(ch, f, loc, rz=0.0, rx=0.0, eyes="open", look=0.0, up=0.0, mouth=0.0, arms=(0.0, 0.0), legs=0.0, sq=1.0, paw_z=None, drops=None, brow=None, blush=0.0, fold=0.0, wig=None):
+    """wig: optional follow-through from Wiggle.step() (a little jelly: lean, squash, arms and legs that lag); None = the plain rigid pose."""
+    wl = wig["lean"] if wig else (0.0, 0.0); wa = wig["arms"] if wig else (0.0, 0.0); wg = wig["legs"] if wig else (0.0,) * 4
+    if wig: sq *= wig["sq"]; up += wig["eye"]
+    r = ch["root"]; s = ch["s"]; r.location = loc; r.rotation_euler = (rx + wl[0], wl[1], rz); r.scale = (s / math.sqrt(sq), s / math.sqrt(sq), s * sq)
     key(r, "location", f); key(r, "rotation_euler", f); key(r, "scale", f)
     sx, sz, dz, hp = EYE[eyes]
     for p, h, b in zip(ch["eyes"], ch["happy"], ch["eye_base"]):
@@ -64,12 +67,12 @@ def pose(ch, f, loc, rz=0.0, rx=0.0, eyes="open", look=0.0, up=0.0, mouth=0.0, a
         h.rotation_euler = (0, (-PI / 2 if b[0] > 0 else PI / 2) if eyes == "squeeze" else PI if eyes == "smug" else 0, 0); key(h, "rotation_euler", f)
     m = ch["mouth"]; m.scale = (0.6 + 0.4 * min(1, mouth), 1, min(1.0, mouth)) if mouth > 0.06 else (0, 0, 0); key(m, "scale", f)
     for i, (p, a) in enumerate(zip(ch["arms"], arms)):
-        p.rotation_euler = (0, (1 if i == 0 else -1) * a, (1 if i == 0 else -1) * fold * 1.35); key(p, "rotation_euler", f)
+        p.rotation_euler = (0, (1 if i == 0 else -1) * (a + wa[i]), (1 if i == 0 else -1) * fold * 1.35); key(p, "rotation_euler", f)
     for b in ch["brows"]:
         b.scale = (0, 0, 0) if brow is None else (1, 1, 1); b.rotation_euler = (0, -b["sx"] * (brow or 0), 0); b.location.z = (8.9 - 0.5 * max(0, brow or 0)) * U
         key(b, "scale", f); key(b, "rotation_euler", f); key(b, "location", f)
     for c in ch["blush"]: c.scale = (1.3 * blush, 0.12 * blush, 0.7 * blush); key(c, "scale", f)
-    for i, p in enumerate(ch["legs"]): p.rotation_euler = (legs * (1 if i % 2 else -1), 0, 0); key(p, "rotation_euler", f)
+    for i, p in enumerate(ch["legs"]): p.rotation_euler = (legs * (1 if i % 2 else -1) + wg[i], 0, 0); key(p, "rotation_euler", f)
     for p in ch["paws"]:
         if paw_z is not None: p.location.z = (paw_z - loc[2]) / (s * sq)
         key(p, "location", f)
@@ -79,3 +82,34 @@ def pose(ch, f, loc, rz=0.0, rx=0.0, eyes="open", look=0.0, up=0.0, mouth=0.0, a
         else: k = min(1, u * 4) * (1 - max(0, u - 0.85) / 0.15); d.scale = (k, k, k); d.location.z = (9.0 - 3.4 * u * u) * U
         key(d, "scale", f); key(d, "location", f)
 
+
+
+class Wiggle:
+    """Optional follow-through for Clawd: feed it his world position every frame and it answers the small overlapping motion a soft
+    toy would have, for pose(wig=...). He stays a block: the body leans back from an acceleration and rocks upright again, squashes
+    on an impact and springs back with a little overshoot, stretches a hair in free fall; the arm stubs flap against the vertical
+    speed and the four legs dangle, each on its own spring so they never move as one. amount scales it all (1 = very slight,
+    0 = none); arms/legs=False leaves those to the caller (hands on a handle, running legs)."""
+    def __init__(self, fps=30, amount=1.0, arms=True, legs=True):
+        self.dt = 1.0 / fps; self.k = amount; self.use_arms, self.use_legs = arms, legs; self.p = self.v = None
+        self.s = {n: [0.0, 0.0] for n in ("lx", "ly", "sq", "a0", "a1", "l0", "l1", "l2", "l3", "eye")}      # spring name -> [value, speed]
+
+    def _spring(self, n, target, w, z):
+        x, v = self.s[n]; h = self.dt / 4
+        for _ in range(4): v += (w * w * (target - x) - 2 * z * w * v) * h; x += v * h
+        self.s[n] = [x, v]; return x
+
+    def step(self, p, rz=0.0, cut=False):
+        """p: his world position this frame; rz: his heading (the lean is answered in his own axes); cut=True on a frame where he
+        jumps to another place (camera cut): the springs keep their state and no impulse is read from the jump."""
+        p = Vector(p); c = lambda x, m: max(-m, min(m, x))
+        if self.p is None or cut: v = self.v if self.v is not None else Vector((0, 0, 0)); a = Vector((0, 0, 0))
+        else: v = (p - self.p) / self.dt; a = (v - self.v) / self.dt if self.v is not None else Vector((0, 0, 0))
+        self.p, self.v = p, v; cs, sn = math.cos(rz), math.sin(rz); ax = c(a.x * cs + a.y * sn, 40); ay = c(-a.x * sn + a.y * cs, 40); az = c(a.z, 60); k = self.k
+        out = {"lean": (self._spring("lx", c(0.004 * ay, 0.08) * k, 17, 0.32), self._spring("ly", c(-0.004 * ax, 0.08) * k, 17, 0.32)),
+               "sq": 1 + self._spring("sq", c(-0.0013 * az, 0.09) * k, 24, 0.28), "eye": self._spring("eye", c(-0.05 * v.z, 0.3) * k, 20, 0.5)}
+        fl = c(-0.07 * v.z, 0.38) * k
+        out["arms"] = (self._spring("a0", fl, 15, 0.3), self._spring("a1", fl, 13, 0.3)) if self.use_arms else (0.0, 0.0)
+        sw = c(0.012 * ay, 0.3) * k
+        out["legs"] = tuple(self._spring("l%d" % i, sw, w_, 0.25) for i, w_ in enumerate((14, 18, 16, 20))) if self.use_legs else (0.0,) * 4
+        return out
