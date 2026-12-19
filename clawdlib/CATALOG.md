@@ -16,6 +16,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 
 ## Packs (`clawdlib/packs/*.py`): themed pieces born from one reel, import explicitly with `from clawdlib.packs.<name> import ...`
 - [`alien`](docs/alien.md) — alien Clawds, smartphone playing a video, soft shadows: `alien_skin`, `alien_clawd`, `antennae`, `soft_shadow`, `screen_mat`, `smartphone`
+- [`bed`](docs/bed.md) — crumpled duvet where characters sink in, cables on it, phone-video bedroom: `duvet_height`, `duvet`, `lying_cable`, `bedroom_corner`
 - [`castle`](docs/castle.md) — medieval castle gate kit: `apply_mods`, `cut`, `ycyl`, `subdiv_box`, `displace`, `stone_orange`, `stone_orange_photo`, `steel`, `cloth`, `banner_mat`, `banner`, `gate_wall`, `voussoirs`, `portcullis`, `tower`, `timber_house`, `holes`, `slate_roof`, `house_detail`, `wheel`, `cart`, `conifer`, `needles`, `aerial`, `stone_clawd`, `knight_gear`, `courses`, `masonry`, `height_map`, `sample`, `grid_axis`, `relief_grid`, `plant_kit`, `scatter`, `fbm`, `blade_mat`, `grass_blades`, `conifer_kits`
 - [`cute`](docs/cute.md) — flat sticker-style cute props: `heart_curve`, `heart_balloon`, `balloon_mat`, `big_paw`, `stretch_arm`, `aim_arm`, `band_screen`
 - [`face_filter`](docs/face_filter.md) — phone face-filter stickers drawn with Pillow (post step) + on-screen tracking of a character: `hat_sticker`, `holly`, `tree`, `bauble`, `paste_rot`, `snow`, `screen_track`

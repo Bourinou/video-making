@@ -59,6 +59,7 @@ def run(out, nframes):
 
     def frac(a, b, f, Ma, Mb):
         """Share of a's sampled vertices inside b at frame f, tested in b's own space."""
+        if abs(Ma.determinant()) < 1e-9: return 0.0              # a part scaled to 0 (hidden, e.g. the rig's happy eyes) clips nothing
         _, sa, _, _, _, _ = deformed.get(a, {}).get(f, local[a]); _, _, _, tb, lo, hi = deformed.get(b, {}).get(f, local[b])
         try: M = Mb.inverted() @ Ma
         except ValueError: return 0.0
