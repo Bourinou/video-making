@@ -1,5 +1,5 @@
 """clawdlib.packs.cute: cute props for flat sticker-style reels (import explicitly: `from clawdlib.packs.cute import *`).
-An inflated heart balloon, a giant waving Clawd paw on a stretchy arm, and the black screen with a white band of the "wait" trend."""
+An inflated heart balloon, a giant arm stub (or a fingered paw) on a stretchy arm, and the black screen with a white band of the "wait" trend."""
 from ..core import *
 from ..sets import flat_mat
 
@@ -11,14 +11,16 @@ def heart_curve(t):
     return 16 * math.sin(t) ** 3, 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
 
 
-def heart_balloon(name, w, m, parent=None, loc=(0, 0, 0), depth=0.42, rings=14, seg=72, knot=True):
+def heart_balloon(name, w, m, parent=None, loc=(0, 0, 0), depth=0.42, rings=14, seg=72, knot=True, shine=True):
     """Inflated heart balloon facing -Y: width `w`, height ~0.9 w, thickness `depth`·w; the bottom tip is the object origin (hold it there).
-    Built as rings shrinking to a centre, bulged front and back (z = sqrt(1 - r²)), smooth shaded + one subdivision. Glossy pink: `balloon_mat`."""
+    Built as rings shrinking to a centre, bulged front and back (z = sqrt(1 - r²)), smooth shaded + one subdivision. Soft pink: `balloon_mat`; `shine` adds one painted highlight (`<name>_shine`)."""
     k = w / 32.0; cx, cy = 0.0, -2.0; D = depth * w / 2
     vs, faces = [], []
 
     def P(r, t):
-        x, y = heart_curve(t); return (cx + r * (x - cx)) * k, (cy + r * (y - cy) + 17) * k
+        # inner rings melt from the heart outline into an ellipse: the cleft and the tip stay on the rim only, so no crease runs down the middle
+        x, y = heart_curve(t); s = r ** 3; x = (1 - s) * 13 * math.sin(t) + s * x; y = (1 - s) * (cy + 12 * math.cos(t)) + s * y
+        return (cx + r * (x - cx)) * k, (cy + r * (y - cy) + 17) * k
 
     rs = [i / rings for i in range(1, rings + 1)]
     front, back = [], []
@@ -40,12 +42,24 @@ def heart_balloon(name, w, m, parent=None, loc=(0, 0, 0), depth=0.42, rings=14, 
     o = fixn(mesh(name, vs, faces, m, parent, loc, smooth=True))
     sd = o.modifiers.new("sub", "SUBSURF"); sd.levels = sd.render_levels = 1
     if knot: cone(name + "_knot", 0.06 * w, 0.025 * w, 0.07 * w, (0, 0, -0.02 * w), m, o)
+    if shine:   # one painted highlight on the upper left lobe, like a drawn balloon (the soft material gives no mirror reflections)
+        sh = sphere(name + "_shine", 0.5, (-0.25 * w, -0.8 * D, 0.66 * w), flat_mat(name + "_shine", (255, 236, 240)), o, (0.15 * w, 0.03 * w, 0.075 * w))
+        sh.rotation_euler = (0, 0.6, 0); sh.visible_shadow = False
     return o
 
 
 def balloon_mat(name="balloon", col=(255, 128, 150)):
-    """Glossy latex pink with a clear coat: the key light draws the white highlight."""
-    return coat(mat(name, col, 0.32, spec=0.7), 0.8, 0.05)
+    """Soft satin pink: a broad sheen, no mirror-like reflections of the lights (the highlight is painted, see `heart_balloon`)."""
+    return mat(name, col, 0.55, spec=0.3)
+
+
+def big_stub(name, w, m, parent=None, loc=(0, 0, 0), h=1.5, taper=0.45):
+    """Clawd's own arm stub, giant: one rounded block that widens a little from the shoulder to its flat top, no fingers (he has no hands).
+    Top width ~`w`, height `h`·w; origin = the narrow base (put it on the shoulder). Rotate it about Y to wave."""
+    root = empty(name, loc, parent)
+    b = box(name + "_block", (0.6 * w, 0.3 * w, h * w), (0, 0, h * w / 2), m, root, 0.09 * w, 4)
+    t = b.modifiers.new("taper", "SIMPLE_DEFORM"); t.deform_method = "TAPER"; t.deform_axis = "Z"; t.factor = taper; t.lock_y = True
+    return root
 
 
 def big_paw(name, w, m, pad=None, parent=None, loc=(0, 0, 0)):

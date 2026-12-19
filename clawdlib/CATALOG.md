@@ -18,7 +18,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`alien`](docs/alien.md) — alien Clawds, smartphone playing a video, soft shadows: `alien_skin`, `alien_clawd`, `antennae`, `soft_shadow`, `screen_mat`, `smartphone`
 - [`bed`](docs/bed.md) — crumpled duvet where characters sink in, cables on it, phone-video bedroom: `duvet_height`, `duvet`, `lying_cable`, `bedroom_corner`
 - [`castle`](docs/castle.md) — medieval castle gate kit: `apply_mods`, `cut`, `ycyl`, `subdiv_box`, `displace`, `stone_orange`, `stone_orange_photo`, `steel`, `cloth`, `banner_mat`, `banner`, `gate_wall`, `voussoirs`, `portcullis`, `tower`, `timber_house`, `holes`, `slate_roof`, `house_detail`, `wheel`, `cart`, `conifer`, `needles`, `aerial`, `stone_clawd`, `knight_gear`, `courses`, `masonry`, `height_map`, `sample`, `grid_axis`, `relief_grid`, `plant_kit`, `scatter`, `fbm`, `blade_mat`, `grass_blades`, `conifer_kits`
-- [`cute`](docs/cute.md) — flat sticker-style cute props: `heart_curve`, `heart_balloon`, `balloon_mat`, `big_paw`, `stretch_arm`, `aim_arm`, `band_screen`
+- [`cute`](docs/cute.md) — flat sticker-style cute props: `heart_curve`, `heart_balloon`, `balloon_mat`, `big_stub`, `big_paw`, `stretch_arm`, `aim_arm`, `band_screen`
 - [`face_filter`](docs/face_filter.md) — phone face-filter stickers drawn with Pillow (post step) + on-screen tracking of a character: `hat_sticker`, `holly`, `tree`, `bauble`, `paste_rot`, `snow`, `screen_track`
 - [`doorbell`](docs/doorbell.md) — doorbell fisheye for Eevee (wide render + numpy remap), Sculta .glb import: `glb`, `wide_camera`, `fisheye_map`, `fisheye_frames`
 - [`field`](docs/field.md) — night grass field, frog costume, dance helpers: `grass_mat`, `star_world`, `night_field`, `dancer_lights`, `frog_suit`, `legs_out`, `dance`
@@ -27,6 +27,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`office`](docs/office.md) — night office desk at desk-toy scale: `op_`, `wood`, `slab`, `tube`, `soft`, `rotary_phone`, `printer`, `chair_back`, `book`, `wire_glass`, `brick`, `desk_edge`, `night_office`, `buzz`
 - [`pord`](docs/pord.md) — peeking and suspicious faces: `curtain`, `squint`, `sus_brows`, `roll`, `link_lights`
 - [`reveal`](docs/reveal.md) — viewport-to-render wave + Poly Haven loaders: `reveal_group`, `reveal_key`, `solid_wrap`, `wrap_all`, `ph_tex`, `ph_model`, `ph_world`, `reveal_world`, `fly`, `fly_out`, `hdri_sun`
+- [`rides`](docs/rides.md) — vehicles I ride, Sculta models in `clawdlib/models`: `ride` (skateboard, pogo, jetpack, ball, trampoline), `jetpack`, `flame_key`, `trampoline`, `roll`, `lean`
 - [`viewport`](docs/viewport.md) — Blender viewport look + the default cube that turns into Clawd: `seg`, `backdrop`, `grid_floor`, `cam_gizmo`, `light_gizmo`, `outline`, `morph_rig`, `shape`, `wink`, `stage_lights`
 - [`water`](docs/water.md) — drinks and duck-scale sets: `clear_mat`, `water_mat`, `planks`, `bricks`, `stars_mat`, `lathe`, `bottle`, `glass`, `chair`, `world`, `starry_stage`, `home`, `garden`
 - [`xmas`](docs/xmas.md) — Christmas props (also in `from clawdlib import *`): `santa_hat`, `fireplace`, `flicker`, `gift`, `xmas_tree`, `sparkle`, `stripes`, `wreath`, `candle`, `cookies`, `cozy_room`, `cozy_tick`
