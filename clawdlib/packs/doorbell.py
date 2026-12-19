@@ -1,0 +1,87 @@
+"""clawdlib.packs.doorbell: doorbell / security-camera fisheye look for Eevee (which has no fisheye camera), glTF import helper.
+Render a wide perspective frame with `wide_camera`, then `fisheye_frames` remaps it to an equidistant fisheye circle between
+black bars, with the dark lens rim, an optional blur (lens out of focus) and an optional tint blend per frame (see docs/doorbell.md)."""
+import math, os
+import bpy
+import numpy as np
+from ..core import SC, COLL, empty, key
+
+OUT_W, OUT_H = 1080, 1920
+
+
+def glb(path, loc=(0, 0, 0), rz=0.0, scale=1.0, mats=None, parent=None, name=None):
+    """Import a .glb (a Sculta model) under one empty; mats = {glTF material name: Blender material} swaps materials by name."""
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    root = empty(name or os.path.splitext(os.path.basename(path))[0], loc, parent)
+    root.rotation_euler = (0, 0, rz); root.scale = (scale,) * 3 if isinstance(scale, (int, float)) else scale
+    for o in new:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        COLL.objects.link(o)
+        if o.parent is None or o.parent not in new: o.parent = root
+        if mats and o.type == "MESH":
+            for s in o.material_slots:
+                if s.material:
+                    k = s.material.name.split(".")[0]
+                    if k in mats: s.material = mats[k]
+    return root
+
+
+def wide_camera(name, pos, target, tan_v=2.5, size=(1620, 2160)):
+    """Perspective camera wide enough for the fisheye remap: vertical half-extent tan_v (tan of the half angle). Sets the render size."""
+    cd = bpy.data.cameras.new(name); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24; cd.lens = 12 / tan_v
+    cd.clip_start = 0.005; cd.clip_end = 500; cd.dof.use_dof = False
+    c = bpy.data.objects.new(name, cd); COLL.objects.link(c); tg = empty(name + "_tg", target)
+    con = c.constraints.new("TRACK_TO"); con.target = tg; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
+    c.location = pos; SC.camera = c; SC.render.resolution_x, SC.render.resolution_y = size
+    SC.timeline_markers.new(name, frame=1).camera = c                 # render.render switches cameras on markers
+    return c
+
+
+def fisheye_map(sw, sh, tan_v=2.5, radius=720, theta_max=math.radians(68), center=(540, 960)):
+    """Sampling coordinates (u, v in source pixels, top-down) for each output pixel, and r/radius."""
+    ys, xs = np.mgrid[0:OUT_H, 0:OUT_W].astype(np.float32)
+    dx = xs + 0.5 - center[0]; dy = center[1] - (ys + 0.5); r = np.hypot(dx, dy); f = r / radius
+    th = np.minimum(f * theta_max, math.radians(85)); t = np.tan(th); phi = np.arctan2(dy, dx); k = (sh / 2) / tan_v
+    u = sw / 2 + t * np.cos(phi) * k - 0.5; v = sh / 2 - t * np.sin(phi) * k - 0.5
+    return np.clip(u, 0, sw - 1.001), np.clip(v, 0, sh - 1.001), f
+
+
+def _blur(a, r):
+    """Three box passes ~ gaussian of radius r px (r = 0: unchanged)."""
+    r = int(r)
+    if r < 1: return a
+    for ax in (0, 1):
+        for _ in range(3):
+            p = np.pad(a, [(r + 1, r) if i == ax else (0, 0) for i in range(3)], mode="edge"); c = np.cumsum(p, axis=ax, dtype=np.float32)
+            a = (np.take(c, range(2 * r + 1, c.shape[ax]), axis=ax) - np.take(c, range(0, c.shape[ax] - 2 * r - 1), axis=ax)) / (2 * r + 1)
+    return a
+
+
+def fisheye_frames(raw, out, frames, tan_v=2.5, radius=720, theta_max=math.radians(68), blur=None, tint=None, rim=(0.82, 0.55)):
+    """Remap raw/NNNN.png (wide perspective renders) to out/NNNN.png: 1080x1920, fisheye circle of `radius` px, black bars outside.
+    blur(f) -> px radius of out-of-focus blur; tint(f) -> ((r, g, b) 0..1, weight): blend toward a flat colour (covered lens).
+    rim = (start of the edge darkening as r/radius, its strength)."""
+    os.makedirs(out, exist_ok=True); cache = {}
+    img = bpy.data.images.new("fisheye_out", OUT_W, OUT_H, alpha=False)
+    for f in frames:
+        p = os.path.join(raw, f"{f:04d}.png")
+        if not os.path.exists(p): continue
+        src = bpy.data.images.load(p); sw, sh = src.size
+        a = np.empty(sw * sh * 4, np.float32); src.pixels.foreach_get(a); bpy.data.images.remove(src)
+        a = a.reshape(sh, sw, 4)[::-1, :, :3]
+        if (sw, sh) not in cache:
+            u, v, fr = fisheye_map(sw, sh, tan_v, radius, theta_max); u0, v0 = u.astype(np.int32), v.astype(np.int32)
+            cache[(sw, sh)] = (u0, v0, (u - u0)[..., None], (v - v0)[..., None], fr)
+        u0, v0, fu, fv, fr = cache[(sw, sh)]
+        o = (a[v0, u0] * (1 - fu) + a[v0, u0 + 1] * fu) * (1 - fv) + (a[v0 + 1, u0] * (1 - fu) + a[v0 + 1, u0 + 1] * fu) * fv
+        if blur: o = _blur(o, blur(f))
+        if tint:
+            col, w = tint(f)
+            if w > 0: o = o * (1 - w) + np.array(col, np.float32) * w
+        s = np.clip((fr - rim[0]) / (1 - rim[0]), 0, 1); o *= (1 - rim[1] * s * s)[..., None]
+        o[fr > 1.0] = 0.11; o[fr > 1.02] = 0.035
+        bars = int(round((OUT_H - 2 * radius) / 2)); o[:bars] = 0; o[OUT_H - bars:] = 0
+        px = np.ones((OUT_H, OUT_W, 4), np.float32); px[..., :3] = np.clip(o, 0, 1); img.pixels.foreach_set(px[::-1].ravel())
+        img.filepath_raw = os.path.join(out, f"{f:04d}.png"); img.file_format = "PNG"; img.save()
+    print("fisheye", len(frames))
