@@ -1,0 +1,11 @@
+# glass pastry display for a counter top, 1.2 x 0.6 x 0.55, front = -Y
+base = box(1.2, 0.6, 0.06, at=(0, 0, 0.03)) | mat("chrome", color=(0.85,0.86,0.88), metallic=1, roughness=0.18)
+glass = box(1.18, 0.58, 0.48, at=(0, 0, 0.31)) | cut(box(1.14, 0.54, 0.46), at=(0, 0, 0.3)) | mat("glass", color=(0.8,0.9,0.95), metallic=0.1, roughness=0.05)
+shelf = box(1.12, 0.52, 0.02, at=(0, 0, 0.3)) | mat("glass")
+top = box(1.22, 0.62, 0.03, at=(0, 0, 0.565)) | mat("chrome")
+_p = sphere(0.07) | scale(1.6, 1, 0.6) | move(-0.42, -0.08, 0.1)
+croissants = _p | array(5, (0.21, 0, 0)) | add(_p, at=(-0.315, 0.13, 0)) | mat("pastry", color=(0.85,0.55,0.22), roughness=0.55)
+_m = cyl(0.06, 0.08, segs=24, at=(-0.42, 0.0, 0.35))
+muffins = _m | array(5, (0.21, 0, 0)) | mat("muffin", color=(0.45,0.25,0.13), roughness=0.7)
+_t = sphere(0.065) | scale(1, 1, 0.7) | move(-0.42, 0.0, 0.4)
+tops = _t | array(5, (0.21, 0, 0)) | mat("muffin_top", color=(0.55,0.32,0.17), roughness=0.75)

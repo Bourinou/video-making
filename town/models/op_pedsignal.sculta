@@ -1,0 +1,8 @@
+# pedestrian crossing signal, faces -Y. Screen slot centre (0, -0.13, 2.45), 0.5 x 0.42 (put a screentext there). Push button box at z 1.15.
+pole = cyl(0.06, 2.9, segs=24, at=(0, 0, 1.45)) | mat("pole_grey", color=(0.35,0.37,0.38), metallic=0.6, roughness=0.45)
+foot = cyl(0.12, 0.12, segs=24, at=(0, 0, 0.06)) | mat("pole_grey")
+head = box(0.62, 0.22, 0.56, at=(0, -0.02, 2.45)) | bevel(vertical, 0.03) | cut(box(0.5, 0.2, 0.42), at=(0, -0.13, 2.45)) | mat("signal_yellow", color=(0.95,0.72,0.1), roughness=0.45)
+screen = box(0.5, 0.02, 0.42, at=(0, -0.05, 2.45)) | mat("screen", color=(0.03,0.03,0.04), roughness=0.2)
+visor = box(0.62, 0.16, 0.03, at=(0, -0.19, 2.72)) | mat("signal_yellow")
+btn = box(0.16, 0.1, 0.24, at=(0, -0.09, 1.15)) | bevel(vertical, 0.02) | mat("signal_yellow")
+push = cyl(0.04, 0.03, axis=y, segs=24, at=(0, -0.15, 1.12)) | mat("plastic_black", color=(0.08,0.08,0.09), roughness=0.4)

@@ -1,0 +1,6 @@
+# bistro chair, faces -Y (sitter looks toward -Y), seat top z 0.47
+seat = cyl(0.21, 0.04, segs=40, at=(0, 0, 0.45)) | bevel(top_rim, 0.01) | mat("dark_wood", color=(0.29,0.17,0.09), roughness=0.6)
+_l = cyl(0.014, 0.44, at=(0.15, 0.15, 0.22)) | add(cyl(0.014, 0.44), at=(-0.15, 0.15, 0.22)) | add(cyl(0.014, 0.44), at=(0.15, -0.15, 0.22)) | add(cyl(0.014, 0.44), at=(-0.15, -0.15, 0.22))
+legs = _l | add(torus(0.17, 0.008, at=(0, 0, 0.16))) | mat("iron", color=(0.1,0.1,0.1), metallic=0.8, roughness=0.5)
+posts = cyl(0.014, 0.48, at=(0.15, 0.17, 0.7)) | add(cyl(0.014, 0.48), at=(-0.15, 0.17, 0.7)) | mat("iron")
+back = box(0.34, 0.03, 0.07, at=(0, 0.18, 0.88)) | add(box(0.34, 0.03, 0.07), at=(0, 0.18, 0.72)) | mat("dark_wood")
