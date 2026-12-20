@@ -28,13 +28,9 @@ def blender(scene, out, sel=None, extra=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("trend"); ap.add_argument("--frames"); ap.add_argument("--post-only", action="store_true"); ap.add_argument("--preview", action="store_true")
     a = ap.parse_args(); T = os.path.join(ROOT, "trends", a.trend); B = os.path.join(ROOT, "build", a.trend); F = os.path.join(B, "frames")
-    if a.preview:            # a version the user only has to say yes or no to: half-size render, same post, a 540x960 mp4 in build/ (never in to_publish/)
-        from PIL import Image
-        import subprocess
-        P = os.path.join(B, "preview"); F = os.path.join(B, "preview_up"); os.makedirs(F, exist_ok=True)
-        if not a.post_only and not blender(os.path.join(T, "scene.py"), P, a.frames, {"PREVIEW": "1"}): sys.exit("render failed")
-        for n in sorted(os.listdir(P)):
-            if n.endswith(".png"): Image.open(os.path.join(P, n)).convert("RGB").resize((1080, 1920), Image.BILINEAR).save(os.path.join(F, n), compress_level=1)
+    if a.preview:            # a version the user only has to say yes or no to: half-size render, the post on those small frames (its pixel sizes are not rescaled: glow and blur look a little wider), a 540x960 mp4 in build/ (never in to_publish/)
+        F = os.path.join(B, "preview")
+        if not a.post_only and not blender(os.path.join(T, "scene.py"), F, a.frames, {"PREVIEW": "1"}): sys.exit("render failed")
     elif not a.post_only and not blender(os.path.join(T, "scene.py"), F, a.frames): sys.exit("render failed")
     tl = load("timeline", os.path.join(T, "timeline.py"))
     missing = [f for f in range(1, tl.NFRAMES + 1) if not os.path.exists(os.path.join(F, f"{f:04d}.png"))]
@@ -42,9 +38,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "to_publish"), exist_ok=True)
     post = load("clawdpost", os.path.join(ROOT, "clawdlib", "post.py"))
     custom = os.path.join(T, "post.py")      # optional per-trend post: def run(tl, frames, wk, out, audio)
-    mp4 = os.path.join(B, "preview_full.mp4") if a.preview else os.path.join(ROOT, "to_publish", f"clawdy_{a.trend}.mp4")
+    mp4 = os.path.join(B, "preview.mp4") if a.preview else os.path.join(ROOT, "to_publish", f"clawdy_{a.trend}.mp4")
     (load("trendpost", custom) if os.path.exists(custom) else post).run(tl, F, B, mp4, os.path.join(T, "audio.wav"))
-    if a.preview:
-        out = os.path.join(B, "preview.mp4"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "24", "-c:a", "copy", out], check=True)
-        os.remove(mp4); print("preview", out)
+    if a.preview: print("preview", mp4)
     elif os.path.exists(mp4): post.loop_preview(mp4, os.path.join(B, "loop_preview.mp4"))
