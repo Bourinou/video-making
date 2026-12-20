@@ -28,7 +28,8 @@ def blender(scene, out, sel=None, extra=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("trend"); ap.add_argument("--frames"); ap.add_argument("--post-only", action="store_true"); ap.add_argument("--preview", action="store_true")
     a = ap.parse_args(); T = os.path.join(ROOT, "trends", a.trend); B = os.path.join(ROOT, "build", a.trend); F = os.path.join(B, "frames")
-    if a.preview:            # a version the user only has to say yes or no to: half-size render, the post on those small frames (its pixel sizes are not rescaled: glow and blur look a little wider), a 540x960 mp4 in build/ (never in to_publish/)
+    if a.preview:            # a version the user only has to say yes or no to: half-size render, the post on those small frames, a 540x960 mp4 in build/ (never in to_publish/).
+        os.environ["PREVIEW"] = "1"      # clawdlib/post.py then works at half size (its K = 0.5): a trend's own post.py multiplies its sizes in pixels (blur radii, offsets, strokes) by that K, so the preview is the full picture, only smaller
         F = os.path.join(B, "preview")
         if not a.post_only and not blender(os.path.join(T, "scene.py"), F, a.frames, {"PREVIEW": "1"}): sys.exit("render failed")
     elif not a.post_only and not blender(os.path.join(T, "scene.py"), F, a.frames): sys.exit("render failed")

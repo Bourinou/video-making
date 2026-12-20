@@ -2,7 +2,9 @@
 Do NOT `import clawdlib` from here (that pulls bpy): use `import importlib.util` or run via tools/build.py."""
 import os, subprocess, wave
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-W, H = 1080, 1920; W_MAX = 920; LH = 72
+K = 0.5 if os.environ.get("PREVIEW") else 1.0      # tools/build.py --preview: half-size frames; every size in pixels below is multiplied by K, so the preview is the full picture, only smaller
+px = lambda v: max(1, int(round(v * K)))
+W, H = px(1080), px(1920); W_MAX = px(920); LH = px(72)
 
 
 def _font(names, size):
@@ -13,11 +15,12 @@ def _font(names, size):
     return ImageFont.load_default(size)
 
 
-F = _font(("arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"), 62)
+F = _font(("arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"), px(62))
 F_THIN = _font(("ARIALN.TTF", "Arial Narrow.ttf", "DejaVuSansCondensed.ttf", "LiberationSansNarrow-Regular.ttf"), int(H * 0.022))
 
 
 def bloom(im, thr=205, k=0.9, r=16):
+    r = r * K
     L = im.convert("L").point(lambda v: max(0, v - thr) * (255 // (255 - thr)))
     br = Image.composite(im, Image.new("RGB", im.size), L).filter(ImageFilter.GaussianBlur(r))
     return ImageChops.add(im, br.point(lambda v: int(v * k)))
@@ -32,9 +35,9 @@ def subtitle(im, text, col, yr=0.5):
     lines.append(cur)
     pos = [(W / 2, H * yr + (i - (len(lines) - 1) / 2) * LH) for i in range(len(lines))]
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    for p, l in zip(pos, lines): ld.text(p, l, font=F, fill=col + (255,), anchor="mm", stroke_width=5, stroke_fill=col + (255,))
-    g1 = lay.filter(ImageFilter.GaussianBlur(9)); g1.putalpha(g1.getchannel("A").point(lambda v: min(255, v * 3)))
-    g2 = lay.filter(ImageFilter.GaussianBlur(28)); g2.putalpha(g2.getchannel("A").point(lambda v: min(255, int(v * 1.6))))
+    for p, l in zip(pos, lines): ld.text(p, l, font=F, fill=col + (255,), anchor="mm", stroke_width=px(5), stroke_fill=col + (255,))
+    g1 = lay.filter(ImageFilter.GaussianBlur(9 * K)); g1.putalpha(g1.getchannel("A").point(lambda v: min(255, v * 3)))
+    g2 = lay.filter(ImageFilter.GaussianBlur(28 * K)); g2.putalpha(g2.getchannel("A").point(lambda v: min(255, int(v * 1.6))))
     base = Image.alpha_composite(Image.alpha_composite(im.convert("RGBA"), g2), g1); bd = ImageDraw.Draw(base)
     core = tuple(int(c + (255 - c) * 0.72) for c in col)
     for p, l in zip(pos, lines): bd.text(p, l, font=F, fill=core + (255,), anchor="mm", stroke_width=1, stroke_fill=core + (255,))
@@ -43,17 +46,17 @@ def subtitle(im, text, col, yr=0.5):
 
 def caption(im, text, yr=0.72, fill=(255, 255, 255), stroke=(70, 22, 40), size=58):
     """Meme-style caption held on screen (white with a dark outline, readable on bright backdrops); '|' splits lines."""
-    f = F.font_variant(size=size); d = ImageDraw.Draw(im); lines = text.split("|"); lh = int(size * 1.22)
-    for i, l in enumerate(lines): d.text((W / 2, H * yr + (i - (len(lines) - 1) / 2) * lh), l, font=f, fill=fill, anchor="mm", stroke_width=6, stroke_fill=stroke)
+    size = px(size); f = F.font_variant(size=size); d = ImageDraw.Draw(im); lines = text.split("|"); lh = int(size * 1.22)
+    for i, l in enumerate(lines): d.text((W / 2, H * yr + (i - (len(lines) - 1) / 2) * lh), l, font=f, fill=fill, anchor="mm", stroke_width=px(6), stroke_fill=stroke)
     return im
 
 
 def typed(im, text, x=0.1, yr=0.2, size=96, fill=(255, 255, 255), stroke=(40, 24, 20)):
     """Text typed letter by letter, left-aligned (meme lyrics such as 'O I I A'): white with a dark outline and a soft shadow. Driven by tl.TYPED."""
-    f = F.font_variant(size=size); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.text((W * x + 6, H * yr + 8), text, font=f, fill=(0, 0, 0, 150), anchor="lm", stroke_width=8, stroke_fill=(0, 0, 0, 150))
-    lay = lay.filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(lay)
-    d.text((W * x, H * yr), text, font=f, fill=fill + (255,), anchor="lm", stroke_width=7, stroke_fill=stroke + (255,))
+    f = F.font_variant(size=px(size)); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.text((W * x + 6 * K, H * yr + 8 * K), text, font=f, fill=(0, 0, 0, 150), anchor="lm", stroke_width=px(8), stroke_fill=(0, 0, 0, 150))
+    lay = lay.filter(ImageFilter.GaussianBlur(7 * K)); d = ImageDraw.Draw(lay)
+    d.text((W * x, H * yr), text, font=f, fill=fill + (255,), anchor="lm", stroke_width=px(7), stroke_fill=stroke + (255,))
     return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
