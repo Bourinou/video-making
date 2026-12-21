@@ -1,0 +1,4 @@
+# big arcade REWIND button, 0.9 m across: the cap's top is at z=0 (it sinks 0.03 when pressed), the base stays
+cap = cyl(0.40, 0.09, segs=64, at=(0,0,-0.045)) | bevel(all, 0.02, segs=4) | mat("cap", color=(0.9,0.08,0.2), roughness=0.25)
+base = cyl(0.47, 0.10, segs=64, at=(0,0,-0.13)) | bevel(all, 0.012, segs=3) | mat("base", color=(0.04,0.04,0.05), roughness=0.35)
+collar = torus(0.43, 0.018, segs=64, rings=12, at=(0,0,-0.075)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)

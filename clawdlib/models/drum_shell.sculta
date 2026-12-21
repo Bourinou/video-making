@@ -1,0 +1,6 @@
+# floor tom to bounce on (the head is a separate soft disc of radius 0.438 at z=0): hollow lacquered shell, two chrome hoops, eight lugs, three legs
+shell = cyl(0.44, 0.46, segs=64, at=(0,0,-0.25)) | cut(cyl(0.424, 0.60, segs=64, at=(0,0,-0.25))) | mat("shell", color=(0.85,0.1,0.2), roughness=0.2)
+hoop_top = torus(0.446, 0.016, segs=64, rings=12, at=(0,0,-0.018)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+hoop_bot = torus(0.446, 0.016, segs=64, rings=12, at=(0,0,-0.482)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+lugs = box(0.03, 0.05, 0.14, at=(0.455,0,-0.25)) | bevel(all, 0.006, segs=2) | radial(8) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+rods = cyl(0.005, 0.44, segs=8, at=(0.462,0,-0.25)) | radial(8) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)

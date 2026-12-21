@@ -1,0 +1,5 @@
+# trolley of a zip line, origin on the cable's axis at the pivot (the cable runs along x): two grooved sheaves ride on top of the cable, side plates, a hanger eye under it
+sheaves = cyl(0.045, 0.022, axis=y, segs=32, at=(0.075,0,0.049)) | mirror(x) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+hubs = cyl(0.012, 0.042, axis=y, segs=16, at=(0.075,0,0.049)) | mirror(x) | mat("rubber", color=(0.06,0.06,0.07), roughness=0.8)
+plates = box(0.26, 0.008, 0.15, at=(0,0.022,0.005)) | bevel(all, 0.003, segs=2) | mirror(y) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+eye = cyl(0.014, 0.07, axis=y, segs=16, at=(0,0,-0.055)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
