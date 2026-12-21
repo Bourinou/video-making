@@ -1,0 +1,7 @@
+# kettle drum, head at z=0.85, radius 0.38
+bowl = revolve([(0,0.28),(0.12,0.3),(0.25,0.39),(0.34,0.54),(0.37,0.7),(0.375,0.82),(0.36,0.82),(0.35,0.7),(0.32,0.56),(0.23,0.42),(0.1,0.33),(0,0.32)],segs=48) | mat("copper",color=(0.72,0.32,0.16),metallic=1,roughness=0.22)
+head = cyl(0.372,0.012,segs=48,at=(0,0,0.835)) | mat("ivory",color=(0.92,0.88,0.78),roughness=0.4)
+hoop = torus(0.378,0.016,segs=48,rings=10,at=(0,0,0.835)) | mat("brass",color=(0.9,0.62,0.22),metallic=1,roughness=0.2)
+lugs = box(0.03,0.04,0.12,at=(0.395,0,0.78)) | bevel(all,0.006) | radial(8) | mat("brass",color=(0.9,0.62,0.22),metallic=1,roughness=0.2)
+legs = tube([(0.33,0,0.6),(0.36,0,0.3),(0.42,0,0.02)],r=0.014) | radial(4) | mat("ebony",color=(0.03,0.02,0.02),roughness=0.3)
+ring = torus(0.33,0.012,segs=40,rings=8,at=(0,0,0.3)) | mat("ebony",color=(0.03,0.02,0.02),roughness=0.3)
