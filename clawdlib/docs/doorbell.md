@@ -15,3 +15,7 @@ Import: `from clawdlib.packs.doorbell import glb, wide_camera, fisheye_frames`
   (tools/check.py then still sees 1080×1920 final frames). Resolution: 1620×2160 with `tan_v` 2.5 gives the centre ~1.4× upscaled: soft, like a real doorbell cam.
 - Loop seam for a "face covers the lens" ending: tint the last frames toward the covered-lens colour and the first ~0.2 s back from it.
 - Setup that works (camera 1.28 m high, gate 3.2 m away).
+- `fisheye_frames(..., lens=dict(ca=0.0035, soft=2.2, glare=0.05, sharp=0.6, grain=0.013))`: the look of a real cheap doorbell camera (colour fringes and
+  softness at the rim, sky glare, in-camera sharpening, sensor noise, an out-of-focus lens barrel instead of a hard ring). Without `lens` the remap stays clean.
+- Follows `PREVIEW=1` (`build.py --preview`): the output is 540x960 and every size in pixels is halved; keep giving sizes for 1080x1920.
+- In frame at a distance y in front of the camera: about |x| < 1.2 y. Plants and props meant to be seen on the sides of a path must stand inside that.

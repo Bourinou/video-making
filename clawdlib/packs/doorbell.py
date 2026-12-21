@@ -6,7 +6,8 @@ import bpy
 import numpy as np
 from ..core import SC, COLL, empty, key
 
-OUT_W, OUT_H = 1080, 1920
+Q = 0.5 if os.environ.get("PREVIEW") else 1.0          # tools/build.py --preview: half-size frames, every size in pixels follows
+OUT_W, OUT_H = int(1080 * Q), int(1920 * Q)
 
 
 def glb(path, loc=(0, 0, 0), rz=0.0, scale=1.0, mats=None, parent=None, name=None, worn=False):
@@ -40,11 +41,13 @@ def wide_camera(name, pos, target, tan_v=2.5, size=(1620, 2160)):
     return c
 
 
-def fisheye_map(sw, sh, tan_v=2.5, radius=720, theta_max=math.radians(68), center=(540, 960)):
-    """Sampling coordinates (u, v in source pixels, top-down) for each output pixel, and r/radius."""
+def fisheye_map(sw, sh, tan_v=2.5, radius=720, theta_max=math.radians(68), center=(540, 960), ca=0.0):
+    """Sampling coordinates (u, v in source pixels, top-down) for each output pixel, and r/radius. Sizes for a 1080x1920 frame (halved in a preview).
+    ca: this colour is spread outwards by ca at the rim (lateral chromatic aberration: small, opposite signs for red and blue)."""
+    radius *= Q; center = (center[0] * Q, center[1] * Q)
     ys, xs = np.mgrid[0:OUT_H, 0:OUT_W].astype(np.float32)
     dx = xs + 0.5 - center[0]; dy = center[1] - (ys + 0.5); r = np.hypot(dx, dy); f = r / radius
-    th = np.minimum(f * theta_max, math.radians(85)); t = np.tan(th); phi = np.arctan2(dy, dx); k = (sh / 2) / tan_v
+    th = np.minimum(f * (1 + ca * f * f) * theta_max, math.radians(85)); t = np.tan(th); phi = np.arctan2(dy, dx); k = (sh / 2) / tan_v
     u = sw / 2 + t * np.cos(phi) * k - 0.5; v = sh / 2 - t * np.sin(phi) * k - 0.5
     return np.clip(u, 0, sw - 1.001), np.clip(v, 0, sh - 1.001), f
 
@@ -60,10 +63,12 @@ def _blur(a, r):
     return a
 
 
-def fisheye_frames(raw, out, frames, tan_v=2.5, radius=720, theta_max=math.radians(68), blur=None, tint=None, rim=(0.82, 0.55)):
+def fisheye_frames(raw, out, frames, tan_v=2.5, radius=720, theta_max=math.radians(68), blur=None, tint=None, rim=(0.82, 0.55), lens=None):
     """Remap raw/NNNN.png (wide perspective renders) to out/NNNN.png: 1080x1920, fisheye circle of `radius` px, black bars outside.
     blur(f) -> px radius of out-of-focus blur; tint(f) -> ((r, g, b) 0..1, weight): blend toward a flat colour (covered lens).
-    rim = (start of the edge darkening as r/radius, its strength)."""
+    rim = (start of the edge darkening as r/radius, its strength).
+    lens = dict: a real cheap camera instead of a clean remap: ca (colour fringes at the rim, 0.004), soft (px of blur at the rim), glare (light that
+    bleeds from the sky, 0.06), sharp (in-camera sharpening, 0.5), grain (sensor noise, 0.012), ring (colour of the soft lens barrel)."""
     os.makedirs(out, exist_ok=True); cache = {}
     img = bpy.data.images.new("fisheye_out", OUT_W, OUT_H, alpha=False)
     for f in frames:
@@ -73,17 +78,33 @@ def fisheye_frames(raw, out, frames, tan_v=2.5, radius=720, theta_max=math.radia
         a = np.empty(sw * sh * 4, np.float32); src.pixels.foreach_get(a); bpy.data.images.remove(src)
         a = a.reshape(sh, sw, 4)[::-1, :, :3]
         if (sw, sh) not in cache:
-            u, v, fr = fisheye_map(sw, sh, tan_v, radius, theta_max); u0, v0 = u.astype(np.int32), v.astype(np.int32)
-            cache[(sw, sh)] = (u0, v0, (u - u0)[..., None], (v - v0)[..., None], fr)
-        u0, v0, fu, fv, fr = cache[(sw, sh)]
-        o = (a[v0, u0] * (1 - fu) + a[v0, u0 + 1] * fu) * (1 - fv) + (a[v0 + 1, u0] * (1 - fu) + a[v0 + 1, u0 + 1] * fu) * fv
-        if blur: o = _blur(o, blur(f))
+            cache[(sw, sh)] = []
+            for ca in ((lens.get("ca", 0.0), 0.0, -lens.get("ca", 0.0)) if lens else (0.0,)):
+                u, v, fr = fisheye_map(sw, sh, tan_v, radius, theta_max, ca=ca); u0, v0 = u.astype(np.int32), v.astype(np.int32)
+                cache[(sw, sh)].append((u0, v0, (u - u0)[..., None], (v - v0)[..., None], fr))
+        chans = []
+        for c, (u0, v0, fu, fv, fr) in enumerate(cache[(sw, sh)]):
+            b = a[..., c:c + 1] if lens else a
+            chans.append((b[v0, u0] * (1 - fu) + b[v0, u0 + 1] * fu) * (1 - fv) + (b[v0 + 1, u0] * (1 - fu) + b[v0 + 1, u0 + 1] * fu) * fv)
+        o = np.concatenate(chans, axis=2) if lens else chans[0]
+        if lens:
+            k = lens.get("sharp", 0.0)
+            if k: o = np.clip(o + k * (o - _blur(o, 1)), 0, 1)
+            if lens.get("soft"): w = np.clip((fr - 0.45) / 0.55, 0, 1)[..., None] ** 1.5; o = o * (1 - w) + _blur(o, max(1, round(lens["soft"] * Q))) * w
+            if lens.get("glare"): g = _blur(np.clip(o - 0.55, 0, 1) * 2.2, 34 * Q); o = 1 - (1 - o) * (1 - lens["glare"] * g)
+        if blur: o = _blur(o, blur(f) * Q)
         if tint:
             col, w = tint(f)
             if w > 0: o = o * (1 - w) + np.array(col, np.float32) * w
         s = np.clip((fr - rim[0]) / (1 - rim[0]), 0, 1); o *= (1 - rim[1] * s * s)[..., None]
-        o[fr > 1.0] = 0.11; o[fr > 1.02] = 0.035
-        bars = int(round((OUT_H - 2 * radius) / 2)); o[:bars] = 0; o[OUT_H - bars:] = 0
+        if lens:                                                  # soft barrel: the edge of the glass is out of focus
+            e = np.clip((fr - 0.965) / 0.05, 0, 1)[..., None]; e = e * e * (3 - 2 * e); rg = np.array(lens.get("ring", (0.085, 0.088, 0.095)), np.float32)
+            hl = np.exp(-((fr - 1.005) / 0.008) ** 2)[..., None] * 0.05; o = o * (1 - e) + rg * e + hl * np.array((0.7, 0.85, 1.2), np.float32)
+            if lens.get("grain"):
+                rs = np.random.default_rng(f); n = rs.normal(0, 1, (OUT_H, OUT_W, 1)).astype(np.float32); n3 = _blur(rs.normal(0, 1, (OUT_H, OUT_W, 3)).astype(np.float32), 1) * 1.6
+                o = o + (n * 0.6 + n3) * lens["grain"] * (1 - 0.75 * e) * (1.15 - 0.6 * np.clip(o, 0, 1))
+        else: o[fr > 1.0] = 0.11; o[fr > 1.02] = 0.035
+        bars = int(round((OUT_H - 2 * radius * Q) / 2)); o[:bars] = 0; o[OUT_H - bars:] = 0
         px = np.ones((OUT_H, OUT_W, 4), np.float32); px[..., :3] = np.clip(o, 0, 1); img.pixels.foreach_set(px[::-1].ravel())
         img.filepath_raw = os.path.join(out, f"{f:04d}.png"); img.file_format = "PNG"; img.save()
     print("fisheye", len(frames))
