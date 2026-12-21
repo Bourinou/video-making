@@ -1,0 +1,7 @@
+# a pair of spoked wheels on their axle (along y), radius 0.2, centre at the origin
+rims = [torus(0.175,0.028,segs=40,rings=10) | rot(90,0,0) | move(0,y,0) for y in (-0.34,0.34)] | mat("red",color=(0.55,0.04,0.03),roughness=0.35)
+tyres = [torus(0.198,0.013,segs=40,rings=8) | rot(90,0,0) | move(0,y,0) for y in (-0.34,0.34)] | mat("steel",color=(0.7,0.7,0.72),metallic=1,roughness=0.25)
+_sp = [box(0.34,0.025,0.028) | rot(0,i*45,0) for i in range(4)]
+spokes = [_sp | move(0,y,0) for y in (-0.34,0.34)] | mat("red",color=(0.55,0.04,0.03),roughness=0.35)
+hubs = [cyl(0.05,0.07,segs=24) | rot(90,0,0) | move(0,y,0) for y in (-0.34,0.34)] | mat("brass",color=(0.9,0.62,0.22),metallic=1,roughness=0.22)
+axle = cyl(0.03,0.7,segs=16) | rot(90,0,0) | mat("steel",color=(0.7,0.7,0.72),metallic=1,roughness=0.25)
