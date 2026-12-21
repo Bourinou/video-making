@@ -1,0 +1,3 @@
+# spool of the cassette, axis along z: a ring with six teeth, it turns in a hub hole of radius 0.105
+ring = cyl(0.098, 0.12, segs=48) | cut(cyl(0.074, 0.3, segs=48)) | mat("spool", color=(0.96,0.95,0.92), roughness=0.35)
+teeth = box(0.034, 0.022, 0.12, at=(0.062,0,0)) | radial(6) | mat("spool", color=(0.96,0.95,0.92), roughness=0.35)

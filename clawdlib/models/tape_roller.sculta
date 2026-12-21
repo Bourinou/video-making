@@ -1,0 +1,4 @@
+# guide roller of a tape path, its axis along z (the lamp cap faces +z): a steel roller 0.82 long, a cap with three dimples on the open side
+roller = cyl(0.050, 0.80, segs=40) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+neck = cyl(0.022, 0.08, segs=24, at=(0,0,0.43)) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+cap = cyl(0.062, 0.030, segs=48, at=(0,0,0.480)) | cut(cyl(0.013, 0.03, segs=20, at=(0.036,0,0.497)) | radial(3)) | mat("cap", color=(1,0.8,0.2), roughness=0.25)

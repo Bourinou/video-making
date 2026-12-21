@@ -1,0 +1,7 @@
+# open tape reel 1.2 m across, its axis along z (the front flange faces +z): two flanges with three round windows, a hub with a
+# three-tooth hole, the wound tape between them (radius 0.44); 0.80 wide inside
+flanges = cyl(0.60, 0.018, segs=96, at=(0,0,0.409)) | cut(cyl(0.135, 0.10, segs=48, at=(0.345,0,0.409)) | radial(3)) | mirror(z) | mat("flange", color=(0.93,0.92,0.9), roughness=0.2)
+rim = torus(0.60, 0.014, segs=96, rings=12, at=(0,0,0.409)) | mirror(z) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+pack = cyl(0.44, 0.78, segs=96) | mat("tape", color=(0.16,0.08,0.05), roughness=0.3)
+hub = cyl(0.13, 0.05, segs=48, at=(0,0,0.435)) | cut(cyl(0.055, 0.2, segs=32, at=(0,0,0.435))) | mirror(z) | mat("hub", color=(0.9,0.1,0.2), roughness=0.3)
+teeth = box(0.05, 0.02, 0.05, at=(0.045,0,0.432)) | radial(3) | mat("hub", color=(0.9,0.1,0.2), roughness=0.3)
