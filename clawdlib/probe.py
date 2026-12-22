@@ -93,7 +93,7 @@ def run(out, nframes):
         c = corners[o.name]; mv = {f: max((c[f][i] - c[f - 1][i]).length for i in range(8)) for f in range(2, nframes + 1)}
         for f in range(2, nframes + 1):
             if f in cuts or f - 1 in cuts or not (seen[o.name][f] and seen[o.name][f - 1]): continue
-            near = [mv[g] for g in (f - 3, f - 2, f + 2, f + 3) if g in mv]     # f ± 1 left out: a one-frame blip jumps there and back
+            near = [mv[g if g <= nframes else g - nframes + 1] for g in (f - 3, f - 2, f + 2, f + 3) if g >= 2]     # f ± 1 left out: a one-frame blip jumps there and back; past the end = the first frames again (a reel loops)
             if mv[f] > 0.25 * max(spans[o.name], 0.05) and mv[f] > 3 * max(near + [1e-6]):
                 k = (root[o.name], f)
                 if (root[o.name], f - 1) in jumps: continue                    # the way back of a blip already reported
