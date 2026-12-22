@@ -5,7 +5,7 @@ Usage:
   python tools/instagram.py account                      which Instagram account the token gives
   python tools/instagram.py list [-n 10]                 the last posts (id, date, link, likes, comments)
   python tools/instagram.py stats <media_id|permalink>   the insights of one reel
-  python tools/instagram.py publish <video.mp4> --caption-file <txt> [--thumb-ms N]   post the video as a reel (cover = frame at N ms)
+  python tools/instagram.py publish <video.mp4> --caption-file <txt> [--thumb-ms N] [--url LINK]   post the video as a reel (cover = frame at N ms; LINK = public link to the file, when the upload is refused)
 
 `publish` posts for real and cannot be undone from here: only run it when the user asked to post that video,
 with the description they approved."""
@@ -80,20 +80,23 @@ def stats(ref):
     return {d["name"]: (d.get("values") or [{}])[0].get("value") for d in r.get("data", [])}
 
 
-def publish(path, caption, thumb_ms=None):
+def publish(path, caption, thumb_ms=None, url=None):
+    """Post the video. url = a public link to the same file: Meta fetches it itself. Use it when the upload is refused with
+    "ProcessingFailedError", which happens at random with videos over about 40 s, whatever their size."""
     size = os.path.getsize(path)
     if size > MAX_BYTES: sys.exit(f"{path} is {size / 1e6:.0f} MB: a reel is 300 MB at most.")
     uid, name = account()
     print(f"Posting {os.path.basename(path)} ({size / 1e6:.1f} MB) on @{name}...")
-    params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption}
+    params = {"media_type": "REELS", "caption": caption, **({"video_url": url} if url else {"upload_type": "resumable"})}
     if thumb_ms is not None: params["thumb_offset"] = int(thumb_ms)  # cover = the frame at this time (ms); default is frame 0
     c = call(f"{GRAPH}/{uid}/media", params, "POST")
     cid = c["id"]
-    with open(path, "rb") as f:
-        up = call(c["uri"], method="POST", data=f.read(), timeout=1800,
-                  headers={"Authorization": "OAuth " + token(), "offset": "0", "file_size": str(size),
-                           "Content-Type": "application/octet-stream"})
-    if not up.get("success"): sys.exit(f"Upload failed: {json.dumps(up)[:500]}")
+    if not url:
+        with open(path, "rb") as f:
+            up = call(c["uri"], method="POST", data=f.read(), timeout=1800,
+                      headers={"Authorization": "OAuth " + token(), "offset": "0", "file_size": str(size),
+                               "Content-Type": "application/octet-stream"})
+        if not up.get("success"): sys.exit(f"Upload failed: {json.dumps(up)[:500]}")
     for _ in range(30):  # Meta processes the video: up to 5 minutes
         s = call(f"{GRAPH}/{cid}", {"fields": "status_code,status"})
         if s.get("status_code") == "FINISHED": break
@@ -112,7 +115,7 @@ def main():
     sub.add_parser("account")
     l = sub.add_parser("list"); l.add_argument("-n", type=int, default=10)
     s = sub.add_parser("stats"); s.add_argument("media")
-    pb = sub.add_parser("publish"); pb.add_argument("video"); pb.add_argument("--caption-file", required=True); pb.add_argument("--thumb-ms", type=int)
+    pb = sub.add_parser("publish"); pb.add_argument("video"); pb.add_argument("--caption-file", required=True); pb.add_argument("--thumb-ms", type=int); pb.add_argument("--url")
     a = p.parse_args()
     if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if a.cmd == "account":
@@ -129,7 +132,7 @@ def main():
     elif a.cmd == "publish":
         cap = open(a.caption_file, encoding="utf-8").read().strip(); bad = desc.problems(cap)
         if bad: sys.exit("description refused (tools/desc.py):\n" + "\n".join(bad))
-        publish(a.video, cap, a.thumb_ms)
+        publish(a.video, cap, a.thumb_ms, a.url)
 
 
 if __name__ == "__main__":
