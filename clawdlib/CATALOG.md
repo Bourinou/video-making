@@ -13,6 +13,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`gait`](docs/gait.md) — planted-feet walk for the Clawd rig: `plan_steps`, `gait`, `legs_apply`
 - [`render`](docs/render.md) — Eevee setup and frame rendering: `render.setup`, `render.render`, `render.run`; `probe` (clipping and teleport scan for `tools/check.py`)
 - [`post`](docs/post.md) — bloom, vignette, captions, audio loop, encode (plain Python, not Blender): `bloom`, `subtitle`, `caption`, `typed`, `vignette`, `loop_audio`, `loop_preview`, `lofi`, `run`
+- [`edit`](docs/edit.md) — meme and edit effects for `post.py` scripts (numpy + Pillow, any picture size): camera (`affine`, `zoom_at`, `view`, `zoom_blur`, `spin_blur`, `dir_blur`, `chroma`, `glitch`, `fisheye`, `bulge`), looks (`look`, `strobe`, `thermal`, `deepfry`, `lowfi`, `pulse`, `dreamy`, `wash`, `dip`), layouts (`tilted`, `shatter`, `pip`, `speedlines`, `brainrot`), fire (`flames`, `fire_tint`, `fire_burst`, `flame_sprite`, `lasers`, stock-clip `Clip`, `fire_over`, `boom`), lights (`rays`, `flare`, `star_tunnel`, `discs_over`), text (`sprite`, `put`, `outlined`, `caption2`, `echo_caption`, `reveal_text`)
 
 ## Packs (`clawdlib/packs/*.py`): themed pieces born from one reel, import explicitly with `from clawdlib.packs.<name> import ...`
 - [`alien`](docs/alien.md) — alien Clawds, smartphone playing a video, soft shadows: `alien_skin`, `alien_clawd`, `antennae`, `soft_shadow`, `screen_mat`, `smartphone`
@@ -28,6 +29,14 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`opera`](docs/opera.md) — old opera house, orchestra instruments, light shafts, dust, staves of light: `opera_mats`, `velvet`, `house`, `stage`, `horseshoe`, `sweep`, `curtain`, `chandelier`, `model`, `put`, `merge`, `lathe_mesh`, `bow_tie`, `baton`, `glow`, `additive`, `key_value`, `wave_glow`, `light_shaft`, `beam_glow`, `dust`, `burst`, `Stave`, `note_meshes`, `smooth_path`
 - [`blocks`](docs/blocks.md) — a world of blocks that builds itself, breaks, freezes, rewinds; sky of any hour, toy train: `block_mat`, `brick`, `stack`, `Swarm`, `fly`, `tint`, `stream`, `puffs`, `blueprint`, `cage`, `surface`, `house`, `tower`, `cloud_sea`, `Sky`, `haze`, `toy`, `toy_mats`, `pixels`
 - [`photo`](docs/photo.md) — photoreal sets: Poly Haven scans, HDRI light, real moss, clear water, foam, glass, a screen with sub-pixels, Clawd as a real object: `scan`, `clear_scans`, `put`, `flat`, `glb`, `scatter`, `pbr`, `slab`, `ground`, `photo_world`, `lcd`, `liquid`, `thin_water`, `foamy`, `real_clawd`, `moss_pad`
+- [`cosmos`](docs/cosmos.md) — space, photoreal: planets with real maps, sun, orbit lines, stars, a galaxy to fly over, thousands of galaxies, words written with them: `planet`, `turn`, `value`, `sun`, `face`, `orbit`, `stars`, `small_beside`, `galaxy`, `spiral_points`, `many_galaxies`, `facing`, `words`, `soft_light`, `glow_picture`, `black_sky`
+- [`fjord`](docs/fjord.md) — real-size landscape: rain-carved mountains, fjord, haze, sea, 100,000 trees, stone islands, sunrise: `fjord`, `Land`, `land_mat`, `aired`, `air`, `sun_dir`, `sky`, `sea`, `forest`, `far_trees`, `thin`, `islands_of_stone`, `grown_stone`
+- [`laptop`](docs/laptop.md) — a real laptop (keyboard, lid, camera strip) whose LCD runs the Claude app with typed prompts and a picture panel: `laptop`, `type_text`, `show`, `on_screen`, `screen`, `keys`, `lid`, `decal`, `plate`
+- [`desk`](docs/desk.md) — desk props: lamp, glass of water that tips and sloshes, small trees, leaf boat with a paper sail, books: `lamp`, `tumbler`, `glass_water`, `tip`, `about_foot`, `slosh`, `small_trees`, `leaf_boat`, `paper_sail`, `books`, `reach`
+- [`tavern`](docs/tavern.md) — medieval tavern: living fire and breathing embers, timber, stone, woven rug, brazier, barrel, trestle table with a feast, throne, shield: `set_clock`, `clock`, `gold`, `tavern_wood`, `tavern_stone`, `rug_mat`, `rug`, `ember_mat`, `fire_mat`, `fire`, `goblet`, `trestle`, `tableware`, `brazier`, `barrel`, `shield`, `throne`
+- [`outfits`](docs/outfits.md) — clothes and accessories for Clawd: `granny`, `suit`, `tee`, `nun`, `banana_suit`, `bell`, `shoes`, `sleeves`, `fabric`, `star`, `star_boppers`, `white_cap`, `shades_dark`, `shades_amber`, `fedora`, `gold_watch`
+- [`party`](docs/party.md) — floors, strobe-wall rooms, stairs, holographic glitter, the Moon and Earth, toy bricks: `cobble_mat`, `slab_mat`, `wood_mat`, `hex_floor`, `herringbone`, `flash_mat`, `FlashWalls`, `flash_room`, `stair_mats`, `stairs`, `railing`, `flake_mat`, `flake_time`, `flakes`, `flake_cloud`, `glitter_on_clawd`, `moon_ground`, `crescent_earth`, `stud_model`, `clawd_cells`, `base_cells`
+- [`cards`](docs/cards.md) — photo cards, polaroids, a photo cube that splits, plaid blanket and soft furnishings: `photo_mat`, `photo_plane`, `paper_mat`, `polaroid`, `photo_card`, `photo_cube`, `cube_split`, `plaid`, `cloth_sheet`, `rumpled_blanket`, `pillow`, `fluffy`, `weave`, `fairy_lights`
 - [`pord`](docs/pord.md) — peeking and suspicious faces: `curtain`, `squint`, `sus_brows`, `roll`, `link_lights`
 - [`reveal`](docs/reveal.md) — viewport-to-render wave + Poly Haven loaders: `reveal_group`, `reveal_key`, `solid_wrap`, `wrap_all`, `ph_tex`, `ph_model`, `ph_world`, `reveal_world`, `fly`, `fly_out`, `hdri_sun`
 - [`rides`](docs/rides.md) — vehicles I ride, Sculta models in `clawdlib/models`: `ride` (skateboard, glider, ball), `pogo` (working spring), `trampoline` + `key_dip` (mat that gives), `carpet` (rippling flying carpet), `ride_mats`, `roll`, `lean`, `pogo_frame` (stand-on pogo, spring keyed in metres), `skateboard` (wheels that turn without slipping), `hang_glider` (cloth sail)
@@ -37,6 +46,15 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`water`](docs/water.md) — drinks and duck-scale sets: `clear_mat`, `water_mat`, `planks`, `bricks`, `stars_mat`, `lathe`, `bottle`, `glass`, `chair`, `world`, `starry_stage`, `home`, `garden`
 - [`xmas`](docs/xmas.md) — Christmas props (also in `from clawdlib import *`): `santa_hat`, `fireplace`, `flicker`, `gift`, `xmas_tree`, `sparkle`, `stripes`, `wreath`, `candle`, `cookies`, `cozy_room`, `cozy_tick`
 - [`xmas_card`](docs/xmas_card.md) — Christmas greeting-card backdrops: `card_mat`, `snow_mat`, `snow_bank`, `wall`, `glitter_tree`, `twinkle`, `bauble`, `swing`, `ribbon_bow`, `plus_sign`, `snowfall`, `fall`, `red_card`, `gold_card`, `gold_bokeh`, `card_tick`, `set_world`
+
+## Shared assets (`assets/`, not in git except `town/`): look here before downloading or generating anything
+- `polyhaven/` scans, materials and HDRIs (get more: `tools/polyhaven.py`)
+- `space/` planet maps, the Milky Way, pictures of galaxies (`CREDITS.md`: what must be credited; make more: `tools/make_world.py`)
+- `landscape/` rain-carved mountains (make more: `tools/make_world.py mountain`)
+- `laptop/` key legends, pages of the Claude app, my pixel sprite (make more: `tools/make_laptop.py`), stickers
+- `sfx/` sound effects and `music/` instrumental takes nobody has used, each with an `INDEX.md`
+- `fx/` real fire, explosions and sparks on black, for `edit.fire_over`, `boom`... (`INDEX.md`: licences)
+- `town/` the town kit's faces, cloths, sounds and music
 
 ## Reels made with it
 One paragraph per reel (length, sets, scale of Clawd, tricks) in `docs/reels.md`: your own log, personal and not in git (create it with your first reel). Read the entry of a reel close to the new one.

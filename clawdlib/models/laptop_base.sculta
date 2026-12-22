@@ -1,0 +1,12 @@
+# 16 inch laptop, base (deck, wells for the keys and the touchpad, hinge); unit = 10 cm, centre of the deck at the origin, top of the deck z = 0.165
+_deck = box(3.57,2.52,0.135,at=(0,0,0.0975)) | bevel(vertical,0.1,segs=8) | bevel(all,0.022,segs=4)
+_well = box(3.3,1.055,0.05,at=(-0.017,0.322,0.178)) | bevel(vertical,0.022,segs=4)
+_groove = box(1.2,0.745,0.05,at=(-0.387,-0.752,0.1875)) | bevel(vertical,0.02,segs=4)
+_nose = box(0.98,0.05,0.05,at=(-0.017,-1.27,0.168)) | bevel(vertical,0.02,segs=3)
+_hinge = box(2.96,0.16,0.09,at=(0,1.2,0.165)) | bevel(vertical,0.01,segs=2)
+body = _deck | cut(_well) | cut(_groove) | cut(_nose) | cut(_hinge) | mat("body",color=(0.016,0.018,0.028),metallic=0.35,roughness=0.42)
+floor = box(3.296,1.051,0.012,at=(-0.017,0.322,0.148)) | mat("well",color=(0.008,0.008,0.01),roughness=0.6)
+pad = box(1.194,0.739,0.02,at=(-0.387,-0.752,0.1545)) | bevel(vertical,0.018,segs=4) | bevel(top,0.002) | mat("pad",color=(0.017,0.019,0.028),metallic=0.35,roughness=0.36)
+usb = box(0.07,0.13,0.05,at=(-1.81,0.72,0.105)) | bevel(all,0.012,segs=2) | mat("plastic",color=(0.012,0.012,0.013),roughness=0.4)
+feet = [box(0.3,0.05,0.03,at=(x,-1.05,0.02)) | bevel(all,0.01) for x in (-1.25,1.25)] | mat("rubber",color=(0.02,0.02,0.02),roughness=0.8)
+rail = box(3.0,0.06,0.03,at=(0,0.98,0.02)) | bevel(all,0.01) | mat("rubber",color=(0.02,0.02,0.02),roughness=0.8)
