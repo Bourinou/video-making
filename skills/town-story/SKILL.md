@@ -24,6 +24,9 @@ Ask the watermark question of `AGENTS.md` before starting; yes -> `"watermark": 
 7. **Preview**: say the time (~0.14 s per frame), `run.py <slug> preview` in the background, send `output/<slug>_preview.mp4`.
 8. **Final** (when asked): say the time (~0.5 s per frame), `run.py <slug> final` in the background. Sound-only fixes: `assemble`.
 9. **Deliver**: send the mp4; say what was not checked (sound by ear). Give the description as a ready-to-paste block: one short funny
-   first-person line, blank line, the `HASHTAGS` of the root `.env` + tags up to 5 in total, checked with `python tools/desc.py`. Nothing else.
+   first-person line, blank line, the `HASHTAGS` of the root `.env` + tags up to 5 in total, checked with `python tools/desc.py`. Nothing else in the block.
+   **Never propose a hashtag without checking it**: list about 8 candidates about the story (theme, place, style), run `python tools/hashtags.py <candidates>`
+   from the root, drop every one that is not `OK` (under 100,000 posts, or no count) and look for others if too few are left; among the `OK` ones take the
+   closest to the content, not just the biggest. Put them in `"tags"` of `script.json` and give their post counts outside the block.
 10. **Keep what is reusable**: new sets/props/sounds/tracks into the kit, their row in `sets_catalog.md` or the README table, user feedback
     into "Lessons learned". Commit the kit changes (`town: <what>`); the project folder itself is personal and not in git.
