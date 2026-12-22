@@ -1,4 +1,4 @@
-"""Check a description (caption in the first person, blank line, exactly 5 hashtags starting with the HASHTAGS of the root .env) and print it ready to paste.
+"""Check a description (caption in the first person, blank line, exactly 5 hashtags starting with the HASHTAGS of the root .env, and if a source must be credited: a blank line and the credits on one line) and print it ready to paste.
 Usage: python tools/desc.py <file.txt>      (or the text on stdin; exit code 1 = fix it)"""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +9,10 @@ N_TAGS = 5
 
 def problems(text):
     bad = []; lines = text.strip("\n").split("\n")
+    if len(lines) > 4 and not lines[-2].strip() and "#" not in lines[-1] and lines[-3].lstrip().startswith("#"):      # caption, blank, hashtags, blank, credits
+        acc = env.get("WATERMARK").lstrip("@").lower()
+        if acc and acc in lines[-1].lower(): bad.append("never the account name in the credits")
+        lines = lines[:-2]
     if len(lines) < 3: return ["need the caption, one blank line, then the hashtags line"]
     cap, blank, tags = lines[:-2], lines[-2], lines[-1].split()
     if blank.strip(): bad.append("the line before the hashtags must be empty (caption, blank line, hashtags)")
