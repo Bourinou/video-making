@@ -196,16 +196,29 @@ def peppermint(name, r, h, loc, parent=None, rot=None, a=(222, 22, 38), b=(252, 
     return o
 
 
+def treats(name, spots, z, parent=None, seed=0):
+    """Sweets lying about on the icing: spots = [(x, y)...] at height z; gumdrops, mints and little iced cookies in turn (about 0.3 wide, 0.2 tall at most)."""
+    from .north_pole import gingerbread_mats
+    R = random.Random(seed); G = gingerbread_mats(name); SUG = [bump(mat(f"{name}_gum{j}", c, 0.55), 140, 0.7) for j, c in enumerate(((224, 26, 44), (38, 168, 74), (250, 186, 40), (240, 92, 150), (64, 150, 230)))]
+    for i, (x, y) in enumerate(spots):
+        k = i % 3; s = R.uniform(0.85, 1.1)
+        if k == 0: gumdrop(f"{name}_g{i}", 0.13 * s, (x, y, z), SUG[(i // 3) % 5], parent)
+        elif k == 1: peppermint(f"{name}_p{i}", 0.14 * s, 0.075, (x, y, z + 0.038), parent, (0, 0, R.uniform(0, 3)))
+        else:                                              # a round cookie with a wavy ring of icing and a button in the middle
+            r = 0.16 * s; cyl(f"{name}_c{i}", r, 0.05, (x, y, z + 0.025), G["dough"], parent, seg=40, bev=0.02); a0 = R.uniform(0, 3)
+            tube(f"{name}_i{i}", [(x + r * (0.74 + 0.08 * math.sin(7 * a)) * math.cos(a + a0), y + r * (0.74 + 0.08 * math.sin(7 * a)) * math.sin(a + a0), z + 0.052) for a in [2 * PI * j / 56 for j in range(57)]], [0.012] * 57, G["icing"], parent); gumdrop(f"{name}_d{i}", 0.035, (x, y, z + 0.048), SUG[(i + 2) % 5], parent)
+
+
 class CandySynth(GiantSynth):
     """The same keyboard baked: gingerbread body, white icing that runs, marshmallow keys, chocolate sharps, candy-cane rails, gumdrops and mints.
     Same size and same use as GiantSynth (`spot`, `top`, `press`, `deck`), so the players and the cameras do not change."""
     def __init__(self, name, names, kw=0.8, parent=None, names_on=DO):
         from .north_pole import gingerbread_mats
         self.names, self.kw, self.keys, self.x = names, kw, [], []; self.g = g = empty(name, (0, 0, 0), parent); nat = [n for n in names if "#" not in n]; N = len(nat); KT, HY, YF = self.KT, self.HY, self.YF; i = 0
-        G = gingerbread_mats(name); D, IC = G["dough"], G["icing"]; P_(IC).inputs["Roughness"].default_value = 0.5; P_(IC).inputs["Base Color"].default_value = (*lin((234, 236, 240)), 1); ink = mat(name + "_ink", (84, 34, 16), 0.45)
+        G = gingerbread_mats(name); D, IC = G["dough"], G["icing"]; P_(IC).inputs["Roughness"].default_value = 0.5; P_(IC).inputs["Base Color"].default_value = (*lin((212, 217, 226)), 1); ink = mat(name + "_ink", (84, 34, 16), 0.45)
         for k, n in enumerate(names):
             sharp = "#" in n; x = ((i - 0.5) if sharp else i) * kw - (N - 1) / 2 * kw; i += 0 if sharp else 1; self.x.append(x); p = empty(f"{name}_k{k}", (x, HY, KT - 0.13), g)
-            m = coat(lit_mat(f"{name}_m{k}", (78, 38, 20) if sharp else (248, 214, 208), hue(n), 0.32 if sharp else 0.62), 0.45 if sharp else 0.08, 0.2)
+            m = coat(lit_mat(f"{name}_m{k}", (78, 38, 20) if sharp else (238, 200, 193), hue(n), 0.32 if sharp else 0.62), 0.45 if sharp else 0.08, 0.2)
             if sharp:                                      # a bar of chocolate: a slab and its squares
                 box(f"{name}_key{k}", (kw * 0.56, 1.5, 0.15), (0, -0.75, 0.165), m, p, 0.03, 4)
                 for j in range(4):

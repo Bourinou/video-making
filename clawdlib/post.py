@@ -60,11 +60,14 @@ def typed(im, text, x=0.1, yr=0.2, size=96, fill=(255, 255, 255), stroke=(40, 24
     return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
-def watermark(im, text, dark=False):
+def watermark(im, text, dark=False, shadow=False):
     """Discreet account mark: thin condensed text at 45 %, 2.2 % of the frame height, bottom-left of the safe zone, under the subtitles.
-    White by default; dark=True (dark grey, 37 %) on a white backdrop. `text` is the WATERMARK of the root .env, never typed in the code."""
+    White by default; dark=True (dark grey, 37 %) on a white backdrop; shadow=True: white with a soft dark halo, when the backdrop goes from white to dark. `text` is the WATERMARK of the root .env, never typed in the code."""
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(lay).text((int(W * 0.054), int(H * 0.885)), text, font=F_THIN, fill=(40, 40, 40, 94) if dark else (255, 255, 255, 115), anchor="lm")
+    if shadow:
+        ImageDraw.Draw(lay).text((int(W * 0.054), int(H * 0.885)), text, font=F_THIN, fill=(60, 32, 20, 150), stroke_width=1, stroke_fill=(60, 32, 20, 150), anchor="lm"); lay = lay.filter(ImageFilter.GaussianBlur(2.2))
+        im = Image.alpha_composite(im.convert("RGBA"), lay); lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(lay).text((int(W * 0.054), int(H * 0.885)), text, font=F_THIN, fill=(40, 40, 40, 94) if dark else (255, 255, 255, 165 if shadow else 115), anchor="lm")
     return Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
 
 
@@ -104,7 +107,7 @@ def lofi(src, dst, n, fps, size=(180, 320), q=20, rate=15):
 def run(tl, frames, wk, out, audio, sub_y=0.74, bloom_thr=240, bloom_k=0.35):
     """Standard post for a trend: bloom, vignette, glowing subtitles (tl.LINES), white flashes (tl.FLASH), then mp4 with looped audio.
     tl = the trend's timeline module (FPS, NFRAMES, LINES, optional FLASH, optional VIGNETTE strength: 0 for bright flat backdrops, optional CAPTION = (text, y ratio) held the whole reel,
-    optional WATERMARK = True or "dark": the WATERMARK name of the root .env on every frame, optional LOFI = True or a dict of lofi() settings).
+    optional WATERMARK = True, "dark" or "shadow": the WATERMARK name of the root .env on every frame, optional LOFI = True or a dict of lofi() settings).
     No fade, no signature: the reel must loop."""
     tmp = os.path.join(wk, "post"); os.makedirs(tmp, exist_ok=True); lofi_cfg = getattr(tl, "LOFI", None)
     wm = getattr(tl, "WATERMARK", False); wm_text = os.environ.get("WATERMARK", "") if wm else ""
@@ -134,7 +137,7 @@ def run(tl, frames, wk, out, audio, sub_y=0.74, bloom_thr=240, bloom_k=0.35):
         if getattr(tl, "CAPTION", None): im = caption(im, *tl.CAPTION)
         for t0, t1, text in getattr(tl, "TYPED", []):
             if t0 <= t < t1: im = typed(im, text)
-        if wm_text: im = watermark(im, wm_text, wm == "dark")
+        if wm_text: im = watermark(im, wm_text, wm == "dark", wm == "shadow")
         a = 0 if lofi_cfg else flash(t)
         (Image.blend(im, white, a) if a else im).save(os.path.join(tmp, f"{f:04d}.png"))
     dur = tl.NFRAMES / tl.FPS; mix = os.path.join(wk, "loop.wav"); loop_audio(audio, mix, dur)
