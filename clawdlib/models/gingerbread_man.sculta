@@ -1,0 +1,9 @@
+# gingerbread man cookie standing in the xz plane, 1 m tall, feet at z=0, front at -y: dough, icing piping, 3 gumdrop buttons, eyes, smile
+body = add([box(0.30,0.09,0.40,at=(0,0,0.47)), cyl(0.185,0.09,axis=y,segs=40,at=(0,0,0.80)), box(0.72,0.09,0.17,at=(0,0,0.585)), cyl(0.085,0.09,axis=y,segs=28,at=(0.36,0,0.585)), cyl(0.085,0.09,axis=y,segs=28,at=(-0.36,0,0.585)), box(0.17,0.09,0.40,rot=(0,-16,0),at=(0.125,0,0.26)), box(0.17,0.09,0.40,rot=(0,16,0),at=(-0.125,0,0.26)), cyl(0.095,0.09,axis=y,segs=28,at=(0.178,0,0.095)), cyl(0.095,0.09,axis=y,segs=28,at=(-0.178,0,0.095))]) | bevel(outer_rim,0.012,segs=2) | mat("dough",color=(0.55,0.26,0.09),roughness=0.8)
+wrists = tube([(0.31,-0.05,0.515),(0.295,-0.05,0.55),(0.325,-0.05,0.585),(0.295,-0.05,0.62),(0.31,-0.05,0.655)],r=0.012) | mirror(x) | mat("icing",color=(0.97,0.96,0.93),roughness=0.5)
+ankles = tube([(0.085,-0.05,0.14),(0.125,-0.05,0.17),(0.155,-0.05,0.135),(0.20,-0.05,0.16),(0.24,-0.05,0.12)],r=0.012) | mirror(x) | mat("icing",color=(0.97,0.96,0.93),roughness=0.5)
+smile = tube([(-0.085,-0.05,0.765),(-0.055,-0.05,0.735),(0,-0.05,0.72),(0.055,-0.05,0.735),(0.085,-0.05,0.765)],r=0.012) | mat("icing",color=(0.97,0.96,0.93),roughness=0.5)
+eyes = sphere(0.022,segs=16,at=(0.065,-0.05,0.83)) | mirror(x) | mat("icing",color=(0.97,0.96,0.93),roughness=0.5)
+button1 = sphere(0.032,segs=20,at=(0,-0.05,0.60)) | mat("red",color=(0.75,0.02,0.03),roughness=0.3)
+button2 = sphere(0.032,segs=20,at=(0,-0.05,0.50)) | mat("green",color=(0.03,0.45,0.10),roughness=0.3)
+button3 = sphere(0.032,segs=20,at=(0,-0.05,0.40)) | mat("red",color=(0.75,0.02,0.03),roughness=0.3)

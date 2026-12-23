@@ -47,6 +47,7 @@ Everything reusable, by module. In a scene: `from clawdlib import *` (inside Ble
 - [`water`](docs/water.md) — drinks and duck-scale sets: `clear_mat`, `water_mat`, `planks`, `bricks`, `stars_mat`, `lathe`, `bottle`, `glass`, `chair`, `world`, `starry_stage`, `home`, `garden`
 - [`xmas`](docs/xmas.md) — Christmas props (also in `from clawdlib import *`): `santa_hat`, `fireplace`, `flicker`, `gift`, `xmas_tree`, `sparkle`, `stripes`, `wreath`, `candle`, `cookies`, `cozy_room`, `cozy_tick`
 - [`xmas_card`](docs/xmas_card.md) — Christmas greeting-card backdrops: `card_mat`, `snow_mat`, `snow_bank`, `wall`, `glitter_tree`, `twinkle`, `bauble`, `swing`, `ribbon_bow`, `plus_sign`, `snowfall`, `fall`, `red_card`, `gold_card`, `gold_bokeh`, `card_tick`, `set_world`
+- [`north_pole`](docs/north_pole.md) — gingerbread village under an aurora, snow that buries people, stretching stubs, sticker words, gingerbread wipe: `striped`, `ice_mat`, `lumpy`, `gingerbread_mats`, `aurora_sky`, `Burst`, `Snowload`, `reach`, `stub_end`, `eyes_now`, `eye_tilt`, `sticker`, `cookie_wipe`, `key_wipe`
 
 ## Shared assets (`assets/`, not in git except `town/`): look here before downloading or generating anything
 - `polyhaven/` scans, materials and HDRIs (get more: `tools/polyhaven.py`)
