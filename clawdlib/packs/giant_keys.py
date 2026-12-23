@@ -87,7 +87,7 @@ class Hopper:
                 return dict(pos=(p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, z), air=min(1.0, (4 * u * (1 - u)) ** 1.4 * 1.3) * min(1.0, H / 0.3), vz=4 * H * (1 - 2 * u) / T, sq=1 + (0.10 * abs(1 - 2 * u) * ease(u / 0.25) - 0.20 * (1 - ease(u / 0.25))) * min(1.0, H / 0.3), dx=p1[0] - p0[0], k=None)
             pre = ease(1 - (a - t) / 0.10) * min(1.0, (b - land) / 0.34) ** 2                # he crouches just before he jumps
         else: pre = 0.0
-        d = t - land; sq = 1 - 0.24 * (d / 0.045) * math.exp(1 - d / 0.045) + 0.05 * math.exp(-d / 0.12) * math.sin(max(0.0, d - 0.12) * 22) - 0.20 * pre; z = self.syn.top(prev, p0[1], press) if isinstance(prev, int) else p0[2]
+        d = t - land; sq = 1 - 0.18 * (d / 0.06) * math.exp(1 - d / 0.06) + 0.05 * math.exp(-d / 0.12) * math.sin(max(0.0, d - 0.12) * 22) - 0.20 * pre; z = self.syn.top(prev, p0[1], press) if isinstance(prev, int) else p0[2]
         nx = self._spot(self.N[i][1])[0] - p0[0] if i < len(self.N) else 0.0; return dict(pos=(p0[0], p0[1], z), air=0.0, vz=0.0, sq=sq, dx=nx, k=prev if isinstance(prev, int) else None)
 
 
@@ -129,6 +129,16 @@ def horn(name, parent):
     fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(pr) - 1) for i in range(n)]; fixn(mesh(name + "_bl", vs, fs, gold(name + "_g"), b, (0, 0, 0), True)); return b
 
 
+
+def tuba(name, parent):
+    """A candy cane bent into a tuba, for an s = 1 Clawd: from his mouth round his right side (-X), the gold bell above his shoulder, so his face stays in view.
+    Returns the bell (scale it to blow)."""
+    g = empty(name, (0, 0, 0), parent); cane(name + "_c", [(0, -0.40, 0.52), (-0.10, -0.56, 0.48), (-0.36, -0.62, 0.34), (-0.66, -0.52, 0.22), (-0.90, -0.30, 0.30), (-0.97, -0.20, 0.62), (-0.96, -0.19, 0.95), (-0.95, -0.20, 1.16)], [0.035, 0.05, 0.065, 0.075, 0.085, 0.095, 0.105, 0.12], g, turns=2.6)
+    b = empty(name + "_bell", (-0.95, -0.20, 1.14), g); b.rotation_euler = (0.55, -0.18, 0); vs, fs = [], []; pr = [(0.12, 0), (0.135, 0.08), (0.19, 0.17), (0.30, 0.25), (0.335, 0.27), (0.31, 0.275), (0.18, 0.17), (0.11, 0.06), (0.10, 0.0)]; n = 48
+    for r, z in pr: vs += [(r * math.cos(2 * PI * i / n), r * math.sin(2 * PI * i / n), z) for i in range(n)]
+    fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(pr) - 1) for i in range(n)]; gd = coat(mat("horn_gold", (255, 190, 60), 0.25, (255, 170, 40), 0.15), 0.6, 0.08); P_(gd).inputs["Metallic"].default_value = 0.5; fixn(mesh(name + "_bl", vs, fs, gd, b, (0, 0, 0), True)); return b
+
+
 def haze(name, col, a=0.75):
     """Smoke: see-through at the edge of each lump, denser in its middle."""
     m = mat(name, col, 1.0, col, 0.12, spec=0.0); nt = m.node_tree; lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5; mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"
@@ -151,3 +161,103 @@ class Smoke:
     def key(self, t, f):
         for o, t0, p, v, r, life in self.it:
             u = (t - t0) / life; k = 0.0 if not 0 < u < 1 else r * math.sin(PI * u ** 0.55) ** 0.8; w = 1 - (1 - min(1, max(0, u))) ** 2; o.location = p + v * life * w; o.scale = (k, k, k * 0.9); o.rotation_euler = (0.6 * w, 0.4 * w, 1.3 * w); key(o, "location", f); key(o, "scale", f); key(o, "rotation_euler", f)
+
+
+# ---------------- the gingerbread keyboard ----------------
+def icing_drip(name, x0, x1, y, z, r, m, parent=None, seed=0, long=0.22):
+    """A bead of icing along x at (y, z) that runs down in drops of different lengths (one mesh)."""
+    R = random.Random(seed); bm = bmesh.new(); n = max(2, int(round((x1 - x0) / (r * 2.1)))); st = (x1 - x0) / n
+
+    def ball(p, s): bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0, matrix=Matrix.Translation(p) @ Matrix.Diagonal((*s, 1)))
+    c = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r, radius2=r, depth=x1 - x0, matrix=Matrix.Translation(((x0 + x1) / 2, y, z)) @ Matrix.Rotation(PI / 2, 4, "Y"))
+    for x in (x0, x1): ball((x, y, z), (r, r, r))
+    for i in range(n):
+        x = x0 + (i + 0.5) * st; L = long * (0.25 + 0.75 * R.random()) * (1.0 if i % 2 else 0.45); q = r * R.uniform(0.80, 1.0)
+        bmesh.ops.create_cone(bm, cap_ends=False, segments=14, radius1=q * 0.86, radius2=q, depth=L, matrix=Matrix.Translation((x, y, z - L / 2))); ball((x, y, z - L), (q * 0.96, q * 0.96, q * 1.15))
+    return from_bm(name, bm, m, parent, (0, 0, 0), True)
+
+
+def gumdrop(name, r, loc, m, parent=None, rot=None):
+    """A sugared gumdrop standing on its flat side (rot turns it, e.g. (PI / 2, 0, 0) to stick it on a front face)."""
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co; k = 1 - 0.28 * max(0, z); v.co = (x * r * k, y * r * k, max(-0.02, z) * r * 1.15)
+    o = from_bm(name, bm, m, parent, loc, True)
+    if rot: o.rotation_euler = rot
+    return o
+
+
+def peppermint(name, r, h, loc, parent=None, rot=None, a=(222, 22, 38), b=(252, 248, 242)):
+    """A round mint with red and white swirls."""
+    from .north_pole import striped
+    m = striped(name + "_m", lambda op, x, y, z: op("ADD", op("MULTIPLY", op("ARCTAN2", y, x), 6 / (2 * PI)), op("ADD", op("MULTIPLY", op("SQRT", op("ADD", op("MULTIPLY", x, x), op("MULTIPLY", y, y))), 1.1 / r), 9.0)), a, b, 0.18)
+    o = cyl(name, r, h, loc, m, parent, seg=48, bev=h * 0.42)
+    if rot: o.rotation_euler = rot
+    return o
+
+
+class CandySynth(GiantSynth):
+    """The same keyboard baked: gingerbread body, white icing that runs, marshmallow keys, chocolate sharps, candy-cane rails, gumdrops and mints.
+    Same size and same use as GiantSynth (`spot`, `top`, `press`, `deck`), so the players and the cameras do not change."""
+    def __init__(self, name, names, kw=0.8, parent=None, names_on=DO):
+        from .north_pole import gingerbread_mats
+        self.names, self.kw, self.keys, self.x = names, kw, [], []; self.g = g = empty(name, (0, 0, 0), parent); nat = [n for n in names if "#" not in n]; N = len(nat); KT, HY, YF = self.KT, self.HY, self.YF; i = 0
+        G = gingerbread_mats(name); D, IC = G["dough"], G["icing"]; P_(IC).inputs["Roughness"].default_value = 0.5; P_(IC).inputs["Base Color"].default_value = (*lin((234, 236, 240)), 1); ink = mat(name + "_ink", (84, 34, 16), 0.45)
+        for k, n in enumerate(names):
+            sharp = "#" in n; x = ((i - 0.5) if sharp else i) * kw - (N - 1) / 2 * kw; i += 0 if sharp else 1; self.x.append(x); p = empty(f"{name}_k{k}", (x, HY, KT - 0.13), g)
+            m = coat(lit_mat(f"{name}_m{k}", (78, 38, 20) if sharp else (248, 214, 208), hue(n), 0.32 if sharp else 0.62), 0.45 if sharp else 0.08, 0.2)
+            if sharp:                                      # a bar of chocolate: a slab and its squares
+                box(f"{name}_key{k}", (kw * 0.56, 1.5, 0.15), (0, -0.75, 0.165), m, p, 0.03, 4)
+                for j in range(4):
+                    for s in (-1, 1): box(f"{name}_sq{k}", (kw * 0.235, 0.32, 0.07), (s * kw * 0.13, -0.19 - j * 0.373, 0.255), m, p, 0.03, 3)
+            else:                                          # a slab of marshmallow
+                box(f"{name}_key{k}", (kw - 0.03, HY - YF, 0.26), (0, (YF - HY) / 2, 0), m, p, 0.075, 6); s_ = names_on[n]; t = text(f"{name}_let{k}", s_, 0.30 if len(s_) > 2 else 0.34, (0, YF - HY + 0.30, 0.1315), ink, p); t.rotation_euler = (0, 0, 0)
+            self.keys.append((p, m, sharp))
+        W = self.W = N * kw + 0.62; self.deck = 1.024
+        box(name + "_base", (W, 5.9, 0.22), (0, -0.8, 0.11), D, g, 0.09, 5); box(name + "_lip", (W, 0.24, 0.52), (0, -3.65, 0.26), D, g, 0.09, 6); box(name + "_deck", (W, 2.92, 0.96), (0, 0.72, 0.48), D, g, 0.10, 6)
+        for s in (-1, 1): box(name + "_cheek", (0.28, 3.1, 0.5), (s * (W / 2 - 0.14), -2.2, 0.25), D, g, 0.08, 5)
+        box(name + "_well", (W - 0.5, 2.8, 0.02), (0, -2.15, 0.215), mat(name + "_dark", (74, 38, 18), 0.7), g, 0)
+        # icing: a sheet on the deck that runs over its front, a bead on the front lip, piped dots along the floor
+        box(name + "_sheet", (W - 0.16, 2.76, 0.07), (0, 0.72, 0.985), IC, g, 0.03, 4); icing_drip(name + "_run", -W / 2 + 0.14, W / 2 - 0.14, -0.70, 0.965, 0.055, IC, g, 3, 0.13)
+        icing_drip(name + "_drip", -W / 2 + 0.10, W / 2 - 0.10, -3.735, 0.475, 0.062, IC, g, 5, 0.24)
+        bm = bmesh.new(); nd = int(W / 0.17)
+        for j in range(nd + 1): bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.07, matrix=Matrix.Translation((-W / 2 + 0.03 + j * (W - 0.06) / nd, -3.78, 0.074)))
+        from_bm(name + "_dots", bm, IC, g, (0, 0, 0), True)
+        # candy: canes along the sides, gumdrops and mints on the front, sprinkles in the icing
+        for s in (-1, 1): cane(f"{name}_rail{s}", [(s * (W / 2 - 0.14), y, 0.505) for y in (-3.62, -2.7, -1.7, -0.82)], 0.066, g, turns=2.4, n=90)
+        SUG = [bump(mat(f"{name}_gum{j}", c, 0.55), 140, 0.7) for j, c in enumerate(((224, 26, 44), (38, 168, 74), (250, 186, 40), (240, 92, 150), (64, 150, 230)))]; ng = 12
+        for j in range(ng):
+            x = -W / 2 + 0.95 + j * (W - 1.9) / (ng - 1); gumdrop(f"{name}_gum", 0.098, (x, -3.772, 0.185), SUG[j % 5], g, (PI / 2, 0, 0))
+        for s in (-1, 1): peppermint(f"{name}_mint{s}", 0.185, 0.10, (s * (W / 2 - 0.42), -3.81, 0.235), g, (PI / 2, 0, 0))
+        R = random.Random(8); VF = [([], []) for _ in SUG]
+        for j in range(170):                               # flat grains, one mesh per colour
+            x, y, a = R.uniform(-W / 2 + 0.2, W / 2 - 0.2), R.uniform(-0.55, 2.0), R.uniform(0, PI); vs, fs = VF[j % 5]; o = len(vs); c, s = math.cos(a), math.sin(a)
+            for u, v, z in ((-0.045, -0.013, 0), (0.045, -0.013, 0), (0.045, 0.013, 0), (-0.045, 0.013, 0), (-0.038, -0.008, 0.003), (0.038, -0.008, 0.003), (0.038, 0.008, 0.003), (-0.038, 0.008, 0.003)): vs.append((x + u * c - v * s, y + u * s + v * c, 1.0195 + z))
+            fs += [(o + 4, o + 5, o + 6, o + 7)] + [(o + q, o + (q + 1) % 4, o + 4 + (q + 1) % 4, o + 4 + q) for q in range(4)]
+        for j, (vs, fs) in enumerate(VF): fixn(mesh(f"{name}_sprinkle{j}", vs, fs, SUG[j], g))
+
+
+# ---------------- who is playing ----------------
+class Tunes:
+    """Little notes that fly out of an instrument each time it sounds. items = [(t0, point, colour index, side drift[, scale])]; key(t, f) every frame."""
+    def __init__(self, name, items, cols, size=0.2, life=0.8):
+        self.it, self.size, self.life = [], size, life; me = []
+        for j, c in enumerate(cols):
+            bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=0.30, matrix=Matrix.Rotation(-0.35, 4, "Y") @ Matrix.Diagonal((1.15, 0.55, 0.85, 1)))
+            bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((0.29, 0, 0.62)) @ Matrix.Diagonal((0.09, 0.16, 1.24, 1))); bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((0.46, 0, 1.06)) @ Matrix.Rotation(0.75, 4, "Y") @ Matrix.Diagonal((0.50, 0.16, 0.17, 1)))
+            d = bpy.data.meshes.new(f"{name}_n{j}"); bm.to_mesh(d); bm.free(); d.materials.append(coat(mat(f"{name}_c{j}", c, 0.3, c, 0.55), 0.6, 0.1)); me.append(d)
+        for i, (t0, p, c, dx, *z) in enumerate(items): o = link(bpy.data.objects.new(f"{name}{i}", me[c % len(me)]), None, p); o.visible_shadow = False; self.it.append((o, t0, Vector(p), dx, i, z[0] if z else 1.0))
+
+    def key(self, t, f):
+        for o, t0, p, dx, i, z in self.it:
+            u = (t - t0) / self.life
+            if -0.2 < u < 1.2: w = 1 - (1 - min(1, max(0, u))) ** 2.2; o.location = p + Vector((dx * w + 0.05 * math.sin(u * 9 + i), -0.12 * w, 0.85 * w)); o.rotation_euler = (0, 0.35 * math.sin(u * 7 + i * 2), 0); key(o, "location", f); key(o, "rotation_euler", f)
+            k = 0.0 if not 0 <= u < 1 else z * self.size * min(1.0, 0.45 + u * 5) * (1 - ease((u - 0.65) / 0.35)); o.scale = (k,) * 3
+            if -0.2 < u < 1.2 or f == 1: key(o, "scale", f)
+
+
+def shaker(name, parent, loc=(0, 0, 0), s=1.0):
+    """Sleigh bells on a candy cane, held upright in an arm stub: three big gold bells with their slits (they shine a little by themselves, or they turn brown in a warm set)."""
+    g = empty(name, loc, parent); g.scale = (s,) * 3; cane(name + "_c", [(0, 0, -0.10), (0, 0, 0.18), (0, 0, 0.62)], 0.032, g, turns=6, n=40); gd = coat(mat("shaker_gold", (255, 186, 40), 0.22, (255, 160, 30), 0.35), 0.8, 0.05); P_(gd).inputs["Metallic"].default_value = 0.35; dk = mat("bell_slit", (40, 24, 10), 0.6)
+    for x, z in ((-0.14, 0.34), (0.14, 0.34), (0, 0.58)): sphere(name + "_b", 0.15, (x, 0, z), gd, g); box(name + "_sl", (0.18, 0.05, 0.022), (x, -0.130, z - 0.03), dk, g, 0.008); sphere(name + "_h", 0.028, (x, -0.150, z - 0.03), dk, g)
+    return g
