@@ -283,13 +283,14 @@ def bow(name, m, s=1.0, parent=None, loc=(0, 0, 0), loops=8, seed=0):
 
 
 def present(name, size, loc, col, ribbon, rz=0.0, parent=None, lid=True, bow_s=None, seed=0):
-    """Gift box with a lid, a satin ribbon cross and a loop bow; base at loc."""
+    """Gift box with a lid, a satin ribbon cross and a loop bow (bow_s = 0: none); base at loc."""
     w, d, h = size; g = empty(name, loc, parent); g.rotation_euler = (0, 0, rz); m = vary(mat(name + "_p", col, 0.42), tuple(int(c * 0.86) for c in col), 2.0, 0.4); rb = coat(mat(name + "_r", ribbon, 0.35, sheen=0.3), 0.3, 0.2); e = 0.0
     box("pr_box", (w, d, h), (0, 0, h / 2), m, g, 0.015)
     if lid: e = 0.03 * w + 0.02; box("pr_lid", (w + e, d + e, h * 0.2), (0, 0, h * 0.9 + 0.004), m, g, 0.015)
     H = h + (0.004 if lid else 0); rw = 0.15 * min(w, d) + 0.03
     for sx in (0, 1): box("pr_rib", (rw, d + e + 0.016, H + 0.01) if sx else (w + e + 0.016, rw, H + 0.012), (0, 0, (H + 0.01) / 2), rb, g, 0.004)
-    bow(name + "_bow", rb, bow_s or 0.75 * min(w, d), g, (0, 0, H), seed=seed); return g
+    if bow_s != 0: bow(name + "_bow", rb, bow_s or 0.75 * min(w, d), g, (0, 0, H), seed=seed)
+    return g
 
 
 # ---------------- Clawd plays the clawdophone ----------------

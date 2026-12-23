@@ -11,7 +11,7 @@ Import: `from clawdlib.packs.xmas_stage import *`. Sizes are for a Clawd `s=1` (
 
 **The stage** (audience at −Y)
 - `cloth_red()` velvet; `drape(name, m, xo, xi, xt, zt, ztop, y)` = one tied-back curtain (outer edge, inner edge, tie point); `pleated(...)` straight curtain; `swag(...)` one scallop of a valance; `rope_tie(name, x, y, z, rx, ry)` gold rope + `tassel`.
-- `fir(name, loc, h, r, seed, lights, balls, front_only)`: Christmas tree of real fir twigs (Poly Haven `fir_sapling_medium`), warm lights, baubles, star; `garland(name, P, s, step)` for a mantel; `stocking(name, loc, s)`; `present(name, size, loc, col, ribbon, rz)` with a loop `bow`. Call `photo.clear_scans()` once the set is built.
+- `fir(name, loc, h, r, seed, lights, balls, front_only)`: Christmas tree of real fir twigs (Poly Haven `fir_sapling_medium`), warm lights, baubles, star; `garland(name, P, s, step)` for a mantel; `stocking(name, loc, s)`; `present(name, size, loc, col, ribbon, rz)` with a loop `bow` (`bow_s=0`: none, to put something on it). Call `photo.clear_scans()` once the set is built.
 - `gold(name)`: gold that stays bright in a dim warm set (half metal). `ring(a, b, n, N)`: evenly spread points of a superellipse. `spline`, `tube`: curve through points, cable.
 
 **The band**

@@ -1,0 +1,21 @@
+# clawdlib/packs/giant_keys.py — a synth as big as a stage played by jumping on it, and a bric-a-brac Christmas band
+
+Import: `from clawdlib.packs.giant_keys import *`. The jumpers are Clawds at `s=0.55` (keys 0.8 m wide), the band on the deck too.
+
+**One list for the sound and the picture.** Write the tune once, `MELODY = [(time in eighths, key index, who)]`, in `timeline.py`: `make_audio.py` plays it with `tools/synth.py`, the scene gives each player their notes through a `Hopper`. What is heard is then where they land, by construction. Measure it anyway: `synth.pitch_of` on the lead's stem for the sound, and the animated positions against the keys for the picture.
+
+**The synth**
+- `GiantSynth(name, names, kw, parent, label, col, names_on=DO)`: `names` = the keys from left to right, one semitone apart (`["E", "F", "F#", ...]`, starting and ending on a white key). White keys are lettered in `names_on` (Do Ré Mi...). Audience at −Y, flat deck behind the keys at z `syn.deck` (1.024) for the band.
+- `syn.spot(k)`: where to stand on key k (sharps are further back). `syn.top(k, y, a)`: height of its surface at y when pressed by `a` radians. `syn.press(f, k, a, lit)` every frame: tilts it (~0.05) and lights it 0..1, each note always in its own colour (`hue`).
+- `lit_mat(name, col, glow)` + `set_lit(m, f, k)`: any material that lights up on the beat.
+
+**The jumpers**: `Hopper(syn, [(t, key)], start, dx=...)`, then `h.at(t, press)` every frame → `pos`, `air` (0 = on the ground), `sq` (squash: 1 = none, 0.8 = pressed flat; the body gets wider by as much), `vz`, `dx` (which side he is going to), `k` (key under him). `press` = the angle of the key now, so his feet follow it. `h.held(k)` = when he stands on key k, to know when to release it. Two of them on neighbouring white keys: `dx=-0.09` and `0.09`, or their arms cross.
+
+**The band**
+- `Rack(name, [(note, octave)...], loc)`: baubles in a row on a long gift box; `hit(f, i, k, t)` every frame (k = 1 at the hit, then dying), `top(i)` = where the stick lands.
+- `horn(name, parent)` → its bell (scale it to blow): a candy cane held like a saxophone, for an `s=1` Clawd. `cane(name, P, r)`: a candy cane along any points (drumsticks: two points).
+- Drums = `xmas_stage.present(..., bow_s=0)`; bells = `xmas_stage.harness`.
+
+**Smoke**: `Smoke(name, [(t0, p, v, r, life)...], haze(name, col, a))`, then `key(t, f)` every frame. Keep `a` low (0.4 dust, 0.6 soot): opaque lumps read as popcorn.
+
+Gotchas: a squash of more than ~25 % in one frame snaps the hats (the check calls it a teleport): reach it in 0.045 s. A hat's tip driven by the body's acceleration needs a clamp, tighter in z than in x/y. A set that tilts on an impact must also rise by `tilt × W / 2`, or its edge goes into the floor, and everybody standing on it rises with it.
