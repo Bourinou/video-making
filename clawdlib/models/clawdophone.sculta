@@ -1,0 +1,11 @@
+# pocket stylus synth for an s=1 Clawd: 0.86 m wide (x), 0.52 deep (y), top of the raised part z=0.115; the player stands at +y (keys), the grille is at -y
+base = box(0.86,0.52,0.062,at=(0,0,0.031)) | bevel(all,0.012,segs=3) | mat("pink",color=(1,0.12,0.55),roughness=0.3)
+top = box(0.86,0.335,0.06,at=(0,-0.0925,0.085)) | cut(box(0.76,0.25,0.03,at=(0,-0.1,0.107))) | bevel(top_rim,0.008,segs=2) | mat("pink",color=(1,0.12,0.55),roughness=0.3)
+grille = box(0.756,0.246,0.004,at=(0,-0.1,0.0945)) | mat("dark",color=(0.05,0.05,0.06),roughness=0.6)
+slats = [box(0.752,0.0092,0.012,at=(0,-0.2105+i*0.0158,0.1035)) | bevel(top_rim,0.0025,segs=2) for i in range(15)] | mat("steel",color=(0.8,0.8,0.86),metallic=1,roughness=0.3)
+plate = box(0.31,0.062,0.018,at=(0.17,-0.178,0.108)) | bevel(top_rim,0.004,segs=2) | mat("pink",color=(1,0.12,0.55),roughness=0.3)
+strip = box(0.83,0.142,0.006,at=(0,0.168,0.0635)) | bevel(top_rim,0.002) | mat("ivory",color=(0.93,0.92,0.88),roughness=0.45)
+keys = [box(0.0475,0.078,0.005,at=(-0.3475+i*0.0515,0.196,0.0685)) | bevel(top_rim,0.0015) for i in range(12)] | mat("key",color=(0.8,0.78,0.7),metallic=1,roughness=0.28)
+sharps = [box(0.034,0.04,0.005,at=(-0.3218+i*0.0515,0.132,0.0685)) | bevel(top_rim,0.0015) for i in (0,1,3,4,5,7,8,10)] | mat("key",color=(0.8,0.78,0.7),metallic=1,roughness=0.28)
+switch_ = box(0.07,0.05,0.008,at=(0.338,0.182,0.069)) | mat("dark",color=(0.05,0.05,0.06),roughness=0.6)
+knob = box(0.026,0.038,0.016,at=(0.324,0.182,0.077)) | bevel(top_rim,0.004,segs=2) | mat("ivory",color=(0.93,0.92,0.88),roughness=0.45)

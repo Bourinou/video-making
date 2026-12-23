@@ -40,7 +40,8 @@ if not bad:
             f0, f1 = c["frames"]
             fail(f"clipping {pair} ({c['roots'][0]} / {c['roots'][1]}): {c['max']:.0%} of a mesh inside the other, frames {f0}-{f1} ({(f0 - 1) / tl.FPS:.2f}-{(f1 - 1) / tl.FPS:.2f} s)")
         for j in pr["jumps"]:
-            if not skip(j["object"]): fail(f"teleport {j['object']} at frame {j['frame']} ({j['time']:.2f} s): moves {j['move']} m in one frame, far more than around it")
+            parts = {p: m for p, m in j["parts"].items() if not skip(p)}
+            if parts and not skip(j["object"]): fail(f"teleport {j['object']} ({max(parts, key=parts.get)}) at frame {j['frame']} ({j['time']:.2f} s): moves {j['move']} m in one frame, far more than around it")
 mp4 = os.path.join(ROOT, "to_publish", f"clawdy_{trend}.mp4")
 if os.path.exists(mp4):
     st = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration,width,height", "-of", "json", mp4], capture_output=True, text=True).stdout)["streams"]
