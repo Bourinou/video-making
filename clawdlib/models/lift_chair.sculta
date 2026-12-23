@@ -1,0 +1,11 @@
+# ski-lift chair for one, origin at the trolley's pivot, it faces -y: a bent steel hanger that passes behind the rider, a slatted seat whose
+# top is at z = -1.082 and whose front edge is at y = +0.034 (legs hang in front of it), a low slatted back; nothing at the sides, nothing in front
+hanger = tube(bezier([(0,0,-0.045),(0,0,-0.30),(0,0.225,-0.22),(0,0.225,-0.56)], segs=28), 0.015, segs=16) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+post = tube([(0,0.225,-0.55),(0,0.225,-1.00)], 0.0152, segs=16) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+yoke = tube([(-0.17,0.205,-0.985),(0.17,0.205,-0.985)], 0.012, segs=14) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+sides = tube(bezier([(0.15,0.200,-0.86),(0.15,0.205,-1.05),(0.15,0.215,-1.118),(0.15,0.050,-1.115)], segs=24), 0.010, segs=12) | mirror(x) | mat("steel", color=(0.8,0.8,0.85), metallic=1, roughness=0.25)
+seat = box(0.68, 0.046, 0.022, at=(0,0.057,-1.093)) | bevel(all, 0.005, segs=2) | mat("wood", color=(0.8,0.6,0.4), roughness=0.5)
+seat2 = box(0.68, 0.046, 0.022, at=(0,0.109,-1.093)) | bevel(all, 0.005, segs=2) | mat("wood", color=(0.8,0.6,0.4), roughness=0.5)
+seat3 = box(0.68, 0.046, 0.022, at=(0,0.161,-1.093)) | bevel(all, 0.005, segs=2) | mat("wood", color=(0.8,0.6,0.4), roughness=0.5)
+back = box(0.36, 0.020, 0.058, at=(0,0.180,-0.970)) | bevel(all, 0.005, segs=2) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
+back2 = box(0.36, 0.020, 0.058, at=(0,0.180,-0.895)) | bevel(all, 0.005, segs=2) | mat("paint", color=(0.85,0.1,0.15), roughness=0.3)
