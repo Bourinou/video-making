@@ -4,6 +4,7 @@ from clawdlib import *
 from clawdlib.sets import flat_mat
 from clawdlib.packs.doorbell import glb
 from clawdlib.packs.lyric import word
+from clawdlib.packs.xmas_stage import tube as _tube
 from mathutils import Matrix, noise
 
 MODELS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")          # gingerbread_man, gingerbread_house, dough_bowl
@@ -127,6 +128,135 @@ class Snowload:
         self.lump.location = (at[0] - 0.02, at[1], at[2] + self.top + fz); self.lump.scale = ((1 + 0.1 * q) * w, (1 + 0.1 * q) * w, (1.15 - 0.45 * q) * w) if vis else (0, 0, 0); key(self.lump, "location", f); key(self.lump, "scale", f)
 
 
+# ---------------- snow that lies on a hat ----------------
+def snow_coat(name, o_, m, th=0.09, lim=73 * 56, z0=0.17, soft=14):
+    """A coat of snow built from an object's own upward faces (above local z0, first `lim` vertices); with the shape keys of a soft_hat it moves with the hat. Shape key `flat` = 1 hides it inside."""
+    me = o_.data; lim = min(lim, len(me.vertices)); P = [v.co.copy() for v in me.vertices]; N = [v.normal.copy() for v in me.vertices]; A = [set() for _ in P]; hat = o_
+    for f_ in me.polygons:
+        vs = list(f_.vertices)
+        for a, b in zip(vs, vs[1:] + vs[:1]): A[a].add(b); A[b].add(a)
+    S = N
+    for _ in range(soft): S = [sum((S[j] for j in A[i]), S[i].copy()).normalized() if i < lim else S[i] for i in range(len(P))]      # small creases do not show through the snow
+    W = [ease((S[i].z + 0.20 * noise.noise(P[i] * 7.0) - 0.34) / 0.40) * ease((P[i].z - z0) / 0.10) if i < lim else 0.0 for i in range(len(P))]
+    left, best = {i for i in range(lim) if W[i] > 0}, set()                                    # one coat: no stray slivers in the folds
+    while left:
+        todo = [left.pop()]; isle = set(todo)
+        while todo:
+            for j in A[todo.pop()]:
+                if j in left: left.discard(j); isle.add(j); todo.append(j)
+        if len(isle) > len(best): best = isle
+    W = [w_ if i in best else 0.0 for i, w_ in enumerate(W)]
+    F = [list(f.vertices) for f in me.polygons if max(f.vertices) < lim and max(W[i] for i in f.vertices) > 0]
+    used = sorted({i for f in F for i in f}); at = {i: k for k, i in enumerate(used)}
+    low = lambda i: -0.012 + 0.047 * W[i]                                             # never under this height above the felt
+    Q = {i: P[i] + S[i] * (-0.012 + (0.012 + th * (1 + 0.35 * noise.noise(P[i] * 9.0))) * W[i]) for i in used}
+    for _ in range(10):
+        Q = {i: Q[i].lerp(sum((Q[j] for j in A[i] if j in Q), Vector()) / max(1, sum(j in Q for j in A[i])), 0.6 if W[i] > 0.3 else 0.0) for i in used}
+        for i in used:
+            h = (Q[i] - P[i]).dot(N[i])
+            if h < low(i): Q[i] += N[i] * (low(i) - h)
+    full = [Q[i] for i in used]
+    o = mesh(name, full, [[at[i] for i in f] for f in F], m, hat.parent, tuple(hat.location), True); o.shape_key_add(name="Basis")
+    for nm in (("sx", "sy", "sz") if me.shape_keys else ()) + ("flat",):
+        kb = o.shape_key_add(name=nm); kb.slider_min, kb.slider_max = -3, 3
+        for k, i in enumerate(used): kb.data[k].co = P[i] - N[i] * 0.03 if nm == "flat" else full[k] + (me.shape_keys.key_blocks[nm].data[i].co - P[i])
+    return o
+
+
+# ---------------- the ice that holds my hand ----------------
+def clear_ice(name, body, shine, a0=0.30, a1=0.94):
+    """Clear ice: see-through in the middle, milky on the edges, one single skin (no inner faces showing)."""
+    m = coat(mat(name, body, 0.10, shine, 0.22, spec=1.0), 1.0, 0.03); nt = m.node_tree; N, L = nt.nodes, nt.links.new; P = P_(m)
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.45; tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 5.0
+    L(tc.outputs["Object"], nz.inputs["Vector"]); ad = N.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 0.55; L(nz.outputs[0], ad.inputs[0]); L(lw.outputs["Facing"], ad.inputs[2])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.22; mr.inputs["From Max"].default_value = 1.05; mr.inputs["To Min"].default_value = a0; mr.inputs["To Max"].default_value = a1; L(ad.outputs[0], mr.inputs["Value"]); L(mr.outputs[0], P.inputs["Alpha"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = (*lin(body), 1); mx.inputs[7].default_value = (*lin((206, 236, 255)), 1); L(ad.outputs[0], mx.inputs["Factor"]); L(mx.outputs[2], P.inputs["Base Color"])
+    try: m.surface_render_method = "BLENDED"; m.use_transparent_shadow = True; m.use_backface_culling = True; m.use_transparency_overlap = False
+    except Exception: pass
+    return bump(m, 7.0, 0.10)
+
+
+def melt(name, balls, drips, m, parent, seed=0, vox=0.009, column=()):
+    """One skin of ice round balls [(x, y, z, r)] with icicles [(x, y, z of the top, r, length)] that flow out of it."""
+    bm = bmesh.new(); R = random.Random(seed)
+    for x, y, z, r in balls:
+        for v in bmesh.ops.create_icosphere(bm, subdivisions=4, radius=r)["verts"]: v.co = v.co * (1 + 0.16 * noise.noise(v.co * 7 + Vector((x, y, z)) * 9)) + Vector((x, y, z))
+    if column:                                              # a sleeve (x, y, z, r) from bottom to top
+        rows = [[bm.verts.new((x + q * math.cos(a * PI / 16), y + q * math.sin(a * PI / 16), z + (0.05 * noise.noise(Vector((math.cos(a * PI / 16) * 2, math.sin(a * PI / 16) * 2, 5))) if i == len(column) - 1 else 0))) for a in range(32)
+                 for q in (r * (1 + 0.10 * noise.noise(Vector((math.cos(a * PI / 16), math.sin(a * PI / 16), z * 5)) * 1.3)),)] for i, (x, y, z, r) in enumerate(column)]
+        for a, b in zip(rows, rows[1:]):
+            for j in range(32): bm.faces.new((a[j], a[(j + 1) % 32], b[(j + 1) % 32], b[j]))
+        bm.faces.new(rows[0][::-1]); bm.faces.new(rows[-1])
+    for x, y, z, r, h in drips:
+        rows = []; bx, by = R.uniform(-0.02, 0.02), R.uniform(-0.02, 0.02)
+        for i in range(15): u = i / 14; q = (r * 1.5 * (1 - u) ** 2.2 + r * 0.75 * (1 - u) ** 0.7) * (1 + 0.07 * math.sin(u * 30 + x * 50)) + 0.006; rows.append([bm.verts.new((x + bx * u + q * math.cos(a * PI / 6), y + by * u + q * math.sin(a * PI / 6), z - h * u)) for a in range(12)])
+        for a, b in zip(rows, rows[1:]):
+            for j in range(12): bm.faces.new((a[j], b[j], b[(j + 1) % 12], a[(j + 1) % 12]))
+        bm.faces.new(rows[0]); bm.faces.new(rows[-1][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); o = from_bm(name, bm, m, None, (0, 0, 0), True)
+    md = o.modifiers.new("r", "REMESH"); md.mode = "VOXEL"; md.voxel_size = vox; md.use_smooth_shade = True; sm = o.modifiers.new("s", "SMOOTH"); sm.factor = 0.5; sm.iterations = 7
+    bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; o.parent = parent
+    if not me.materials: me.materials.append(m)
+    bm = bmesh.new(); bm.from_mesh(me); left, best = set(bm.verts), set()              # only the outer skin: the remesh keeps the walls between the balls
+    while left:
+        todo = [left.pop()]; isle = set(todo)
+        while todo:
+            for e in todo.pop().link_edges:
+                for v in e.verts:
+                    if v in left: left.discard(v); isle.add(v); todo.append(v)
+        if len(isle) > len(best): best = isle
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in best], context="VERTS"); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+
+def crack(name, o, pts, m, parent, r=0.0042):
+    """A white crack drawn on the front (-Y) of o through the (x, z) points."""
+    P = []; R = random.Random(len(pts))
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        for i in range(5):
+            u = i / 5; x, z = x0 + (x1 - x0) * u + R.uniform(-0.008, 0.008), z0 + (z1 - z0) * u + R.uniform(-0.008, 0.008); ok, q, n, _ = o.ray_cast(Vector((x, -2, z)), Vector((0, 1, 0)))
+            if ok: P.append(q + n * 0.001)
+    return _tube(name, P, [r * (1 - 0.8 * i / len(P)) for i in range(len(P))], m, parent)
+
+
+# ---------------- a rope as one smooth tube ----------------
+ROPE_N, ROPE_M = 120, 12          # rings, sides
+
+
+def along(pts, n, upto=1.0):
+    """n points evenly spaced by length on the first `upto` of the polyline pts."""
+    L = [0.0]
+    for a, b in zip(pts, pts[1:]): L.append(L[-1] + (b - a).length)
+    out, j = [], 0
+    for k in range(n):
+        d = L[-1] * upto * k / (n - 1)
+        while j < len(pts) - 2 and L[j + 1] < d: j += 1
+        out.append(pts[j].lerp(pts[j + 1], (d - L[j]) / max(1e-6, L[j + 1] - L[j])))
+    return out
+
+
+def rope_mesh(m):
+    n, k = ROPE_N, ROPE_M
+    F = [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(n - 1) for j in range(k)] + [tuple(range(k))[::-1], tuple(range((n - 1) * k, n * k))]
+    o = mesh("rope", [(0, 0, -5)] * (n * k), F, m, None, (0, 0, 0), True); uv = o.data.uv_layers.new(name="UVMap").data; l = 0
+    for i in range(n - 1):
+        for j in range(k):
+            for a, b in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)): uv[l].uv = (2.0 * a / (n - 1), b / k); l += 1
+    o.shape_key_add(name="Basis"); return o
+
+
+def rope_key(o, pts, f, r=0.024):
+    """The tube through pts at frame f only (one shape key a frame)."""
+    kb = o.shape_key_add(name="f%d" % f, from_mix=False); side = Vector((0, 0, 1))
+    for i, p in enumerate(pts):
+        d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized(); side = side - d * side.dot(d)
+        if side.length < 1e-4: side = d.orthogonal()
+        side.normalize(); up = d.cross(side)
+        for j in range(ROPE_M): a = 2 * PI * j / ROPE_M; kb.data[i * ROPE_M + j].co = p + (side * math.cos(a) + up * math.sin(a)) * r
+    for g, v in ((f - 1, 0.0), (f, 1.0), (f + 1, 0.0)): kb.value = v; kb.keyframe_insert("value", frame=g)
+
+
 # ---------------- characters ----------------
 def root_matrix(ch):
     """World matrix of a Clawd from the values just keyed (matrix_world is one frame late)."""
@@ -151,7 +281,10 @@ def stub_end(ch, i, ext=0.21):
 def eyes_now(name, t, keys, d=0.075):
     """Blend the eye shapes over d s instead of swapping them in one frame. Returns (EYE key, squeezed?, how happy 0..1)."""
     i = max([0] + [k for k, (a, _) in enumerate(keys) if t >= a]); cur = keys[i][1]; old = keys[max(0, i - 1)][1]; u = ease((t - keys[i][0]) / d); E = EYE
-    E[name] = tuple(a + (b - a) * u for a, b in zip(E[old], E[cur])); return name, ("squeeze" in (cur, old)) and not ((cur if E[cur][3] else old) == "happy"), E[name][3]
+    if (E[old][3] > 0.5) != (E[cur][3] > 0.5):          # a black eye and an arc never show together: one closes, then the other opens
+        q = E[old] if u < 0.5 else E[cur]; w = abs(1 - 2 * u); E[name] = (q[0], q[1] * max(0.14, w), q[2], 0) if q[3] < 0.5 else (0, 0, 0, 0.45 + 0.55 * w)
+    else: E[name] = tuple(a + (b - a) * u for a, b in zip(E[old], E[cur]))
+    return name, ("squeeze" in (cur, old)) and not ((cur if E[cur][3] else old) == "happy"), E[name][3]
 
 
 def eye_tilt(ch, f, squeezed):
