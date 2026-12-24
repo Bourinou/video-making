@@ -57,13 +57,13 @@ def _nz(nt, sc, det=5, vec=None, rough=0.5, w=None):
     return q.outputs[0]
 
 
-def sand_mat(name="sand", tint=(1.0, 0.925, 0.775), val=2.30, wet=0.35, grain=1.0, tile=2.6, ripple=0.10):
-    """Pale coral sand from a photograph at two sizes: grains, wind ripples, small pits; darker and shiny below z = wet (the water line)."""
+def sand_mat(name="sand", tint=(1.0, 0.925, 0.775), val=2.30, wet=0.35, grain=1.0, tile=2.6, ripple=0.10, speck=1.0):
+    """Pale coral sand from a photograph at two sizes: grains, wind ripples, small pits; darker and shiny below z = wet (the water line). grain = relief and coarse grains up close, speck = contrast of the dark and pale dots (above 0.5 a moving picture looks noisy)."""
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = P_(m); L = nt.links.new; ge = _N(nt, "ShaderNodeNewGeometry"); pos = ge.outputs["Position"]; z = _N(nt, "ShaderNodeSeparateXYZ"); L(pos, z.inputs[0])
-    c = _mixc(nt, 0.45, box_tex(nt, "coast_sand_01", "diff", 1 / tile), box_tex(nt, "coast_sand_01", "diff", 1 / (tile * 4.7))); h = _N(nt, "ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = 0.48; h.inputs["Value"].default_value = val; L(c, h.inputs["Color"]); c = _mixc(nt, 1.0, h.outputs[0], tint, "MULTIPLY"); c = _mixc(nt, _m(nt, "MULTIPLY", _st(nt, _nz(nt, 0.35, 6), 0.35, 0.7), 0.22), c, (0.30, 0.22, 0.13)); near = _m(nt, "SUBTRACT", 1.0, _st(nt, _N(nt, "ShaderNodeCameraData").outputs["View Distance"], 9.0, 55.0)); patch = _st(nt, _nz(nt, 0.45, 7, rough=0.62), 0.44, 0.66); g1 = _nz(nt, 46.0, 4, rough=0.7); g2 = _nz(nt, 130.0, 2, rough=0.6)
-    c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, g1, 0.52, 0.68), _m(nt, "ADD", 0.25, _m(nt, "MULTIPLY", patch, 0.55))), near), c, (0.17, 0.125, 0.080)); c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, g2, 0.60, 0.72), 0.45), near), c, (0.88, 0.83, 0.74))           # dark grains, bits of shell
+    c = _mixc(nt, 0.45, box_tex(nt, "coast_sand_01", "diff", 1 / tile), box_tex(nt, "coast_sand_01", "diff", 1 / (tile * 4.7))); h = _N(nt, "ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = 0.48; h.inputs["Value"].default_value = val; L(c, h.inputs["Color"]); c = _mixc(nt, 1.0, h.outputs[0], tint, "MULTIPLY"); c = _mixc(nt, _m(nt, "MULTIPLY", _st(nt, _nz(nt, 0.35, 6), 0.35, 0.7), 0.13), c, (0.30, 0.22, 0.13)); near = _m(nt, "SUBTRACT", 1.0, _st(nt, _N(nt, "ShaderNodeCameraData").outputs["View Distance"], 9.0, 55.0)); patch = _st(nt, _nz(nt, 0.45, 7, rough=0.62), 0.44, 0.66); g1 = _nz(nt, 46.0, 4, rough=0.7); g2 = _nz(nt, 130.0, 2, rough=0.6)
+    c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, g1, 0.52, 0.68), _m(nt, "ADD", 0.25, _m(nt, "MULTIPLY", patch, 0.55))), _m(nt, "MULTIPLY", near, speck)), c, (0.17, 0.125, 0.080)); c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, g2, 0.60, 0.72), 0.45 * speck), near), c, (0.88, 0.83, 0.74))           # dark grains, bits of shell
     vz = _N(nt, "ShaderNodeTexVoronoi"); vz.inputs["Scale"].default_value = 88.0; dv = _N(nt, "ShaderNodeVectorMath", operation="ADD"); L(ge.outputs["Position"], dv.inputs[0]); nc = _N(nt, "ShaderNodeTexNoise"); nc.inputs["Scale"].default_value = 30.0; L(ge.outputs["Position"], nc.inputs["Vector"]); sv = _N(nt, "ShaderNodeVectorMath", operation="SCALE"); L(nc.outputs["Color"], sv.inputs[0]); sv.inputs["Scale"].default_value = 0.022; L(sv.outputs[0], dv.inputs[1]); L(dv.outputs[0], vz.inputs["Vector"]); close = _m(nt, "SUBTRACT", 1.0, _st(nt, _N(nt, "ShaderNodeCameraData").outputs["View Distance"], 2.5, 11.0)); rs = _N(nt, "ShaderNodeSeparateColor"); L(vz.outputs["Color"], rs.inputs[0]); cl = _m(nt, "MULTIPLY", _st(nt, _nz(nt, 9.0, 5, rough=0.65), 0.40, 0.62), close); gap = _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, vz.outputs["Distance"], 0.50, 0.95), cl), _st(nt, rs.outputs[1], 0.35, 0.75)); c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, rs.outputs[0], 0.66, 0.98), cl), 0.62 * grain, clamp=True), c, (0.24, 0.175, 0.105)); c = _mixc(nt, _m(nt, "MULTIPLY", _m(nt, "MULTIPLY", _st(nt, rs.outputs[2], 0.70, 1.0), close), 0.45 * grain, clamp=True), c, (0.92, 0.86, 0.74)); c = _mixc(nt, _m(nt, "MULTIPLY", gap, 0.6 * grain, clamp=True), c, (0.20, 0.145, 0.085))          # up close: coarse grains, some dark, some pale, in patches
     w = _m(nt, "SUBTRACT", 1.0, _st(nt, _m(nt, "ADD", z.outputs[2], _m(nt, "MULTIPLY", _nz(nt, 0.6, 4), 0.25)), wet - 0.16, wet + 0.1)); c = _mixc(nt, _m(nt, "MULTIPLY", w, 0.62), c, (0.13, 0.095, 0.055)); L(c, p.inputs["Base Color"]); L(_m(nt, "SUBTRACT", 0.95, _m(nt, "MULTIPLY", w, 0.6)), p.inputs["Roughness"]); p.inputs["Specular IOR Level"].default_value = 0.22
     wv = _N(nt, "ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.7; wv.inputs["Distortion"].default_value = 9.0; wv.inputs["Detail"].default_value = 3.0; wv.inputs["Detail Scale"].default_value = 0.7; L(pos, wv.inputs["Vector"]); hh = _m(nt, "ADD", _m(nt, "MULTIPLY", wv.outputs[1], ripple), _m(nt, "ADD", _m(nt, "MULTIPLY", _nz(nt, 5.0, 8, rough=0.62), 1.5), _m(nt, "MULTIPLY", _nz(nt, 160.0, 2), 0.10 * grain)))
@@ -374,7 +374,7 @@ def day_sky(sun, clouds=(), top=(0.020, 0.160, 0.40), horizon=(0.52, 0.80, 0.92)
 
 
 def sun_lamp(az, el, power=6.0, col=(1.0, 0.93, 0.80), angle=0.010, name="sun"):
-    a, e = math.radians(az), math.radians(el); d = Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))); s = light(name, "SUN", power, col, tuple(d * 100), (0, 0, 0)); s.data.angle = angle; return s, d
+    a, e = math.radians(az), math.radians(el); d = Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))); s = light(name, "SUN", power, col, tuple(d * 100), (0, 0, 0)); s.data.angle = angle; s.data.shadow_filter_radius = 3.0; return s, d          # 3: no stairs along a shadow seen up close
 
 
 def air_all(depth, near, towards, sun, k=1.0, low=40.0, skip=(), power=7.0, dim=1.0, bright=("dusk_sea",), start=0.0, dims=None):
@@ -402,11 +402,15 @@ def air_all(depth, near, towards, sun, k=1.0, low=40.0, skip=(), power=7.0, dim=
 LEG = 0.22; LX = (-0.45, -0.25, 0.25, 0.45)
 
 
+STEPS = []           # where every foot was put, for clear_steps
+
+
 def crab_pose(ch, f, P, H=None, up=0.0, bx=0.0, by=0.0, yaw=0.0, pitch=0.0, roll=0.0, sq=1.0, arms=(0.0, 0.0), reach=(1.0, 1.0), fwd=(0.0, 0.0), feet=None, wide=1.12, eyes="open", look=0.0, eye_up=0.0, mouth=0.0, rz=0.0, keyed=True):
     """Me on four legs that stay planted: the body lifts (up, in body units), sways (bx, by), leans (pitch, roll), and every leg stretches from the hip to its own foot.
     P = (x, y) or (x, y, z) of the middle of my feet; H = ground height function (feet follow it); feet = 4 x (dx, dy, lift) offsets, body units; arms = angles (positive = raised), reach = stretch of the stubs, fwd = swing forward."""
     s = ch["s"]; c, n = math.cos(rz), math.sin(rz); g = lambda x, y: float(H(np.array([x]), np.array([y]))[0]) if H else (P[2] if len(P) > 2 else 0.0); feet = feet or ((0, 0, 0),) * 4; FT = []
     for lx, (dx, dy, dz) in zip(LX, feet): u, v = (lx * wide + dx) * s, dy * s; x, y = P[0] + c * u - n * v, P[1] + n * u + c * v; FT.append(Vector((x, y, g(x, y) + dz * s - 0.012 * s)))
+    STEPS.extend((q.x, q.y) for q in FT) if keyed else None
     base = sum((q.z - o[2] * s for q, o in zip(FT, feet)), 0.0) / 4; loc = Vector((P[0] + (c * bx - n * by) * s, P[1] + (n * bx + c * by) * s, base + up * s))
     pose(ch, f, tuple(loc), rz + yaw, pitch, eyes=eyes, look=look, up=eye_up, mouth=mouth, arms=arms, sq=sq) if keyed else None
     r = ch["root"]; r.rotation_mode = "XYZ"; q = 1 / math.sqrt(sq); r.location = loc; r.rotation_euler = (pitch, roll, rz + yaw); r.scale = (s * q, s * q, s * sq); M_ = Matrix.LocRotScale(loc, Euler((pitch, roll, rz + yaw)), Vector(r.scale)); I = M_.inverted()
@@ -418,6 +422,110 @@ def crab_pose(ch, f, P, H=None, up=0.0, bx=0.0, by=0.0, yaw=0.0, pitch=0.0, roll
         d = I @ t - p.location; L = max(0.05, d.length); e = Vector((0, 0, -1)).rotation_difference(d).to_euler(); p.rotation_euler = e; p.scale = (1, 1, L / LEG)            # never a tracking quaternion here: near straight down it flips and motion blur shows a ghost leg
         if keyed: key(p, "rotation_euler", f); key(p, "scale", f)
     return loc
+
+
+def clear_steps(f0, f1, names="peb", room=0.05, fps=30):
+    """Takes away the pebbles (scatters named `names`...) a foot of mine would go through between the frames f0 and f1: heroes (crab_pose) and crowds. Call it once everything is placed."""
+    F = [np.array(STEPS, np.float32).reshape(-1, 2)]
+    for o in bpy.data.objects:
+        at = o.data.attributes if o.type == "MESH" else {}
+        if o.get("t0") is None or "rz" not in at or o.name.startswith("under_"): continue
+        n = len(o.data.vertices); g = lambda k, d, t: (lambda a: (at[k].data.foreach_get(t, a), a.reshape(n, d))[1])(np.empty(n * d, np.float32)); P = np.empty(n * 3, np.float32); o.data.vertices.foreach_get("co", P); P = P.reshape(n, 3)[:, :2]; v, rz, s, t0 = g("vel", 3, "vector")[:, :2], g("rz", 1, "value")[:, 0], g("scl", 1, "value")[:, 0], o.get("t0", (f0 - 1) / fps)
+        for t in (np.arange(f0, f1 + 1) - 1) / fps - t0 if np.abs(v).max() > 0 else [0.0]:
+            for lx in LX: F.append(P + v * t + np.stack([np.cos(rz), np.sin(rz)], 1) * (lx * 1.12 * s)[:, None])
+    F = np.unique(np.round(np.concatenate(F) / 0.03).astype(np.int32), axis=0) * 0.03; gone = 0
+    if not len(F): return 0
+    cell = {}; [cell.setdefault((int(x // 0.5), int(y // 0.5)), []).append((x, y)) for x, y in F]; cell = {q: np.array(w) for q, w in cell.items()}
+    for o in [o for o in bpy.data.objects if o.name.startswith(names) and o.type == "MESH" and "scl" in o.data.attributes]:
+        me = o.data; kill = []; src = next((n.inputs[0].default_value for m in o.modifiers if m.type == "NODES" for n in m.node_group.nodes if n.type == "OBJECT_INFO" and n.inputs[0].default_value), None); rad = max(src.dimensions[:2]) / 2 if src else 0.09
+        for i, (q, s) in enumerate(zip(me.vertices, me.attributes["scl"].data)):
+            x, y, d = q.co.x, q.co.y, rad * s.value + room; a, b = int(x // 0.5), int(y // 0.5)
+            if any((np.hypot(w[:, 0] - x, w[:, 1] - y) < d).any() for w in (cell.get((a + i_, b + j_)) for i_ in (-1, 0, 1) for j_ in (-1, 0, 1)) if w is not None): kill.append(i)
+        if kill: bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[i] for i in kill], context="VERTS"); bm.to_mesh(me); bm.free(); gone += len(kill)
+    for o in [o for o in bpy.data.objects if o.name.startswith(names) and o.type == "MESH" and "scl" not in o.data.attributes and not o.hide_render and o.users_collection]:          # the big ones, placed one by one
+        x, y, _ = o.matrix_world.translation; d = max(o.dimensions[:2]) / 2 + 0.25; a, b = int(x // 0.5), int(y // 0.5); k = int(d // 0.5) + 1
+        if d < 3 and any((np.hypot(w[:, 0] - x, w[:, 1] - y) < d).any() for w in (cell.get((a + i_, b + j_)) for i_ in range(-k, k + 1) for j_ in range(-k, k + 1)) if w is not None): bpy.data.objects.remove(o); gone += 1
+    print("clear_steps", len(F), "steps,", gone, "pebbles gone"); return gone
+
+
+_BOX = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))
+
+
+def _body_box(me, memo={}):
+    """The 8 corners of the biggest solid of a mesh (my body), a little smaller than it."""
+    if me.name not in memo:
+        bm = bmesh.new(); bm.from_mesh(me); seen = set(); best = (0, None)
+        for v in bm.verts:
+            if v in seen: continue
+            st, C = [v], []; seen.add(v)
+            while st:
+                a = st.pop(); C.append(a.co.copy())
+                for e in a.link_edges:
+                    b = e.other_vert(a)
+                    if b not in seen: seen.add(b); st.append(b)
+            C = np.array(C); vol = float(np.ptp(C, 0).prod())
+            if vol > best[0]: best = (vol, C)
+        bm.free(); lo, hi = best[1].min(0), best[1].max(0); c, h = (lo + hi) / 2, (hi - lo) / 2 * 0.94; memo[me.name] = np.array([c + h * np.array((x, y, z)) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
+    return memo[me.name]
+
+
+def _cross(A, B):
+    """Do two boxes (8 corners each) go into each other?"""
+    ea, eb = [A[4] - A[0], A[2] - A[0], A[1] - A[0]], [B[4] - B[0], B[2] - B[0], B[1] - B[0]]
+    for v in ea + eb + [np.cross(p, q) for p in ea for q in eb]:
+        n = np.linalg.norm(v)
+        if n > 1e-9 and (lambda p, q: p.max() < q.min() + 0.01 or q.max() < p.min() + 0.01)(A @ v / n, B @ v / n): return False
+    return True
+
+
+def clear_crowd(f0, f1, solid=("bark", "twig", "trunk", "wood", "rock", "stone", "ledge", "boulder", "cliff", "sandblock", "tree", "log"), most=40, fps=30):
+    """Sends away those of the crowds whose body goes through a trunk, a rock, a hero or another of them between the frames f0 and f1. solid = words in the names of the materials that are hard (never leaves). Call it once everything is placed and the scene's frame rate is set (after film())."""
+    from mathutils.bvhtree import BVHTree
+    SC = bpy.context.scene; crowds = [o for o in SC.objects if o.get("t0") is not None and "rz" in o.data.attributes and not o.name.startswith("under_")]
+    if not crowds: return 0
+    hard = lambda m: any(w in m.lower() for w in solid) and "leaf" not in m.lower(); moving = any("vel" in o.data.attributes and max(v.vector.length for v in o.data.attributes["vel"].data) > 0 for o in crowds); last = f1 if moving else min(f1, f0 + 60); T = np.unique(np.linspace(f0, last, min(most, (last - f0) // 5 + 2)).astype(int)); now = SC.frame_current; obst = None; bad = {o.name: set() for o in crowds}
+
+    def solids(me, M, zmax=1e9):
+        ms = [(s.name if s else "") for s in me.materials]; ok = [hard(m) for m in ms]
+        if not any(ok) or len(me.polygons) > 2500000: return None
+        V = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", V); V = V.reshape(-1, 3); W = V @ M[:3, :3].T + M[:3, 3]; F = [tuple(q.vertices) for q in me.polygons if ok[min(q.material_index, len(ok) - 1)] and V[q.vertices[0]][2] < zmax]
+        if not F: return None
+        u = np.unique(np.concatenate([np.array(q) for q in F])); return W[u].min(0), W[u].max(0), BVHTree.FromPolygons(W.tolist(), F)
+    get = lambda o, a, d, ty: (lambda v: (o.data.attributes[a].data.foreach_get(ty, v), v.reshape(-1, d))[1])(np.empty(len(o.data.vertices) * d, np.float32)); home = {o.name: (get(o, "position", 3, "vector")[:, :2], get(o, "vel", 3, "vector")[:, :2] if "vel" in o.data.attributes else 0.0, o["t0"]) for o in crowds}
+    for f in T:
+        SC.frame_set(int(f)); dg = bpy.context.evaluated_depsgraph_get(); who = []; heroes = []; at = {n: p + v * ((f - 1) / fps - t0) for n, (p, v, t0) in home.items()}          # known by its place
+        for it in dg.object_instances:
+            o = it.object
+            if o.type != "MESH": continue
+            if it.is_instance and it.parent.name in bad: who.append((it.parent.name, int(np.argmin(np.linalg.norm(at[it.parent.name] - np.array(it.matrix_world)[:2, 3], axis=1))), _body_box(o.data) @ np.array(it.matrix_world)[:3, :3].T + np.array(it.matrix_world)[:3, 3]))
+            elif not it.is_instance and o.name.split(".")[0] == "body" and not o.hide_render: heroes.append(_body_box(o.data) @ np.array(o.matrix_world)[:3, :3].T + np.array(o.matrix_world)[:3, 3])
+        if not who: continue
+        C = np.array([b.mean(0) for _, _, b in who])
+        if obst is None:
+            obst = []
+            for o in SC.objects:
+                if o.type == "MESH" and not o.hide_render and not o.name.startswith("under_") and o.name not in bad and not o.get("t0") and o.name.split(".")[0] not in ("body", "leg", "arm", "eye"): obst.append(solids(o.evaluated_get(dg).data, np.array(o.matrix_world)))
+            for it in dg.object_instances:
+                if it.object.type != "MESH" or not it.is_instance or it.parent.name in bad or it.parent.name.startswith(("under_", "peb", "grav", "grit")): continue
+                M = np.array(it.matrix_world)
+                if np.linalg.norm(C[:, :2] - M[:2, 3], axis=1).min() < 9: obst.append(solids(it.object.data, M, 2.2))
+            obst = [q for q in obst if q]
+        for n, i, b in who:
+            if i in bad[n]: continue
+            lo, hi = b.min(0), b.max(0); t = None
+            for a0, a1, bv in obst:
+                if (a1 < lo).any() or (a0 > hi).any(): continue
+                t = t or BVHTree.FromPolygons(b.tolist(), _BOX)
+                if t.overlap(bv): bad[n].add(i); break
+            else:
+                if any(_cross(b, h) for h in heroes if np.linalg.norm(h.mean(0) - b.mean(0)) < 2.5): bad[n].add(i)
+        for a in range(len(who)):
+            for q in np.nonzero(np.linalg.norm(C[a + 1:] - C[a], axis=1) < 1.6)[0] + a + 1:
+                if who[a][1] not in bad[who[a][0]] and who[q][1] not in bad[who[q][0]] and _cross(who[a][2], who[q][2]): bad[who[q][0]].add(who[q][1])
+    gone = 0
+    for o in crowds:
+        if bad[o.name]: bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.verts[i] for i in bad[o.name] if i < len(bm.verts)], context="VERTS"); bm.to_mesh(o.data); bm.free(); gone += len(bad[o.name])
+    SC.frame_set(now); print("clear_crowd", len(T), "frames,", len(obst or []), "solids,", gone, "of me sent away"); return gone
 
 
 def scuttle(ph, step=0.2, lift=0.10, bob=0.05, arms=0.35):
@@ -435,7 +543,7 @@ snap = lambda x, k=2.0: math.tanh(k * math.sin(x)) / math.tanh(k)               
 
 
 def rave(b, style=0, seed=0.0, big=1.0):
-    """Dance on the beat: b = time in beats (whole number = the beat, body low). Styles: 0 sway with one claw up in turn, 1 both claws pump the air, 2 the wave, 3 hop, 4 low shuffle. Loops every 4 beats (style 0, 1, 3: every 2)."""
+    """Dance on the beat: b = time in beats (whole number = the beat, body low). Styles: 0 sway with one claw up in turn, 1 both claws pump the air, 2 the wave, 3 hop (on the ground half of the beat), 4 low shuffle. Loops every 4 beats (style 0, 1, 3: every 2)."""
     s = snap(PI * b); low = abs(math.sin(PI * b)) ** 0.75; feet = [(0, 0, 0)] * 4; o = dict(yaw=0.0, pitch=0.0, by=0.0, fwd=(0.0, 0.0)); tap = max(0.0, math.sin(PI * b)), max(0.0, -math.sin(PI * b))
     if style == 0:                          # weight from one side to the other, the claw of that side thrown up
         a, c = (1 + s) / 2, (1 - s) / 2; o.update(up=(0.02 + 0.30 * low) * big, bx=0.20 * s * big, roll=0.17 * s * big, yaw=-0.22 * s, arms=(-0.35 + 1.45 * c, -0.35 + 1.45 * a), reach=(1.0 + 1.25 * c, 1.0 + 1.25 * a)); feet = [(-0.05, 0, 0.10 * tap[0] * big)] * 2 + [(0.05, 0, 0.10 * tap[1] * big)] * 2
@@ -444,7 +552,7 @@ def rave(b, style=0, seed=0.0, big=1.0):
     elif style == 2:                        # a wave runs from one claw to the other
         w = PI * b / 2; o.update(up=0.12 + 0.13 * math.sin(2 * w * 2) * big, bx=0.16 * math.sin(w), roll=0.15 * math.sin(w + 0.7), yaw=0.18 * math.sin(w), arms=(0.35 + 0.85 * math.sin(w), 0.35 - 0.85 * math.sin(w)), reach=(1.7 + 0.6 * math.sin(w), 1.7 - 0.6 * math.sin(w))); feet = [(0, 0, 0.05 * max(0, math.sin(2 * w)))] * 2 + [(0, 0, 0.05 * max(0, -math.sin(2 * w)))] * 2
     elif style == 3:                        # hop on every beat, legs flying
-        j = max(0.0, math.sin(PI * (b % 1.0))) ** 0.9; o.update(up=(0.10 + 0.52 * j) * big, bx=0.12 * s, roll=0.12 * s, yaw=0.16 * s, arms=(0.2 + 0.9 * j, 0.2 + 0.9 * j), reach=(1.35 + 0.85 * j,) * 2); feet = [(-0.10 * j - 0.05, 0, 0.30 * j), (-0.04, 0, 0.36 * j), (0.04, 0, 0.36 * j), (0.10 * j + 0.05, 0, 0.30 * j)]
+        j = max(0.0, math.sin(PI * min(1.0, max(0.0, (b % 1.0 - 0.25) / 0.55)))); o.update(up=(0.10 + 0.52 * j) * big, bx=0.12 * s, roll=0.12 * s, yaw=0.16 * s, arms=(0.2 + 0.9 * j, 0.2 + 0.9 * j), reach=(1.35 + 0.85 * j,) * 2); feet = [(-0.10 * j - 0.05, 0, 0.22 * j), (-0.04, 0, 0.26 * j), (0.04, 0, 0.26 * j), (0.10 * j + 0.05, 0, 0.22 * j)]
     else:                                   # down low, shuffling
         o.update(up=-0.05 + 0.10 * low, bx=0.26 * s, roll=0.10 * s, yaw=0.10 * s, arms=(0.1 + 0.35 * s, 0.1 - 0.35 * s), reach=(1.2, 1.2)); feet = [(0.06 * s, 0, 0.06 * tap[1])] * 2 + [(0.06 * s, 0, 0.06 * tap[0])] * 2
     o["feet"] = feet; o["eye_up"] = 0.25 * (low - 0.5); return o
@@ -474,12 +582,12 @@ class Crowd:
         for o in [s.ch["root"]] + list(s.ch["root"].children_recursive): bpy.data.objects.remove(o, do_unlink=True)
 
     def place(s, name, P, rz, scale, period, t0=0.0, phase=None, vel=None, ground=None, fps=30, lift=0.0, tilt=0.8, label="crowd"):
-        """P (n, 2 or 3) places at time t0 (seconds; frame f = second (f - 1) / fps), rz headings, scale sizes, phase 0..1 offsets, vel (n, 2) metres per second, ground = object to stand on."""
+        """P (n, 2 or 3) places at time t0 (seconds; frame f = second (f - 1) / fps), rz headings, scale sizes, phase 0..1 offsets, vel (n, 2) metres per second, ground = object to stand on, or a list of them (the highest wins)."""
         col, N = s.sets[name]; P = np.asarray(P, np.float32); n = len(P); P = np.concatenate([P, np.zeros((n, 1), np.float32)], 1) if P.shape[1] == 2 else P; f_ = lambda v, d: np.broadcast_to(np.asarray(d if v is None else v, np.float32), (n,)).copy(); pm = bpy.data.meshes.new(label); pm.vertices.add(n); pm.vertices.foreach_set("co", P.ravel())
         for k, v in (("rz", f_(rz, 0)), ("scl", f_(scale, 1)), ("ph", f_(phase, 0))): pm.attributes.new(k, "FLOAT", "POINT").data.foreach_set("value", v)
         vv = np.zeros((n, 3), np.float32)
         if vel is not None: vv[:, :2] = vel
-        pm.attributes.new("vel", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", vv.ravel()); o = bpy.data.objects.new(label, pm); COLL.objects.link(o); g = bpy.data.node_groups.new(label, "GeometryNodeTree"); g.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry"); nn = g.nodes.new; L = g.links.new; i, u = nn("NodeGroupInput"), nn("NodeGroupOutput")
+        pm.attributes.new("vel", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", vv.ravel()); o = bpy.data.objects.new(label, pm); o["t0"] = t0; COLL.objects.link(o); g = bpy.data.node_groups.new(label, "GeometryNodeTree"); g.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry"); nn = g.nodes.new; L = g.links.new; i, u = nn("NodeGroupInput"), nn("NodeGroupOutput")
 
         def attr(nm, ty="FLOAT"): a = nn("GeometryNodeInputNamedAttribute"); a.data_type = ty; a.inputs[0].default_value = nm; return a.outputs[0]
 
@@ -489,7 +597,20 @@ class Crowd:
             return q.outputs[0]
         sec = ma("SUBTRACT", nn("GeometryNodeInputSceneTime").outputs["Seconds"], t0 + 1 / fps); mv = nn("ShaderNodeVectorMath"); mv.operation = "SCALE"; L(attr("vel", "FLOAT_VECTOR"), mv.inputs[0]); L(sec, mv.inputs["Scale"]); sp = nn("GeometryNodeSetPosition"); L(i.outputs[0], sp.inputs["Geometry"]); L(mv.outputs[0], sp.inputs["Offset"]); geo = sp.outputs[0]; cz = nn("ShaderNodeCombineXYZ"); L(attr("rz"), cz.inputs[2]); rot = cz.outputs[0]
         if ground:
-            ob = nn("GeometryNodeObjectInfo"); ob.transform_space = "RELATIVE"; ob.inputs[0].default_value = ground; rc = nn("GeometryNodeRaycast"); L(ob.outputs["Geometry"], rc.inputs[0]); ps = nn("GeometryNodeInputPosition"); ad = nn("ShaderNodeVectorMath"); ad.inputs[1].default_value = (0, 0, 60); L(ps.outputs[0], ad.inputs[0]); L(ad.outputs[0], rc.inputs["Source Position"]); rc.inputs["Ray Direction"].default_value = (0, 0, -1); rc.inputs["Ray Length"].default_value = 200; cap = nn("GeometryNodeCaptureAttribute"); cap.capture_items.new("VECTOR", "nrm"); L(geo, cap.inputs[0]); L(rc.outputs["Hit Normal"], cap.inputs["nrm"]); s2 = nn("GeometryNodeSetPosition"); L(cap.outputs[0], s2.inputs["Geometry"]); L(rc.outputs["Hit Position"], s2.inputs["Position"]); s2.inputs["Offset"].default_value = (0, 0, lift); geo = s2.outputs[0]; al = nn("FunctionNodeAlignRotationToVector"); al.axis = "Z"; al.inputs["Factor"].default_value = tilt; L(rot, al.inputs["Rotation"]); L(cap.outputs["nrm"], al.inputs["Vector"]); rot = al.outputs[0]
+            jo = nn("GeometryNodeJoinGeometry")
+            for q in (ground if isinstance(ground, (list, tuple)) else [ground]): ob = nn("GeometryNodeObjectInfo"); ob.transform_space = "RELATIVE"; ob.inputs[0].default_value = q; L(ob.outputs["Geometry"], jo.inputs[0])
+            ps = nn("GeometryNodeInputPosition"); cap = nn("GeometryNodeCaptureAttribute"); L(geo, cap.inputs[0])
+
+            def vm(op, a, b=(0, 0, 0), out=0):
+                q = nn("ShaderNodeVectorMath"); q.operation = op
+                for k, v in ((0, a), (1, b)): (setattr(q.inputs[k], "default_value", v) if isinstance(v, tuple) else L(v, q.inputs[k]))
+                return q.outputs[out]
+
+            def under(nm, ex, ey):                       # the ground under one point of the body
+                sc_ = nn("ShaderNodeVectorMath"); sc_.operation = "SCALE"; sc_.inputs[0].default_value = (ex, ey, 0); L(attr("scl"), sc_.inputs["Scale"]); ro = nn("ShaderNodeVectorRotate"); ro.rotation_type = "Z_AXIS"; L(sc_.outputs[0], ro.inputs["Vector"]); L(attr("rz"), ro.inputs["Angle"]); rc = nn("GeometryNodeRaycast"); L(jo.outputs[0], rc.inputs[0]); L(vm("ADD", vm("ADD", ps.outputs[0], ro.outputs[0]), (0, 0, 60)), rc.inputs["Source Position"]); rc.inputs["Ray Direction"].default_value = (0, 0, -1); rc.inputs["Ray Length"].default_value = 200; cap.capture_items.new("VECTOR", nm); L(rc.outputs["Hit Position"], cap.inputs[nm]); return cap.outputs[nm]
+            ex = max(LX) * 1.12; l_, r_, c_, f_, b_ = under("l", -ex, 0), under("r", ex, 0), under("c", 0, 0), under("f", 0, -0.14), under("b", 0, 0.14); lr = vm("SUBTRACT", r_, l_); nrm = vm("NORMALIZE", vm("CROSS_PRODUCT", lr, vm("SUBTRACT", b_, f_)))
+            zz = lambda v: (lambda q: (L(v, q.inputs[0]), q.outputs[2])[1])(nn("ShaderNodeSeparateXYZ")); h = ma("SUBTRACT", ma("MINIMUM", ma("MULTIPLY", ma("ADD", zz(l_), zz(r_)), 0.5), zz(c_)), ma("MULTIPLY", ma("ABSOLUTE", zz(lr)), 0.5 * (1 - tilt)))           # never higher than its lowest foot
+            sx = nn("ShaderNodeSeparateXYZ"); L(ps.outputs[0], sx.inputs[0]); cx = nn("ShaderNodeCombineXYZ"); L(sx.outputs[0], cx.inputs[0]); L(sx.outputs[1], cx.inputs[1]); L(h, cx.inputs[2]); s2 = nn("GeometryNodeSetPosition"); L(cap.outputs[0], s2.inputs["Geometry"]); L(cx.outputs[0], s2.inputs["Position"]); s2.inputs["Offset"].default_value = (0, 0, lift); geo = s2.outputs[0]; al = nn("FunctionNodeAlignRotationToVector"); al.axis = "Z"; al.inputs["Factor"].default_value = tilt; L(rot, al.inputs["Rotation"]); L(nrm, al.inputs["Vector"]); rot = al.outputs[0]
         ci = nn("GeometryNodeCollectionInfo"); ci.inputs[0].default_value = col; ci.inputs["Separate Children"].default_value = True; ci.inputs["Reset Children"].default_value = True; idx = ma("FLOOR", ma("MULTIPLY", ma("FRACT", ma("ADD", ma("DIVIDE", sec, period), attr("ph"))), float(N))); ip = nn("GeometryNodeInstanceOnPoints"); ip.inputs["Pick Instance"].default_value = True; L(geo, ip.inputs["Points"]); L(ci.outputs[0], ip.inputs["Instance"]); L(idx, ip.inputs["Instance Index"]); L(rot, ip.inputs["Rotation"]); L(attr("scl"), ip.inputs["Scale"]); L(ip.outputs[0], u.inputs[0]); o.modifiers.new("crowd", "NODES").node_group = g; return o
 
 
@@ -506,10 +627,10 @@ def apart(n, box_, gap, rng, keep=None, start=()):
 
 # ---------------- small things that fly ----------------
 def grains(name, P, V, T0, life, size, m, g=9.8, loop=None, fps=30, seed=0, drag=0.0):
-    """Sand or dust thrown up: every grain leaves P at second T0 with speed V, falls, and is gone after `life` seconds. loop = seconds after which it starts again."""
+    """Sand or dust thrown up: every grain leaves P at second T0 with speed V, falls, and is gone after `life` seconds. No shadows: on a body they look like noise. loop = seconds after which it starts again."""
     n = len(P); pm = bpy.data.meshes.new(name); pm.vertices.add(n); pm.vertices.foreach_set("co", np.asarray(P, np.float32).ravel()); pm.attributes.new("v", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.asarray(V, np.float32).ravel())
     for k, v in (("t0", T0), ("life", life), ("size", size)): pm.attributes.new(k, "FLOAT", "POINT").data.foreach_set("value", np.broadcast_to(np.asarray(v, np.float32), (n,)).copy())
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0); me = bpy.data.meshes.new(name + "_g"); bm.to_mesh(me); bm.free(); me.materials.append(m); src = bpy.data.objects.new(name + "_g", me); o = bpy.data.objects.new(name, pm); COLL.objects.link(o); N = bpy.data.node_groups.new(name, "GeometryNodeTree"); N.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); N.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry"); nn = N.nodes.new; L = N.links.new; i, u = nn("NodeGroupInput"), nn("NodeGroupOutput")
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0); me = bpy.data.meshes.new(name + "_g"); bm.to_mesh(me); bm.free(); me.materials.append(m); src = bpy.data.objects.new(name + "_g", me); o = bpy.data.objects.new(name, pm); src.visible_shadow = o.visible_shadow = False; COLL.objects.link(o); N = bpy.data.node_groups.new(name, "GeometryNodeTree"); N.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); N.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry"); nn = N.nodes.new; L = N.links.new; i, u = nn("NodeGroupInput"), nn("NodeGroupOutput")
 
     def attr(nm, ty="FLOAT"): a = nn("GeometryNodeInputNamedAttribute"); a.data_type = ty; a.inputs[0].default_value = nm; return a.outputs[0]
 
