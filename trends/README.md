@@ -41,5 +41,5 @@ For original reels that reuse no other video's sound: only CC0, so nobody needs 
 ## Working
 - Blender 5.3 (its path is `BLENDER` in the root `.env`), Eevee, ~0.8 s per frame for a full build (8 samples; ~0.4 s of it is Eevee's fixed per-frame cost). These settings are fixed in `clawdlib/render.py`: never another engine (no Cycles) or sample count; if the picture must look better, work on the scene (assets, lights, shaders, camera, post). After the user's feedback, `build.py <name> --preview` makes a 540×960 `build/<name>/preview.mp4` to validate before the full build. Test with 3–6 frames (default quality: no need for fewer samples) before any full build, and re-render only the frames a fix touches (`build.py --frames a-b`).
 - Blender prints thousands of "Shadow buffer full" lines: always filter them (`tools/build.py` does).
-- Before saying a reel is done, run the `verify` skill and look at the frames yourself.
+- Before saying a reel is done, run the `verify-reel` skill and look at the frames yourself.
 - Reel folders (`trends/<name>/`) are personal and not in git; only `_template` and this file are. Commit after each library or tool change: `clawdlib: <what>`.

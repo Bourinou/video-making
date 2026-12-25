@@ -10,7 +10,7 @@ Three kinds of video, each with its own kit, skill and reference:
 | Scripted video | Narrated explainer or lesson, several minutes, from a written script: made for educational videos | `scripted/` (three.js) | [scripted/README.md](scripted/README.md) | `scripted-video` |
 | Town story | "In this town..." narrated story Short, about a minute, blocky characters | `town/` (Blender) | [town/README.md](town/README.md) | `town-story` |
 
-`verify` is a fourth skill: it proves a reel works before it is called done.
+`verify-reel` is a fourth skill: it proves a reel works before it is called done.
 
 ## Getting started
 

@@ -1,9 +1,9 @@
 ---
-name: verify
-description: Prove a reel or a clawdlib change works before saying it is done. Use after building a reel, after editing clawdlib, or when the user types /verify.
+name: verify-reel
+description: Prove a reel or a clawdlib change works before saying it is done. Use after building a reel, after editing clawdlib, or when the user types /verify-reel.
 ---
 
-# /verify
+# /verify-reel
 
 Run for the trend you worked on (after a `clawdlib` change, also run it for one finished reel of yours that uses the changed module, as the regression check):
 
