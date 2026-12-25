@@ -1,7 +1,7 @@
 """clawdlib.packs.field: a low-poly night grass field under a black starry sky (the look of cheap 3D meme clips such as the 'rat dance'), a frog costume for
 the Clawd rig, and dance helpers. Import explicitly after `from clawdlib import *`: `from clawdlib.packs.field import *`."""
 from ..core import *
-from .pord import link_lights
+from .peek import link_lights
 
 FROG = (104, 156, 30)          # frog green (yellowish, like the reference frogs' heads)
 

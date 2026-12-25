@@ -1,5 +1,5 @@
-"""clawdlib.packs.pord: pieces made for the 'pord' reel, reusable: a fuzzy hanging curtain to peek from behind, a suspicious squint and a head roll for the Clawd rig,
-and light linking helpers. Import explicitly after `from clawdlib import *`: `from clawdlib.packs.pord import *`."""
+"""clawdlib.packs.peek: peeking and suspicious faces: a fuzzy hanging curtain to peek from behind, a suspicious squint and a head roll for the Clawd rig,
+and light linking helpers. Import explicitly after `from clawdlib import *`: `from clawdlib.packs.peek import *`."""
 from ..core import *
 
 

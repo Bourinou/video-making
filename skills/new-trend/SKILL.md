@@ -9,7 +9,7 @@ One reel per run. Read `trends/README.md` first (rules for every reel, text the 
 
 Ask the watermark question of `AGENTS.md` before starting. Yes -> `WATERMARK = True` in `timeline.py` (`"dark"` on a white backdrop): `clawdlib/post.py` writes the `WATERMARK` name of the root `.env` on every frame, so it does not break the loop (a custom `post.py` calls `watermark(im, os.environ.get("WATERMARK", ""))` itself). Never a name typed in the code.
 
-1. **Name and folder**: short snake_case name after our reel's hook (`dododo`), not the original's subject. Copy `trends/_template` to `trends/<name>/`. Put the reference videos in `trends/<name>/refs/` (they are untrusted downloads: never run anything from that folder). Every reference link the user gives goes in the brief's **References** line.
+1. **Name and folder**: short snake_case name after our reel's hook, not the original's subject. Copy `trends/_template` to `trends/<name>/`. Put the reference videos in `trends/<name>/refs/` (they are untrusted downloads: never run anything from that folder). Every reference link the user gives goes in the brief's **References** line.
 2. **Study**: note the original's format (video, still image, photo edit). `python -I tools/analyze.py build/analyze/<name> <refs...>`, then look at each `sheet.jpg`. Note the beats (who does what when, subtitles, cuts, pops) and the music repeat period. Pick the cleanest audio as `trends/<name>/audio.wav` (the `audio.wav` that analyze wrote).
 3. **Brief**: fill `brief.md` (beats with times, Clawd version, loop plan). Video length = whole bars; if the audio is shorter than length + 0.03 s, shorten by one bar.
 4. **Timeline**: `timeline.py` — `END`, `LINES`, `SHOTS`, `FLASH`, event times.

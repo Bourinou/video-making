@@ -1,5 +1,5 @@
 """clawdlib.packs.cute: cute props for flat sticker-style reels (import explicitly: `from clawdlib.packs.cute import *`).
-An inflated heart balloon, a giant arm stub (or a fingered paw) on a stretchy arm, and the black screen with a white band of the "wait" trend."""
+An inflated heart balloon, a giant arm stub (or a fingered paw) on a stretchy arm, and a black screen with a white band."""
 from ..core import *
 from ..sets import flat_mat
 
@@ -93,7 +93,7 @@ def aim_arm(p, tx, tz, f, show=True):
 
 
 def band_screen(z0, z1, y=1.5, cam_dist=None, cam_z=None, col=(250, 250, 250)):
-    """The 'wait' trend backdrop: black everywhere, one white horizontal band that looks like z0..z1 at depth 0 from a camera
+    """Backdrop: black everywhere, one white horizontal band that looks like z0..z1 at depth 0 from a camera
     `cam_dist` in front at height `cam_z` (default: the band's middle); the plane itself stands at depth `y`. Shadeless; the world is black too."""
     k = (cam_dist + y) / cam_dist if cam_dist else 1.0
     cz = (z0 + z1) / 2 if cam_z is None else cam_z; zc = cz + ((z0 + z1) / 2 - cz) * k
